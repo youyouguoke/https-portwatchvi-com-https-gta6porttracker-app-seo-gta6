@@ -1,0 +1,75 @@
+{
+  "title": "GTA 6 PC Port Changelog | GTA 6 Port Radar",
+  "description": "A dated record of every change to the GTA 6 PC port board: projects added, rows expired or taken down, status changes and corrections, each with source.",
+  "h1": "GTA 6 PC Port Changelog",
+  "heroText": "The board tells you what is true now; this page is the dated record of how it got that way. Every change to the board — a project added, a row expired or taken down, a status moved, a correction published — becomes a dated entry with its public source attached. The first entry below is today's check, shown exactly as the log renders it.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Submit a correction",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "todays-check",
+      "title": "Today's check",
+      "body": "The log reads newest-first, so the top entry answers the two questions a returning visitor brings: what changed at the most recent check, and the date that check ran. Today's entry sits below, exactly as the log renders it — nothing reformatted for this page.",
+      "items": [
+        {
+          "title": "24 November 2026 — Take-Two DMCA notice",
+          "body": "What changed: the rows for the projects covered by the notice came off the board, recorded as removals rather than deleted. Checked: 24 November 2026, during that day's check. Source: Take-Two's DMCA notice, linked on the log entry — the reason is readable straight from the party that sent it."
+        }
+      ]
+    },
+    {
+      "id": "what-gets-an-entry",
+      "title": "What gets an entry",
+      "body": "The log tracks the board, not the discourse around it: a claim that never changes a row produces no entry. The changes that do are the ones that alter what the board is telling you."
+    },
+    {
+      "id": "what-every-entry-carries",
+      "title": "What changed, when it was checked, where it came from",
+      "body": "Every entry carries the same three things, and nothing stands in for them. Look back at today's entry at the top of this page: the change is stated as the change, the date is the check date that confirmed it, and the source is a link to the public document behind it. That is what lets any past status be trusted or dismissed by its date — a claim circulating without its date is a rumor; the same claim with its date and its source is a record you can act on or throw out."
+    },
+    {
+      "id": "one-running-record",
+      "title": "One running record",
+      "body": "Every dated event that touches a listed project lands in the same log, in date order — additions, expiries, takedowns, status moves, corrections — so the board's history is readable in one sequence instead of reconstructed from posts and screenshots. Nothing about an event is maintained twice: the entry dates it, and [the projects list](/projects/) carries each project's current state and its own history. When a row is taken down, the event stays on the record after the row leaves the board — the board shows what survives; the log shows what happened. The DMCA entry at the top of this page is the newest example."
+    },
+    {
+      "id": "check-rhythm",
+      "title": "The rhythm behind the log",
+      "body": "The log is only as current as the check behind it. Once a day, a person rechecks the public sources every row stands on; the log records changes, so a check that finds nothing new adds no entry — the newest entry dates the last change, while the board's rows carry the latest check date either way. The other way entries happen is you.",
+      "items": [
+        {
+          "title": "What the daily check rechecks",
+          "body": "Official statements, public project repositories, and project authors' public posts — whatever changed in those sources since the last pass is what the day's entries record. [The method page](/methodology/) describes the routine and the evidence levels in full."
+        },
+        {
+          "title": "How a visitor correction becomes an entry",
+          "body": "Report it through [the contact page](/contact/). It is reviewed the same day; if it holds, the row is fixed and the log gains a dated correction entry of its own — kept rather than quietly overwritten, so the record shows the board's history including its mistakes."
+        }
+      ]
+    },
+    {
+      "id": "related-pages",
+      "title": "Related pages",
+      "body": "This log dates the changes; [the board](/) carries the current statuses behind them, each row with its own check date and evidence label. [The projects list](/projects/) holds each project's full entry — current state, evidence, and the delisted history when the public trail has gone quiet. [The method page](/methodology/) explains how the checks and evidence levels work, and [the contact page](/contact/) is where a correction starts its way onto this log."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the date on an entry the moment the change happened?",
+      "answer": "It is the date of the check that confirmed it. The check runs once a day, so a change is dated on the day a person verified it — which can be later than the minute it actually happened. That gap is deliberate: the log would rather be honest about its granularity than claim real-time coverage it does not have."
+    },
+    {
+      "question": "What happens to an entry when its source link goes dead?",
+      "answer": "The entry stays. The log links public sources rather than rehosting them, so a notice or a post can disappear from the web while the entry remains — the dated record that the change happened, with the source that backed it named. A dead link under a date is itself a finding, and the date is what keeps the record usable either way."
+    }
+  ]
+}

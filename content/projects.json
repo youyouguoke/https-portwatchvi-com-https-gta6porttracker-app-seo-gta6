@@ -90,7 +90,7 @@
         },
         {
           "title": "How to read the change log",
-          "body": "Each line names the project, the change — state, progress grade, evidence level or removal — and the date the daily check confirmed it, shown in your local time. That dating is deliberate: the list's own history should be as auditable as any single row on it."
+          "body": "Each line names the project, the change — state, progress grade, evidence level or removal — and the date the daily check confirmed it, shown in your local time. That dating is deliberate: the list's own history should be as auditable as any single row on it. The [changelog](/changelog/) is where every dated line is kept, newest first."
         }
       ]
     },

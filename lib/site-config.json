@@ -182,6 +182,17 @@
       "navLabel": "PC release date",
       "lastModified": "2026-11-28",
       "canonical": "/pc-release-date/"
+    },
+    {
+      "path": "/changelog/",
+      "contentKey": "changelog",
+      "role": "feature",
+      "title": "GTA 6 PC Port Changelog | GTA 6 Port Radar",
+      "description": "A dated record of every change to the GTA 6 PC port board: projects added, rows expired or taken down, status changes and corrections, each with source.",
+      "index": true,
+      "navLabel": "Changelog",
+      "lastModified": "2026-11-28",
+      "canonical": "/changelog/"
     }
   ],
   "nav": [
@@ -204,6 +215,10 @@
     {
       "label": "PC release date",
       "href": "/pc-release-date/"
+    },
+    {
+      "label": "Changelog",
+      "href": "/changelog/"
     }
   ],
   "navGroups": [],
@@ -1095,6 +1110,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Changelog",
+          "href": "/changelog/"
         },
         {
           "label": "Can your PC run a GTA 6 port?",
