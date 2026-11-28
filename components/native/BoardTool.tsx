@@ -340,7 +340,7 @@ export function BoardTool({
             ref={inputRef}
             id="board-search"
             type="search"
-            data-input-id="query"
+            data-tool-input="query"
             aria-label={t.searchLabel}
             placeholder={t.searchPlaceholder}
             maxLength={200}

@@ -630,6 +630,27 @@
       "id": "board-search",
       "title": "Search and filter the port board",
       "summary": "Search, filter and sort the published project rows in the visitor's browser: by name or keyword, by evidence level, with a visible result count.",
+      "jtbd": "A player deciding which GTA 6 PC port project to follow searches the board's published rows and filters them by evidence level to see each project's furthest confirmed point and evidence without leaving the page.",
+      "acceptance": [
+        {
+          "id": "search-finds-one-project",
+          "inputs": { "query": "CGBJ" },
+          "expectedState": "success",
+          "expect": [
+            { "kind": "contains", "value": "CGBJ" },
+            { "kind": "contains", "value": "projects shown" }
+          ]
+        },
+        {
+          "id": "search-finds-unconfirmed-row",
+          "inputs": { "query": "ZETTROX" },
+          "expectedState": "success",
+          "expect": [
+            { "kind": "contains", "value": "ZETTROX" },
+            { "kind": "contains", "value": "projects shown" }
+          ]
+        }
+      ],
       "operation": "dataset-query",
       "params": {
         "source": "status-board",
