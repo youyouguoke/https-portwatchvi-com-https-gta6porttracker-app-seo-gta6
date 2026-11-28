@@ -332,6 +332,7 @@ export function BoardTool({
       data-operation={capability.operation}
       data-state={state}
       data-count={displayed.length}
+      data-tool-output={capability.id}
     >
       <div className="toolrow">
         <div className="searchfield">
@@ -383,7 +384,7 @@ export function BoardTool({
                   : t.searchedAll}
         </p>
       </div>
-      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-tool-input="evidence">
+      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence">
         {evidenceOptions.map((option) => (
           <button
             key={option.value}
@@ -398,7 +399,6 @@ export function BoardTool({
         ))}
       </div>
 
-      <div className="capability-output" data-tool-output={capability.id}>
       {state === "empty" ? (
         <div className="board-feedback">
           <div className="feedback-line">
