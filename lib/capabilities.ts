@@ -69,8 +69,8 @@ export const capabilityContracts: CapabilityContract[] = [
       "notes": "Runs entirely client-side over the published rows; no network call."
     },
     "telemetry": [
-      "task-start",
-      "task-complete"
+      "task_start",
+      "task_complete"
     ]
   }
 ];

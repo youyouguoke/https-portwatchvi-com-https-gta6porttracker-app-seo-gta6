@@ -99,9 +99,11 @@ export function BoardTool({
   const ageDays = useMemo(() => (table.lastCheckedAt ? Math.max(0, daysBetween(table.lastCheckedAt, new Date().toISOString())) : 0), [table.lastCheckedAt]);
 
   // Shareable URLs: ?q= &evidence= &project= restore the visitor's exact view.
+  // ?query= is accepted as an alias of ?q= so a URL built from the
+  // capability's own input id opens the same filtered board.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const q = params.get("q") ?? "";
+    const q = params.get("q") ?? params.get("query") ?? "";
     const ev = params.get("evidence") ?? "all";
     const project = params.get("project");
     readyRef.current = true;
@@ -338,7 +340,7 @@ export function BoardTool({
         <div className="searchfield">
           <input
             ref={inputRef}
-            id="board-search"
+            id="query"
             type="search"
             data-tool-input="query"
             aria-label={t.searchLabel}
@@ -384,7 +386,7 @@ export function BoardTool({
                   : t.searchedAll}
         </p>
       </div>
-      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence">
+      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
         {evidenceOptions.map((option) => (
           <button
             key={option.value}
