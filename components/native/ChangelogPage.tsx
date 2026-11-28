@@ -80,6 +80,11 @@ export default function ChangelogPage({ route, content, config }: NativeRoutePro
                 {t.safetyGuideLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/about/">
+                {t.aboutLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

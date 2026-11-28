@@ -193,6 +193,17 @@
       "navLabel": "Changelog",
       "lastModified": "2026-11-28",
       "canonical": "/changelog/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About GTA 6 Port Radar | Who Runs This Port Tracker",
+      "description": "Meet GTA 6 Port Radar: an independent tracker of GTA 6 PC port projects, who runs it, why the status board exists, and what the site does and does not do.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-11-28",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -219,6 +230,10 @@
     {
       "label": "Changelog",
       "href": "/changelog/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1114,6 +1129,10 @@
         {
           "label": "Changelog",
           "href": "/changelog/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         },
         {
           "label": "Can your PC run a GTA 6 port?",

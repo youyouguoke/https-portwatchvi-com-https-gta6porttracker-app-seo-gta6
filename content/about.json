@@ -1,0 +1,54 @@
+{
+  "title": "About GTA 6 Port Radar | Who Runs This Port Tracker",
+  "description": "Meet GTA 6 Port Radar: an independent tracker of GTA 6 PC port projects, who runs it, why the status board exists, and what the site does and does not do.",
+  "h1": "Who Runs GTA 6 Port Radar",
+  "heroText": "One person runs this site, independently and on their own time. GTA 6 Port Radar has no affiliation, sponsorship or endorsement from Rockstar Games or Take-Two — no connection of any kind beyond reading what both companies publish in public. What the site is, plainly: a status board for GTA 6 PC port projects where every conclusion carries a date, an evidence level and a link to its original source, rechecked by hand every day. This page explains who is behind that work, why the board exists, where its limits are, and how you can check everything on it yourself.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how statuses are graded",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-runs-this",
+      "title": "One owner, no company behind it",
+      "body": "The site is run by a single owner — there is no editorial team, no publisher and no games-industry tie of any kind. The work is the daily check itself: reading official statements, project repositories and author posts, grading what was found, and updating the board by hand. Because there is no second voice, everything published here is the owner's own judgment, made checkable rather than taken on trust — which is why the grading rules and sources are open for you to inspect on every entry.\n\nThe independence cuts both ways. No affiliation with Rockstar Games or Take-Two means no inside information — and it also means nothing here is shaped to protect either company's position. The site reports what is public, including takedown notices and silences, the same way whether it flatters the publishers or not."
+    },
+    {
+      "id": "why-the-board-exists",
+      "title": "Why the board was built",
+      "body": "The site exists because of a gap. As unofficial GTA 6 PC port projects multiplied, their status was scattered across repositories, Discord announcements, video updates and forum threads — and no single page kept them in one place with dated status lines you could follow over time. What passed for coverage was a screenshot here, a clip there, each claiming a different state of the same project, with nothing showing which claim was current or where it came from.\n\nSo the board was built to fill exactly that hole: one page where each port project has a current status, the date that status was checked, and the trail of evidence behind it. The board does not aim to be GTA news, a community or a hype feed — only the single place a player can open to see where the port scene actually stands today, and yesterday, and the day before."
+    },
+    {
+      "id": "what-the-site-does",
+      "title": "What the site does",
+      "body": "Every status on the board is made of the same three parts: a dated line saying where a project stands, an evidence level saying how firmly that is known, and a link to the original source so you can read the claim where it was made. The evidence levels run from official statements down to community rumor, and no entry rises above what its source supports — a developer's own progress report is reported as exactly that, never dressed up as a verified build.\n\nThe whole board is rechecked by hand once a day, and that check is the site's unit of honesty: a status is a statement about the day it was checked, not a promise about the next one. When a source goes quiet, a claim collapses or a project is taken down, the status changes and the old one stays on the record instead of vanishing."
+    },
+    {
+      "id": "what-the-site-does-not-do",
+      "title": "What the site does not do",
+      "body": "Two lines the site will not cross, both stated here once. First, it does not build, host or share game files — no downloads, no executables, no mirrors, no links to any of them, ever. The site tracks port projects; it is not a way into them, and the [fake-download guide](/is-it-safe/) exists precisely because that boundary is where most scams around this scene operate.\n\nSecond, it cannot speak for Rockstar Games. No status, reading or interpretation on this board is an official statement from Rockstar or Take-Two, and none should be read as one — only the companies' own dated announcements can speak for them, and those are linked, not paraphrased. If a conclusion here ever conflicts with an official one, the official one wins."
+    },
+    {
+      "id": "how-the-work-is-checkable",
+      "title": "How to check the work",
+      "body": "Trust here is offered as an open method, not a promise. [The methodology page](/methodology/) documents in full how statuses are graded across the four evidence levels, what qualifies a claim as verified versus self-reported, and what the daily check actually consists of. If a status on the board strikes you as too generous or too harsh, the rules that produced it are written down — so the disagreement can be about the evidence, not about hidden judgment."
+    },
+    {
+      "id": "follow-and-reach",
+      "title": "Following changes and reaching the site",
+      "body": "Two doors cover everything after the daily check. [The changelog](/changelog/) is the running record of what each day's check found — what was rechecked, what moved, what was corrected and when. If you ever wonder whether a status changed or why it reads the way it does, the answer is dated there.\n\nThe other door is for you. [The contact page](/contact/) is open for corrections, source submissions and anything the daily check missed — including, if you run or follow a port project, evidence that a status here is out of date. Corrections that check out are applied and logged; that is how the board stays worth returning to."
+    },
+    {
+      "id": "what-this-is-for",
+      "title": "What the site is for",
+      "body": "Stripped to its purpose: this site exists so that a player who sees a claim about a GTA 6 PC port can resolve it in minutes instead of hours — one page to open, a dated answer, the source one click away, and a record that shows whether anything changed since the last time they looked. It is a verification tool for people who would rather check than hope, and everything on it — the board, the method, the changelog and the correction door — is arranged around that single job and nothing wider."
+    }
+  ]
+}
