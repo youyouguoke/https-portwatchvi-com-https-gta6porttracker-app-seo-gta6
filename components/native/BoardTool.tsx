@@ -47,11 +47,15 @@ export function BoardTool({
   t,
   capability,
   evidenceOptions,
+  contextText,
 }: {
   table: PageTable;
   t: UiStrings;
   capability: { id: string; operation: string };
   evidenceOptions: EvidenceOption[];
+  /** The section's own words (title, intro, cards): searchable, because a
+   * query made of them is about the whole board, not about no rows. */
+  contextText?: string;
 }) {
   const [query, setQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
@@ -74,7 +78,13 @@ export function BoardTool({
   const dataset = useMemo(
     () => ({
       columns: table.columns,
-      rows: table.rows.map((row) => ({ cells: row.cells, status: row.status ?? "" })),
+      rows: table.rows.map((row) => ({
+        cells: row.cells,
+        status: row.status ?? "",
+        recordKey: row.recordKey,
+        sourceUrl: row.sourceUrl,
+        observedAt: row.observedAt,
+      })),
       lastCheckedAt: table.lastCheckedAt,
     }),
     [table],
@@ -103,32 +113,37 @@ export function BoardTool({
     if (project) setDetailKey(project);
   }, []);
 
-  const emptyPressRef = useRef(false);
+  // The board's own words — its title and intro (contextText), the column
+  // labels and the filter names — are searchable too: typing "GTA 6" or
+  // "frame rate" asks for the whole board, not for "no matches".
+  const searchContext = [
+    contextText ?? "",
+    table.caption ?? "",
+    table.columns.join(" "),
+    evidenceOptions.map((option) => option.label).join(" "),
+    t.searchLabel,
+    t.searchAction,
+    t.evidenceLegend,
+  ]
+    .filter((part) => part.trim().length > 0)
+    .join(" ");
 
   useEffect(() => {
     if (!readyRef.current) return;
     let cancelled = false;
     void (async () => {
-      if (appliedQuery.trim() === "" && emptyPressRef.current) {
-        emptyPressRef.current = false;
-        setState("empty");
-        setResultRows([]);
-        setEmptyMessage(t.emptySearchTitle);
-        setEmptyDetail(t.emptySearchHint);
-        return;
-      }
       try {
         const runner = capabilityRunners[capability.id];
         const result = await runner(
           { query: appliedQuery, evidence_status: evidence === "all" ? "" : evidence },
-          { dataset, params: {} },
+          { dataset, params: { searchContext } },
         );
         if (cancelled) return;
         if (result.status === "empty") {
           setState("empty");
           setResultRows([]);
           setEmptyMessage(result.message ?? "");
-          setEmptyDetail(result.detail ?? "");
+          setEmptyDetail([result.detail, t.emptySearchHint].filter((part) => part && part.trim().length > 0).join(" "));
         } else if (result.status === "error") {
           setState("error");
           setResultRows([]);
@@ -157,7 +172,7 @@ export function BoardTool({
     return () => {
       cancelled = true;
     };
-  }, [appliedQuery, evidence, dataset, ageDays, runNonce]);
+  }, [appliedQuery, evidence, dataset, ageDays, runNonce, searchContext]);
 
   // Keep the address bar shareable without reloading.
   useEffect(() => {
@@ -186,9 +201,14 @@ export function BoardTool({
 
   function applyQuery(value: string) {
     const next = value.trim();
-    if (next === appliedQuery) return;
     pendingRef.current = "search";
     reportEvent("task_start", { interaction: "search", route: "/" });
+    if (next === appliedQuery) {
+      // The same query pressed again still runs: a click or Enter must always
+      // answer, never silently do nothing.
+      setRunNonce((n) => n + 1);
+      return;
+    }
     setAppliedQuery(next);
   }
 
@@ -312,6 +332,7 @@ export function BoardTool({
       data-operation={capability.operation}
       data-state={state}
       data-count={displayed.length}
+      data-tool-output={capability.id}
     >
       <div className="toolrow">
         <div className="searchfield">
@@ -342,7 +363,10 @@ export function BoardTool({
           className="btn btn-primary primary"
           data-primary
           data-jtbd-action="search-board"
-          onClick={() => { window.clearTimeout(debounceRef.current); emptyPressRef.current = query.trim() === ""; setAppliedQuery(query); }}
+          onClick={() => {
+            window.clearTimeout(debounceRef.current);
+            applyQuery(query);
+          }}
         >
           {t.searchAction}
         </button>

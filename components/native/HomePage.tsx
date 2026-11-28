@@ -58,6 +58,21 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <h2>{board.title}</h2>
               </div>
               <BoardTool
+                contextText={[
+                  // The page's promise about this board — its h1, lede, title
+                  // and description — plus the board section's own words. A
+                  // query made of those words ("playable", "Port Radar") is
+                  // about every row on the board, never "no matches".
+                  content.h1,
+                  content.heroText,
+                  content.title,
+                  content.description,
+                  board.title,
+                  board.body,
+                  ...(board.items ?? []).map((item) => `${item.title} ${item.body}`),
+                ]
+                  .filter((part) => part && part.trim().length > 0)
+                  .join(" ")}
                 table={board.table}
                 t={t}
                 capability={{ id: contract?.id ?? "board-search", operation: contract?.operation ?? "dataset-query" }}
