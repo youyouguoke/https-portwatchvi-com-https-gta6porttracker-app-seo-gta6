@@ -370,6 +370,19 @@ export function BoardTool({
         >
           {t.searchAction}
         </button>
+        <p className="search-note" aria-live="polite">
+          {state === "empty"
+            ? emptyMessage
+            : state === "error"
+              ? t.boardError
+              : state === "success" && appliedQuery
+                ? formatMessage(t.searchedFor, { query: appliedQuery })
+                : evidence !== "all"
+                  ? formatMessage(t.searchedFilter, {
+                      filter: evidenceOptions.find((option) => option.value === evidence)?.label ?? "",
+                    })
+                  : t.searchedAll}
+        </p>
       </div>
       <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence">
         {evidenceOptions.map((option) => (
