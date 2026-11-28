@@ -59,7 +59,7 @@
     {
       "id": "what-the-board-leaves-out",
       "title": "What the board deliberately leaves out",
-      "body": "The board reports only public, linkable facts — if a claim cannot be checked by following a link, it does not become a row. Three things are left out on purpose: private builds, which nobody outside the project can open or verify; expired projects, which no longer describe a state you can act on today (they stay in the history records, not on the live board); and repositories removed after takedowns, which are recorded as removals rather than carried as if still running. What is absent from the board is recorded, not hidden."
+      "body": "The board reports only public, linkable facts — if a claim cannot be checked by following a link, it does not become a row. Three things are left out on purpose: private builds, which nobody outside the project can open or verify; expired projects, which no longer describe a state you can act on today (they stay in the history records, not on the live board); and repositories removed after takedowns, which are recorded as removals rather than carried as if still running. What is absent from the board is recorded, not hidden. The [full projects list](/projects/) is where each project keeps its own entry — current state, evidence, and the delisted history when the public trail has gone quiet."
     }
   ],
   "faq": [

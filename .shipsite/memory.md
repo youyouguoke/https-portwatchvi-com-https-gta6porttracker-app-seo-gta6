@@ -20,4 +20,5 @@ _(none yet)_
 - 2026-11-28 · 手机 390 上工具必须在上半屏（标题→两行导语→工具），工具站正文不得低于 16px，控件按压态必须与 rest 明显不同、输入框边框 ≥3:1。 — why: 首页渲染 measured_broken 实测：搜索框起于 1195px、正文 13px、chip 按压态与 rest 相同、输入框边框 1.3:1，均判 blocking。 (from run_174209bb-bf3-design)
 
 ## Lessons
+- 2026-11-28 · Content-page fields that hold markdown ("[label](/path/)", **bold**) must render through mdInline (components/native/Prose.tsx) — printing approved copy as a bare expression fails the gate's js_admission_violation:raw_co — why: Turn 2's run_build_check failed exactly this way on MethodologyPage heroText ([Submit a correction](/contact/) rendered as visible brackets); switching it to mdInline made the check pass. (from run_57952c9f-db5)
 - 2026-11-28 · check_design 的 visual_recipe.css 里 CSS url() 带双引号会把解析打碎：写 url(/images/...) 或 SVG url(#id) 时不加引号。 — why: 上一回合两次 check_design 失败均由此引起，修复后通过。 (from run_174209bb-bf3-design)

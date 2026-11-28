@@ -70,6 +70,11 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                 {t.backToBoard}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/projects/">
+                {t.projectsDirectory}
+              </a>
+            </p>
           </article>
         </div>
       </main>

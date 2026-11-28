@@ -138,12 +138,27 @@
       "navLabel": "Methodology",
       "lastModified": "2026-11-28",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/projects/",
+      "contentKey": "projects",
+      "role": "directory",
+      "title": "GTA 6 PC Port Projects: Every Tracked Project & Status",
+      "description": "Every public GTA 6 PC port project with its current state, furthest confirmed progress, evidence level and date last seen — including taken-down projects.",
+      "index": true,
+      "navLabel": "Projects",
+      "lastModified": "2026-11-28",
+      "canonical": "/projects/"
     }
   ],
   "nav": [
     {
       "label": "Tracker",
       "href": "/"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects/"
     }
   ],
   "navGroups": [],
