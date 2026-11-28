@@ -297,12 +297,12 @@
       "body": "Named stages beat progress bars. Grouped by the furthest point each effort has confirmed, the field looks like this.",
       "items": [
         {
-          "title": "At the menus and cutscenes",
-          "body": "This group is defined by scripted missions running past the prologue, which victory-fork is the public leader of. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim."
+          "body": "This group is defined by scripted missions running past the prologue, which victory-fork is the public leader of. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim.",
+          "title": "At the menus and cutscenes"
         },
         {
-          "title": "Private and unverifiable",
-          "body": "CGBJ's private build sits at roughly 25 fps in an observed session, the deepest confirmed result anywhere on the board. Because its code is closed, no visitor can reproduce the session, so the row stays labelled at the highest level its evidence supports and no higher."
+          "body": "CGBJ's private build sits at roughly 25 fps in an observed session, the deepest reported claim anywhere on the board. Because its code is closed, no visitor can reproduce the session, so the row stays labelled at the highest level its evidence supports and no higher.",
+          "title": "Private and unverifiable"
         }
       ]
     },

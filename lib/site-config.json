@@ -1142,5 +1142,6 @@
       ]
     }
   ],
-  "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site."
+  "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
+  "attribution": false
 }
