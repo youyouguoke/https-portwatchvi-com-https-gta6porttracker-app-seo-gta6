@@ -25,6 +25,8 @@ const primary = {
   showLocalTime: "Show local time",
   showUtcTime: "Show UTC time",
   staleSuffix: "may be stale",
+  openMenu: "Menu",
+  closeMenu: "Close",
 
   // Home answer block
   verdict: "No.",

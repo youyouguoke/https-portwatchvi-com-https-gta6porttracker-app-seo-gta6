@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -30,6 +31,10 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   // aria-current comes from the router's own pathname, so no page has to pass
   // its path down for the header to mark the current link.
   const pathname = usePathname() ?? currentPath ?? "";
+  // The phone header folds the nav labels behind a Menu toggle (QA
+  // chrome:nav: six labels cannot share one readable row at 375px). SSR and
+  // the first client render both start closed, so hydration never mismatches.
+  const [menuOpen, setMenuOpen] = useState(false);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
   const routes = config.routes as { path: string; navLabel?: string }[];
   const contactRoute = routes.find((route) => route.path === "/contact/");
@@ -38,7 +43,7 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   }
 
   return (
-    <header className="bar">
+    <header className={menuOpen ? "bar nav-open" : "bar"}>
       <script dangerouslySetInnerHTML={{ __html: THEME_PREPAINT }} />
       <PageView />
       <a className="skip-link" href="#main">{t.skipToContent}</a>
@@ -53,7 +58,7 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
           />
           <span className="brand-name">{config.brandName}</span>
         </a>
-        <nav aria-label={t.primaryNav}>
+        <nav id="primary-nav" aria-label={t.primaryNav} onClick={() => setMenuOpen(false)}>
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -67,6 +72,24 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
         <div className="bar-right">
           {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} /> : null}
           <ThemeToggle t={t} />
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+              </svg>
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+              </svg>
+            )}
+            <span className="menu-label">{menuOpen ? t.closeMenu : t.openMenu}</span>
+          </button>
         </div>
       </div>
     </header>

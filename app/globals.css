@@ -88,6 +88,13 @@ html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 .theme-btn:active { background: var(--surface); }
 .theme-btn svg { width: 16px; height: 16px; flex: none; }
 .theme-btn .theme-label { white-space: nowrap; }
+/* Phone-only: the six primary labels cannot share one readable row, so the
+   nav lives behind this toggle. Hidden on every wider viewport. */
+.menu-btn { display: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1.5px solid transparent; border-radius: 999px; padding: 8px 12px; min-height: 36px; cursor: pointer; align-items: center; gap: 6px; transition: color 150ms ease, background-color 150ms ease; }
+.menu-btn:hover { color: var(--accent-text, var(--accent)); }
+.menu-btn:active { background: var(--surface); }
+.menu-btn svg { width: 16px; height: 16px; flex: none; }
+.menu-btn .menu-label { white-space: nowrap; }
 
 @media (max-width: 900px) {
   .bar nav { order: 2; margin-left: 4px; }
@@ -364,25 +371,28 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
   .bar-inner { flex-wrap: wrap; gap: 0 6px; padding-block: 8px; }
   .brand { font-size: 13px; gap: 6px; white-space: nowrap; margin-right: auto; }
   .brand img { width: 24px; height: 24px; }
-  /* Five nav links (Tracker, Projects, Is it safe?, Can I Run It, Contact)
-     wrap onto their own row below the brand row — no single row can carry
-     five labels plus the theme button at a readable size without
-     overflowing. On phones the logo stands for the name — the link keeps its
-     aria-label and the page h1 names the site right below. The links wrap
-     again between labels on very narrow phones so nothing ever overflows. */
+  /* Six nav labels (Tracker, Projects, Is it safe?, Can I Run It, PC release
+     date, Contact) cannot share one readable row at 375px, so the primary
+     nav lives behind the Menu toggle beside the theme button (QA
+     chrome:nav). On phones the logo stands for the name — the link keeps its
+     aria-label and the page h1 names the site right below. Opening the
+     toggle stacks the links full-width, each a 44px target. */
   .brand .brand-name { display: none; }
-  .bar nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; justify-content: center; column-gap: 4px; row-gap: 0; }
-  .bar nav a { padding: 8px 3px; font-size: 13px; min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap; }
   .bar-right { width: auto; margin-left: 0; order: 2; }
   .bar .freshness { display: none; }
   .theme-btn { padding: 8px 8px; font-size: 13px; }
+  .menu-btn { display: inline-flex; }
+  .bar nav { order: 3; width: 100%; margin-left: 0; display: none; flex-direction: column; align-items: stretch; padding-block: 2px 6px; }
+  .bar.nav-open nav { display: flex; }
+  .bar nav a { display: flex; align-items: center; padding: 12px 10px; font-size: 15px; min-height: 44px; white-space: nowrap; }
 }
 
-/* Narrowest phones: keep each of the five nav labels on one line by giving
-   the header back some of the container's side padding. */
+/* Narrowest phones: give the header back some of the container's side
+   padding so the brand row (logo, theme toggle, Menu) stays one row. */
 @media (max-width: 380px) {
   .bar .container { padding-inline: 10px; }
   .theme-btn { padding: 8px 6px; }
+  .menu-btn { padding: 8px 8px; }
 }
 .searchfield input { appearance: none; background: var(--surface-raised); color: var(--text); border: 1.5px solid var(--control-edge); border-radius: var(--radius); font: inherit; font-size: 16px; padding: 12px 16px; min-height: 48px; width: 100%; }
 .searchfield input::placeholder { color: var(--text-quiet); }
