@@ -110,10 +110,145 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------------------------------------------------------------------------
+// The site's own API: the contact form store and the event log. Both run on
+// the D1 database bound as DB in wrangler.toml (one per environment), rate-
+// limited per visitor (QA sends x-shipsite-qa-visit), pruned past 90 days.
+// Unknown /api paths fall through to the normal asset flow, which serves the
+// exported 404 page — a visitor who opens a backend address gets a page, not
+// raw JSON. GET on these routes does the same.
+// ---------------------------------------------------------------------------
+
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+
+function apiResponse(body, status, env) {
+  const headers = new Headers(JSON_HEADERS);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (env && env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+function requestId(prefix) {
+  const id = crypto.randomUUID().replace(/-/g, "");
+  return `${prefix}_${id.slice(0, 18)}`;
+}
+
+function visitorKey(request) {
+  const qa = request.headers.get("x-shipsite-qa-visit");
+  if (qa) return `qa:${qa}`;
+  const ip = request.headers.get("cf-connecting-ip");
+  return ip ? `ip:${ip}` : "unknown";
+}
+
+async function rateLimited(env, table, timeColumn, visitor, windowMinutes, limit) {
+  if (!env.DB) return false;
+  try {
+    const cutoff = new Date(Date.now() - windowMinutes * 60000).toISOString();
+    const row = await env.DB
+      .prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE visitor = ? AND ${timeColumn} > ?`)
+      .bind(visitor, cutoff)
+      .first();
+    return (row?.n ?? 0) >= limit;
+  } catch {
+    return false;
+  }
+}
+
+async function pruneOld(env) {
+  if (!env.DB) return;
+  try {
+    const cutoff = new Date(Date.now() - 90 * 86400000).toISOString();
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+    await env.DB.prepare("DELETE FROM shipsite_contact_messages WHERE created_at < ?").bind(cutoff).run();
+  } catch {
+    // pruning is best-effort
+  }
+}
+
+async function handleApi(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/health") return apiResponse({ ok: true }, 200, env);
+
+  const isContact = url.pathname === "/api/_site/contact";
+  const isEvents = url.pathname === "/api/_site/events";
+  if (!isContact && !isEvents) return null;
+  if (request.method !== "POST") return null; // a visitor opening the address gets the 404 page
+
+  let body = null;
+  const contentType = request.headers.get("content-type") ?? "";
+  try {
+    if (contentType.includes("application/json")) {
+      body = await request.json();
+    } else {
+      const form = await request.formData();
+      body = Object.fromEntries(form.entries());
+    }
+  } catch {
+    return apiResponse({ error: "bad_request" }, 400, env);
+  }
+  if (!body || typeof body !== "object") return apiResponse({ error: "bad_request" }, 400, env);
+
+  const visitor = visitorKey(request);
+
+  if (isContact) {
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const topic = typeof body.topic === "string" ? body.topic.trim().slice(0, 60) : "";
+    const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/contact/";
+    if (!message) return apiResponse({ error: "message_required" }, 400, env);
+    if (message.length > 20000) return apiResponse({ error: "message_too_long" }, 400, env);
+    if (email && (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      return apiResponse({ error: "email_invalid" }, 400, env);
+    }
+    if (!env.DB) return apiResponse({ error: "storage_unavailable" }, 503, env);
+    if (await rateLimited(env, "shipsite_contact_messages", "created_at", visitor, 60, 5)) {
+      return apiResponse({ error: "rate_limited" }, 429, env);
+    }
+    const id = requestId("msg");
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, visitor, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, path, JSON.stringify({ topic, message, email }), visitor, new Date().toISOString())
+      .run();
+    if (ctx && ctx.waitUntil) ctx.waitUntil(pruneOld(env));
+    return apiResponse({ ok: true, id }, 200, env);
+  }
+
+  // /api/_site/events
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return apiResponse({ error: "invalid_name" }, 400, env);
+  const path = typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/";
+  const props = {};
+  if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) {
+    for (const [key, value] of Object.entries(body.props)) {
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+        props[key.slice(0, 40)] = value;
+      }
+    }
+  }
+  if (!env.DB) return apiResponse({ ok: true, stored: false }, 200, env);
+  if (await rateLimited(env, "shipsite_events", "occurred_at", visitor, 60, 120)) {
+    return apiResponse({ error: "rate_limited" }, 429, env);
+  }
+  const id = requestId("evt");
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(id, name, path, JSON.stringify(props), visitor, new Date().toISOString())
+    .run();
+  if (Math.random() < 0.05 && ctx && ctx.waitUntil) ctx.waitUntil(pruneOld(env));
+  return apiResponse({ ok: true }, 200, env);
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    const apiResponse = await handleApi(request, env, ctx);
+    if (apiResponse) return apiResponse;
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -134,6 +269,7 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {

@@ -12,13 +12,90 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's own code writes, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  primaryNav: "Primary",
+  contactNavLabel: "Contact",
+  themeSwitchDark: "Dark mode",
+  themeSwitchLight: "Light mode",
+  freshnessLabel: "Checked {date} · {time}",
+  showLocalTime: "Show local time",
+  showUtcTime: "Show UTC time",
+  staleSuffix: "may be stale",
+
+  // Home answer block
+  verdict: "No.",
+  more: "Show more",
+  less: "Show less",
+
+  // Board tool
+  boardRegion: "Project board",
+  boardIntroSummary: "About this board",
+  searchLabel: "Find a project",
+  searchPlaceholder: "Find a project…",
+  searchTooLong: "Search text is too long — 80 characters at most.",
+  clearSearch: "Clear search",
+  evidenceLegend: "Filter by evidence",
+  searchAction: "Search the board",
+  countOf: "{shown} of {total} projects shown",
+  boardError: "The board data failed to load.",
+  boardErrorHint: "The board was last checked {date}. Reload the page to try again.",
+  sortProject: "Sort by project name",
+  sortChecked: "Sort by checked date",
+  sortEvidence: "Sort by evidence level",
+  checkedPrefixSmall: "checked",
+  staleBadge: "Stale",
+  detailsShow: "Details",
+  detailsHide: "Close details",
+  detailRegion: "{name} details",
+  copyLink: "Copy link",
+  copyResultsLink: "Copy link to these results",
+  copied: "Link copied",
+  copyFailed: "Copy failed — copy the address from the bar instead.",
+  compare: "Compare",
+  comparing: "In comparison",
+  compareTitle: "Side-by-side comparison",
+  compareHint: "Two projects, the fields that decide the race, checked on the dates shown.",
+  compareClear: "Clear comparison",
+  srcTracker: "Tracker report",
+  srcProject: "Project page",
+  srcSession: "Session record",
+  srcDmca: "DMCA notice",
+  srcOther: "Source",
+
+  // Contact form
+  formHeading: "Send a message",
+  topicLabel: "Topic",
+  topicPlaceholder: "Choose a topic",
+  topicCorrection: "Row correction",
+  topicDeadSource: "Dead source",
+  topicNewProject: "Missing project",
+  topicOther: "Something else",
+  messageLabel: "Message",
+  messagePlaceholder: "What did you find? Paste the link or describe the row.",
+  messageRequired: "Write your message first.",
+  emailLabel: "Email (optional)",
+  emailHelp: "Only used to reply to you. Leave it out for an anonymous report.",
+  emailInvalid: "That email address does not look right.",
+  send: "Send message",
+  sending: "Sending…",
+  sentOk: "Message received — thank you. Corrections are answered first.",
+  sentFail: "The message could not be sent. Try again in a moment.",
+
+  // Legal pages
+  lastUpdated: "Last updated {date}",
+  backToBoard: "Back to today's board",
+  dmcaLinkLabel: "Take-Two DMCA notice, 24 Nov 2026",
+  detailChecked: "Checked",
+  faqHeading: "Frequently asked questions",
+  figHeroAlt: "A dark room at night with a single computer monitor glowing over a desk",
+  figHeroCaption: "Checked alone, at night, on a screen — the moment this board is built for. Photo: Phil Desforges via Pexels.",
+  figTimelineCaption: "The city at night — the open world every project on this board is trying to reach. Photo: Pexels.",
+  figTechnicalCaption: "Frame rates on this board are only meaningful next to the machine they were measured on. Photo: Armando Are via Pexels.",
+  figSourcesCaption: "Verified numbers come from watched sessions and published records, not from forum chatter. Photo: Pexels.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +105,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

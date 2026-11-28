@@ -1,0 +1,43 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "responseKeys": ["ok"],
+      "samples": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "responseKeys": ["ok", "id"],
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "email": "reader@example.com",
+              "message": "Saw a stale date on the board — reporting it."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "responseKeys": ["ok", "id"],
+      "samples": [
+        {
+          "request": {
+            "body": { "name": "page_view", "path": "/" }
+          }
+        }
+      ]
+    }
+  ]
+}

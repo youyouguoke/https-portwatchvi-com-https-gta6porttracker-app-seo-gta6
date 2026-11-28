@@ -1,0 +1,326 @@
+import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "@/lib/content";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Collapse, LedeMore } from "./Collapse";
+import { BoardTool, type EvidenceOption } from "./BoardTool";
+import { capabilityById } from "@/lib/capabilities";
+import { Prose, mdInline } from "./Prose";
+
+type PlanEntry = { path?: string; alt?: string };
+
+/** The home page: the dated verdict first, the board as the tool right under
+ * it, then what the verdict means (lede, one-line Q/A), then the sections
+ * that explain the standings, exactly in the order the approved copy lists
+ * them. The explanation sits under the tool so the first screen reads
+ * headline → verdict → tool, and the tool's own loop stays on one screen. */
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const answer = content.sections.find((section) => section.id === "answer") ?? content.sections[0];
+  const board = content.sections.find((section) => section.id === "status-board" && section.table);
+  const contract = capabilityById("board-search");
+  const evidenceInput = contract?.inputs.find((input) => input.id === "evidence");
+  const evidenceOptions: EvidenceOption[] = evidenceInput?.options ?? [{ value: "all", label: "All rows" }];
+  const dmcaRow = answer.table?.rows.find((row) => (row.sourceUrl ?? "").includes("dmca"));
+  const lastChecked = board?.table?.lastCheckedAt;
+
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} t={t} lastCheckedAt={lastChecked} />
+      <main id="main">
+        <div className="container page-root">
+          <section className="answer" id="answer" aria-labelledby="home-h1">
+            <div className="answer-main">
+              <h1 id="home-h1">{content.h1}</h1>
+              <div className="verdict-row">
+                <p className="verdict">
+                  <span className="answer-question">{answer.title}</span> {t.verdict}
+                </p>
+              </div>
+              <div className="stamp-meta">
+                <span className="stamp stamp-verified">Verified</span>
+                {dmcaRow?.sourceUrl ? (
+                  <a href={dmcaRow.sourceUrl} target="_blank" rel="noopener noreferrer">{t.dmcaLinkLabel}</a>
+                ) : null}
+              </div>
+            </div>
+          </section>
+
+          {board?.table ? (
+            <section className="tool-section" id="status-board" aria-label={t.boardRegion}>
+              <div className="section-head">
+                <h2>{board.title}</h2>
+              </div>
+              <BoardTool
+                table={board.table}
+                t={t}
+                capability={{ id: contract?.id ?? "board-search", operation: contract?.operation ?? "dataset-query" }}
+                evidenceOptions={evidenceOptions}
+              />
+
+<Collapse className="intro" deskOpen={true} summary={t.boardIntroSummary}>
+                  <p className="section-intro">{mdInline(board.body)}</p>
+                  {board.items?.map((item) => (
+                    <div className="mini-card" key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{mdInline(item.body)}</p>
+                    </div>
+                  ))}
+                </Collapse>
+            </section>
+          ) : null}
+
+          <section className="answer-detail" aria-label={answer.title}>
+            <div className="answer-grid">
+              <div>
+                <p className="lede clampable" id="answer-lede">{content.heroText}</p>
+                <LedeMore less={t.less} more={t.more} />
+                <div className="answer-ctas">
+                  {content.ctas.map((cta) =>
+                    cta.primary ? (
+                      <a key={cta.href} className="btn btn-primary" href={cta.href}>{cta.label}</a>
+                    ) : (
+                      <a key={cta.href} className="quiet-link" href={cta.href}>{cta.label}</a>
+                    ),
+                  )}
+                </div>
+              </div>
+              <div className="answer-aside">
+                {answer.table ? <QaTable table={answer.table} /> : null}
+                <p className="answer-body">{mdInline(answer.body)}</p>
+                {answer.items?.map((item) => (
+                  <div className="mini-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{mdInline(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {content.sections.map((section, index) => {
+            if (section.id === "answer" || section.id === "status-board") return null;
+            return <SectionBlock key={section.id} section={section} first={index === 2} t={t} config={config} />;
+          })}
+
+          <figure className="heroimage">
+            <img
+              src="/images/night-check-hero.png"
+              srcSet="/images/derived/night-check-hero.w480.webp 480w, /images/derived/night-check-hero.w960.webp 960w, /images/derived/night-check-hero.w1440.webp 1440w"
+              sizes="(max-width: 900px) 100vw, 1136px"
+              alt={t.figHeroAlt}
+              width={1200}
+              height={260}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{t.figHeroCaption}</figcaption>
+          </figure>
+
+          {content.faq?.length ? (
+            <section className="section faq">
+              <div className="proseblock">
+                <h2>{t.faqHeading}</h2>
+                {content.faq.map((qa) => (
+                  <div className="faq-item" key={qa.question}>
+                    <h3>{qa.question}</h3>
+                    <p>{qa.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
+
+function QaTable({ table }: { table: NonNullable<PageSection["table"]> }) {
+  const [questionLabel, answerLabel] = table.columns;
+  return (
+    <table className="qa">
+      <caption>{table.caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{questionLabel}</th>
+          <th scope="col">{answerLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row) => (
+          <tr key={row.cells[0]}>
+            <td>{row.cells[0]}</td>
+            <td>
+              <strong>{row.cells[1]}</strong>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function SectionBlock({
+  section,
+  first,
+  t,
+  config,
+}: {
+  section: PageSection;
+  first: boolean;
+  t: UiStrings;
+  config: NativeRouteProps["config"];
+}) {
+  const plan = ((config as { assetPlan?: PlanEntry[] }).assetPlan ?? []) as PlanEntry[];
+
+  const figure = (image: string, caption: string) => {
+    const entry = plan.find((candidate) => candidate.path === `/images/${image}.png`);
+    return (
+      <figure className="media">
+        <img
+          src={`/images/${image}.png`}
+          srcSet={`/images/derived/${image}.w480.webp 480w, /images/derived/${image}.w960.webp 960w, /images/derived/${image}.w1440.webp 1440w`}
+          sizes="(max-width: 900px) 92vw, 560px"
+          alt={entry?.alt ?? ""}
+          width={940}
+          height={650}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    );
+  };
+
+  switch (section.id) {
+    case "timeline":
+      return (
+        <section id={section.id} className={"section" + (first ? " first" : "")}>
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
+          </div>
+          {figure("timeline-night-city", t.figTimelineCaption)}
+          <div className="steps">
+            {(section.steps ?? section.items ?? []).map((step, index) => (
+              <div className="step" key={step.title}>
+                <span className="step-num" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{mdInline(step.body)}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    case "technical":
+      return (
+        <section id={section.id} className="section">
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
+          </div>
+          <div className="media-grid">
+            {figure("port-hardware", t.figTechnicalCaption)}
+            <div className="cards stack">
+              {section.items?.map((item) => (
+                <div className="card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{mdInline(item.body)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "reading":
+      return (
+        <section id={section.id} className="section">
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
+          </div>
+          <div className="cards solo">
+            {section.items?.map((item) => (
+              <div className="card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{mdInline(item.body)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    case "standings":
+      return (
+        <section id={section.id} className="section">
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
+          </div>
+          <div className="cards two">
+            {section.items?.map((item) => (
+              <div className="card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{mdInline(item.body)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    case "sources":
+      return (
+        <section id={section.id} className="section">
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
+          </div>
+          <div className="band">
+            <div className="cards three">
+              {section.items?.map((item) => (
+                <div className="card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <Prose text={item.body} />
+                </div>
+              ))}
+            </div>
+            {figure("port-sources", t.figSourcesCaption)}
+          </div>
+        </section>
+      );
+    case "expectations":
+      return (
+        <section id={section.id} className="section">
+          <div className="proseblock">
+            <h2>{section.title}</h2>
+            <Prose text={section.body} />
+          </div>
+          <div className="cards three">
+            {section.items?.map((item) => (
+              <div className="card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{mdInline(item.body)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    default:
+      return (
+        <section id={section.id} className="section">
+          <div className="proseblock">
+            <h2>{section.title}</h2>
+            <Prose text={section.body} />
+            {section.items?.map((item) => (
+              <div className="mini-card" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{mdInline(item.body)}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+  }
+}
