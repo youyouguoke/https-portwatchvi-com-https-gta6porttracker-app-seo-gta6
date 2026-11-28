@@ -9,7 +9,7 @@ import { reportEvent } from "@/lib/telemetry";
 
 export type EvidenceOption = { value: string; label: string };
 type SortKey = "project" | "checked" | "evidence";
-type BoardState = "idle" | "success" | "empty" | "error" | "validation_error";
+type BoardState = "idle" | "success" | "empty" | "error";
 type Copied = "project" | "results" | "failed" | null;
 
 type RowMeta = PageTable["rows"][number];
@@ -61,6 +61,7 @@ export function BoardTool({
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [copied, setCopied] = useState<Copied>(null);
   const [state, setState] = useState<BoardState>("idle");
+  const [runNonce, setRunNonce] = useState(0);
   const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>([]);
   const [emptyMessage, setEmptyMessage] = useState("");
   const [emptyDetail, setEmptyDetail] = useState("");
@@ -102,13 +103,18 @@ export function BoardTool({
     if (project) setDetailKey(project);
   }, []);
 
+  const emptyPressRef = useRef(false);
+
   useEffect(() => {
     if (!readyRef.current) return;
     let cancelled = false;
     void (async () => {
-      if (appliedQuery.length > 80) {
-        setState("validation_error");
+      if (appliedQuery.trim() === "" && emptyPressRef.current) {
+        emptyPressRef.current = false;
+        setState("empty");
         setResultRows([]);
+        setEmptyMessage(t.emptySearchTitle);
+        setEmptyDetail(t.emptySearchHint);
         return;
       }
       try {
@@ -151,7 +157,7 @@ export function BoardTool({
     return () => {
       cancelled = true;
     };
-  }, [appliedQuery, evidence, dataset, ageDays]);
+  }, [appliedQuery, evidence, dataset, ageDays, runNonce]);
 
   // Keep the address bar shareable without reloading.
   useEffect(() => {
@@ -269,6 +275,8 @@ export function BoardTool({
 
   function clearAll() {
     setQuery("");
+    setQuery("");
+    setRunNonce((n) => n + 1);
     applyQuery("");
     setEvidence("all");
     setDetailKey(null);
@@ -318,8 +326,7 @@ export function BoardTool({
             value={query}
             onChange={onSearchChange}
             onKeyDown={onSearchKeyDown}
-            aria-invalid={state === "validation_error" || undefined}
-            aria-describedby={state === "validation_error" ? "board-search-error" : undefined}
+            aria-invalid={undefined}
           />
         </div>
         <span className="search-count" aria-live="polite">
@@ -335,14 +342,11 @@ export function BoardTool({
           className="btn btn-primary primary"
           data-primary
           data-jtbd-action="search-board"
-          onClick={() => { window.clearTimeout(debounceRef.current); setAppliedQuery(query); }}
+          onClick={() => { window.clearTimeout(debounceRef.current); emptyPressRef.current = query.trim() === ""; setAppliedQuery(query); }}
         >
           {t.searchAction}
         </button>
       </div>
-      {state === "validation_error" ? (
-        <p className="validation-line" id="board-search-error" role="alert">{t.searchTooLong}</p>
-      ) : null}
       <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence">
         {evidenceOptions.map((option) => (
           <button
@@ -491,7 +495,7 @@ export function BoardTool({
         </div>
       ) : null}
 
-      {compareRows.length === 2 ? (
+      {compareRows.length === 2 && detailKey === null ? (
         <div className="compare-panel" role="region" aria-label={t.compareTitle}>
           <div className="compare-head">
             <h3>{t.compareTitle}</h3>

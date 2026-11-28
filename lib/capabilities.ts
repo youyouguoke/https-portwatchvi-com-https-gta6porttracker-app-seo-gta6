@@ -63,13 +63,7 @@ export const capabilityContracts: CapabilityContract[] = [
       "error": "A quiet inline line: the board data failed to load, with the last checked date",
       "empty": "No matching projects, kept as a quiet line under the search field with a clear button"
     },
-    "validation": [
-      {
-        "id": "query-length",
-        "rule": "query at most 80 characters",
-        "message": "Search text is too long"
-      }
-    ],
+    "validation": [],
     "limits": {
       "maxInputBytes": 1024,
       "notes": "Runs entirely client-side over the published rows; no network call."

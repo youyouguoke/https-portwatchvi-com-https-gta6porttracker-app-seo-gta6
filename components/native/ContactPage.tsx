@@ -1,11 +1,13 @@
 import type { NativeRouteProps } from "./registry";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
+import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ContactForm } from "./ContactForm";
 import { mdInline } from "./Prose";
 
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const schemaDate = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   const [first, second, ...rest] = content.sections;
 
   return (
@@ -36,6 +38,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
                   <p>{mdInline(section.body)}</p>
                 </section>
               ))}
+              {schemaDate ? (
+                <p className="legal-updated">
+                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate) })}</time>
+                </p>
+              ) : null}
             </div>
           ) : null}
         </article>

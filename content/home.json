@@ -236,7 +236,7 @@
     {
       "id": "timeline",
       "title": "How the race started",
-      "body": "The board is three weeks old because the game is. These are the dated events that built today's standings, each traceable to a public source.",
+      "body": "The board is as old as the game is. These are the dated events that built today's standings, each traceable to a public source.",
       "steps": [
         {
           "title": "25–26 November: first in-game results",
@@ -361,7 +361,8 @@
       {
         "@type": "WebSite",
         "name": "GTA 6 Port Radar",
-        "url": "https://site.example/"
+        "url": "https://site.example/",
+        "dateModified": "2026-11-27"
       },
       {
         "@type": "SoftwareApplication",

@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
-import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
@@ -39,6 +40,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
               <div className="stamp-meta">
                 <span className="stamp stamp-verified">Verified</span>
+                {lastChecked ? (
+                  <span className="stamp-checked">
+                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked) })}</time>
+                  </span>
+                ) : null}
                 {dmcaRow?.sourceUrl ? (
                   <a href={dmcaRow.sourceUrl} target="_blank" rel="noopener noreferrer">{t.dmcaLinkLabel}</a>
                 ) : null}
@@ -58,7 +64,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 evidenceOptions={evidenceOptions}
               />
 
-<Collapse className="intro" deskOpen={true} summary={t.boardIntroSummary}>
+          <Collapse className="intro" deskOpen={false} summary={t.boardIntroSummary}>
                   <p className="section-intro">{mdInline(board.body)}</p>
                   {board.items?.map((item) => (
                     <div className="mini-card" key={item.title}>
@@ -75,6 +81,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <div>
                 <p className="lede clampable" id="answer-lede">{content.heroText}</p>
                 <LedeMore less={t.less} more={t.more} />
+                <p className="answer-body">{mdInline(answer.body)}</p>
                 <div className="answer-ctas">
                   {content.ctas.map((cta) =>
                     cta.primary ? (
@@ -87,7 +94,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
               <div className="answer-aside">
                 {answer.table ? <QaTable table={answer.table} /> : null}
-                <p className="answer-body">{mdInline(answer.body)}</p>
                 {answer.items?.map((item) => (
                   <div className="mini-card" key={item.title}>
                     <h3>{item.title}</h3>
@@ -198,11 +204,13 @@ function SectionBlock({
     case "timeline":
       return (
         <section id={section.id} className={"section" + (first ? " first" : "")}>
-          <div className="section-head">
-            <h2>{section.title}</h2>
-            <p className="section-intro">{mdInline(section.body)}</p>
+          <div className="split-head">
+            <div className="section-head">
+              <h2>{section.title}</h2>
+              <p className="section-intro">{mdInline(section.body)}</p>
+            </div>
+            {figure("timeline-night-city", t.figTimelineCaption)}
           </div>
-          {figure("timeline-night-city", t.figTimelineCaption)}
           <div className="steps">
             {(section.steps ?? section.items ?? []).map((step, index) => (
               <div className="step" key={step.title}>
@@ -293,8 +301,10 @@ function SectionBlock({
     case "expectations":
       return (
         <section id={section.id} className="section">
-          <div className="proseblock">
+          <div className="section-head">
             <h2>{section.title}</h2>
+          </div>
+          <div className="proseblock">
             <Prose text={section.body} />
           </div>
           <div className="cards three">

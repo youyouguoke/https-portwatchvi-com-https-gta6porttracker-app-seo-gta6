@@ -34,6 +34,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact GTA 6 Port Radar"
+    "name": "Contact GTA 6 Port Radar",
+    "dateModified": "2026-11-28"
   }
 }
