@@ -77,6 +77,11 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 {t.methodologyLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/is-it-safe/">
+                {t.safetyGuideLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

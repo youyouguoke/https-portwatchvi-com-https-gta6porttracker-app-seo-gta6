@@ -98,6 +98,11 @@
       "id": "report-a-project",
       "title": "Missing a project? Spot something wrong?",
       "body": "The list is only as complete as its sources, so gaps and errors are treated as part of the check, not an exception to it. If a public project is missing, a state is stale or a field reads wrong, [report it on the contact page](/contact/) — the same door players and project authors use. Reports are reviewed the same day, and a correction that holds is published with a dated record, so the fix stays on the record too."
+    },
+    {
+      "id": "related-pages",
+      "title": "Related pages",
+      "body": "If the next question is whether downloading one of these ports is safe, [Is the GTA 6 PC port safe? What the evidence shows](/is-it-safe/) collects the fake-download and malware evidence in one place."
     }
   ],
   "faq": [

@@ -149,6 +149,17 @@
       "navLabel": "Projects",
       "lastModified": "2026-11-28",
       "canonical": "/projects/"
+    },
+    {
+      "path": "/is-it-safe/",
+      "contentKey": "is-it-safe",
+      "role": "guide",
+      "title": "Is the GTA 6 PC Port Safe? | GTA 6 Port Radar",
+      "description": "Rockstar hasn't announced a GTA 6 PC version. See why unofficial builds carry risk, what the Take-Two DMCA notice signals, and how to judge the evidence.",
+      "index": true,
+      "navLabel": "Is it safe?",
+      "lastModified": "2026-11-28",
+      "canonical": "/is-it-safe/"
     }
   ],
   "nav": [
@@ -159,6 +170,10 @@
     {
       "label": "Projects",
       "href": "/projects/"
+    },
+    {
+      "label": "Is it safe?",
+      "href": "/is-it-safe/"
     }
   ],
   "navGroups": [],
@@ -1013,6 +1028,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Is the GTA 6 PC port safe?",
+          "href": "/is-it-safe/"
         },
         {
           "label": "Contact",

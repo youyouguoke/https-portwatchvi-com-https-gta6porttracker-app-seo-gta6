@@ -364,15 +364,23 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
   .bar-inner { flex-wrap: nowrap; gap: 6px; padding-block: 8px; }
   .brand { font-size: 13px; gap: 6px; white-space: nowrap; }
   .brand img { width: 24px; height: 24px; }
-  /* Three nav links (Tracker, Projects, Contact) plus the theme button need
-     this one row: on phones the logo stands for the name — the link keeps
-     its aria-label and the page h1 names the site right below. */
+  /* Four nav links (Tracker, Projects, Is it safe?, Contact) plus the theme
+     button need this one row: on phones the logo stands for the name — the
+     link keeps its aria-label and the page h1 names the site right below. */
   .brand .brand-name { display: none; }
-  .bar nav { gap: 4px; margin-left: auto; }
-  .bar nav a { padding: 8px 10px; font-size: 14px; min-height: 40px; display: inline-flex; align-items: center; }
+  .bar nav { gap: 2px; margin-left: auto; }
+  .bar nav a { padding: 8px 6px; font-size: 13.5px; min-height: 40px; display: inline-flex; align-items: center; }
   .bar-right { width: auto; }
   .bar .freshness { display: none; }
-  .theme-btn { padding: 8px 10px; font-size: 13px; }
+  .theme-btn { padding: 8px 8px; font-size: 13px; }
+}
+
+/* Narrowest phones: keep each of the four nav labels on one line by giving
+   the header back some of the container's side padding. */
+@media (max-width: 380px) {
+  .bar .container { padding-inline: 10px; }
+  .bar nav a { padding: 8px 5px; font-size: 13px; white-space: nowrap; }
+  .theme-btn { padding: 8px 6px; }
 }
 .searchfield input { appearance: none; background: var(--surface-raised); color: var(--text); border: 1.5px solid var(--control-edge); border-radius: var(--radius); font: inherit; font-size: 16px; padding: 12px 16px; min-height: 48px; width: 100%; }
 .searchfield input::placeholder { color: var(--text-quiet); }

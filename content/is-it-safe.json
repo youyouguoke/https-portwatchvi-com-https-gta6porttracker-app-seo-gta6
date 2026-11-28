@@ -1,0 +1,98 @@
+{
+  "title": "Is the GTA 6 PC Port Safe? | GTA 6 Port Radar",
+  "description": "Rockstar hasn't announced a GTA 6 PC version. See why unofficial builds carry risk, what the Take-Two DMCA notice signals, and how to judge the evidence.",
+  "h1": "Is the GTA 6 PC Port Safe? What the Evidence Shows",
+  "heroText": "The short answer is the same today as it has been since the console release: Rockstar has not announced an official GTA 6 PC version, so every 'GTA 6 PC port' in circulation is unofficial — and no download page can promise that risk away in either direction. The risk has to be judged from public evidence: who stands behind a project, what an outsider can open and check, and what the dated record shows. That judgment is a learnable skill, and this page teaches it, with worked examples from the board.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the tracked projects",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-risk-means",
+      "title": "What risk means for an unofficial build",
+      "body": "Risk, here, is not a vibe or a rumor. It comes from three concrete gaps between an official release and an unofficial one — gaps that exist no matter how sincere a project's authors are.",
+      "items": [
+        {
+          "title": "No Rockstar signature",
+          "body": "Official software is built, signed and distributed by the company accountable for it. An unofficial build is none of those things: nobody outside the project can confirm who compiled the files, or what else is in them. Accountability is the safety mechanism, and it is absent by definition."
+        },
+        {
+          "title": "Unknown origins",
+          "body": "The files behind a 'download' have usually passed through mirrors, re-uploads and repacks that nobody audits. Once a build leaves its original source, its history cannot be reconstructed — so the file on offer is not necessarily the file whose reputation you may have read about."
+        },
+        {
+          "title": "Why antivirus tools flag them",
+          "body": "Security software flags unsigned files from unverified sources on sight. That is the tool working as designed, not a verdict about any particular project — the flag tells you the file cannot be vouched for, which is the same conclusion the public evidence reaches anyway."
+        }
+      ]
+    },
+    {
+      "id": "dmca-notice",
+      "title": "The dated public signal: Take-Two's DMCA notice",
+      "body": "On 24 November 2026, Take-Two — Rockstar's parent company — issued a DMCA notice against unofficial GTA 6 port projects. A DMCA notice is a formal copyright takedown demand: the instrument a rights holder uses to have material removed from public distribution. Whatever else it is, it is public and dated, which makes it the clearest signal on the record of where the legal position around these projects stands.\n\nIt signals enforcement, and it predicts practical things: project files and repositories disappear without warning, so a link that worked last week may be gone today. What it does not do is speak to your safety as a player — it is a statement about distribution rights, not about whether any build runs clean. Legal position and file safety are different questions, and the notice answers only the first one."
+    },
+    {
+      "id": "judge-the-evidence",
+      "title": "How to judge a project from the public evidence",
+      "body": "You do not have to take anyone's word for a project's condition — including ours. Trustworthiness can be read from three things anyone can check from the outside. Are the sources visible: can you open the evidence yourself? Are the reports dated: does freshness carry a date, or is 'just dropped' doing a date's job? Is there a track record: have the project's earlier public claims held up? Three yes-or-no questions, and most of the fog around a project clears.\n\nIt is the same discipline the board applies to every row. Run the three checks on any entry of the [tracked projects board](/projects/) — each row shows its evidence grade and its check date together — and read [how the evidence levels are assigned](/methodology/) before you weigh anything graded as a claim.",
+      "items": [
+        {
+          "title": "A row you can re-check",
+          "body": "Take a project whose every claim resolves to something open: a public repository with a commit history, updates that carry dates, a named test environment, limitations stated in the project's own words. Anyone can open each link and re-check the row — which is why official statements and open repositories grade at the top of the evidence scale: the evidence re-checks itself."
+        },
+        {
+          "title": "A claim that stays a claim",
+          "body": "Now take a 'fully playable, missions included' milestone circulating as a screenshot or a forum post: no linkable source, no date, an author whose earlier claims cannot be audited. However detailed it sounds, it grades at the bottom of the scale. Author self-reports and community reports are reported as claims on the board, and they stay claims until something open and checkable backs them."
+        },
+        {
+          "title": "Where the verdict lives",
+          "body": "The board does not ask you to trust its verdicts; it shows the workings. Evidence grade, check date and a link to the source sit on the row itself, so the answer to 'how much should I believe this?' is one click from the row, not in a footnote."
+        }
+      ]
+    },
+    {
+      "id": "what-this-page-will-never-do",
+      "title": "What this page will never do",
+      "body": "Plainly: this page contains no download links, no install steps and no 'how to run it' advice — not for any project, at any evidence level. GTA 6 Port Radar documents risk from public sources; it never hosts or links game files, executables, disk images or magnet links. A page about safety that handed you the thing it warns about would undo itself in one click.\n\nWhat the site will take you to is evidence: what is claimed, what is checkable, and what grade the claim carries. The step beyond that — running unverified software — is the one this page exists to help you think about, not take."
+    },
+    {
+      "id": "safe-path-today",
+      "title": "The safe path today",
+      "body": "The only GTA 6 PC version with no risk to judge is the one Rockstar ships itself. Until it is announced there is nothing official to install — waiting is not missing out; it is the verdict. And when the announcement comes, it will be unmistakable: a statement from Rockstar itself, linkable and dated, the one kind of evidence that needs no interpretation.\n\nThat is what the board will be for on that day: the same daily check that currently records the unofficial scene will carry the official PC status the day it is verifiable, with the announcement linked and dated — so you hear it from the source rather than from a download page claiming to be one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "My antivirus flagged a GTA 6 port file. Should I add an exception?",
+      "answer": "No. We cannot inspect, clear or compare any download — the board tracks projects from public sources, never files — and we will not advise anyone past a security warning. A flag might be overcautious or exactly right; the public evidence cannot settle which, and that inability is part of the risk this page documents."
+    },
+    {
+      "question": "How do fake 'GTA 6 PC download' scams usually work?",
+      "answer": "The common pattern is impersonation: a site or video presents itself as the official PC port and monetizes the gap. Typical forms are a payment or 'beta key' for software that would be free if it were real, surveys and account sign-ups that harvest personal details, and installers whose real payload is unrelated malware."
+    },
+    {
+      "question": "Does the Take-Two DMCA notice mean a PC version is coming?",
+      "answer": "No — and it does not mean the unofficial scene is over either. A takedown is enforcement against specific public material, not a statement about Rockstar's release plans in either direction. Read it as exactly what it is: the legal position on record, not a roadmap."
+    },
+    {
+      "question": "How would I recognize a real official announcement when it comes?",
+      "answer": "By its source, not its styling. A real announcement originates from Rockstar's own channels and is then reported everywhere; anything that appears first on a download page, a Discord server or a 'leak' account is not an announcement, whatever it looks like. On the board, official status is only ever sourced to Rockstar's own statement — never to secondhand reports of one."
+    },
+    {
+      "question": "Do 'gameplay proof' videos count as evidence?",
+      "answer": "As an author self-report, yes; as proof, no. Footage is the easiest kind of claim to stage or edit, and a video cannot be re-checked the way an open repository can. The board treats footage like any other author's word: worth recording, never a measured result."
+    },
+    {
+      "question": "If a project is genuine hobbyist work, doesn't that make it safe?",
+      "answer": "It makes it well-intentioned, which is a different thing. The risk comes from what an outsider cannot verify — who compiled the files, and the path they took to reach you. Good intentions do not change either fact, which is why respecting a project and running it are separate decisions."
+    }
+  ]
+}
