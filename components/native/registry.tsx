@@ -11,6 +11,7 @@ import TermsPage from "./TermsPage";
 import MethodologyPage from "./MethodologyPage";
 import ProjectsPage from "./ProjectsPage";
 import IsItSafePage from "./IsItSafePage";
+import CanIRunItPage from "./CanIRunItPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -30,4 +31,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/projects/": ProjectsPage,
   "/is-it-safe/": IsItSafePage,
+  "/can-i-run-it/": CanIRunItPage,
 };

@@ -160,6 +160,17 @@
       "navLabel": "Is it safe?",
       "lastModified": "2026-11-28",
       "canonical": "/is-it-safe/"
+    },
+    {
+      "path": "/can-i-run-it/",
+      "contentKey": "can-i-run-it",
+      "role": "guide",
+      "title": "Can Your PC Run a GTA 6 Port? | GTA 6 Port Radar",
+      "description": "No GTA 6 PC requirements exist yet. See what verified port tests measure, why min-spec claims don't compare, and what to check when Rockstar announces.",
+      "index": true,
+      "navLabel": "Can I Run It",
+      "lastModified": "2026-11-28",
+      "canonical": "/can-i-run-it/"
     }
   ],
   "nav": [
@@ -174,6 +185,10 @@
     {
       "label": "Is it safe?",
       "href": "/is-it-safe/"
+    },
+    {
+      "label": "Can I Run It",
+      "href": "/can-i-run-it/"
     }
   ],
   "navGroups": [],
@@ -634,20 +649,36 @@
       "acceptance": [
         {
           "id": "search-finds-one-project",
-          "inputs": { "query": "CGBJ" },
+          "inputs": {
+            "query": "CGBJ"
+          },
           "expectedState": "success",
           "expect": [
-            { "kind": "contains", "value": "CGBJ" },
-            { "kind": "contains", "value": "projects shown" }
+            {
+              "kind": "contains",
+              "value": "CGBJ"
+            },
+            {
+              "kind": "contains",
+              "value": "projects shown"
+            }
           ]
         },
         {
           "id": "search-finds-unconfirmed-row",
-          "inputs": { "query": "ZETTROX" },
+          "inputs": {
+            "query": "ZETTROX"
+          },
           "expectedState": "success",
           "expect": [
-            { "kind": "contains", "value": "ZETTROX" },
-            { "kind": "contains", "value": "projects shown" }
+            {
+              "kind": "contains",
+              "value": "ZETTROX"
+            },
+            {
+              "kind": "contains",
+              "value": "projects shown"
+            }
           ]
         }
       ],
@@ -1049,6 +1080,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "Can your PC run a GTA 6 port?",
+          "href": "/can-i-run-it/"
         },
         {
           "label": "Is the GTA 6 PC port safe?",

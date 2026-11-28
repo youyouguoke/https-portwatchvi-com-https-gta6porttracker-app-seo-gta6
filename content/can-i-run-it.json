@@ -1,0 +1,109 @@
+{
+  "title": "Can Your PC Run a GTA 6 Port? | GTA 6 Port Radar",
+  "description": "No GTA 6 PC requirements exist yet. See what verified port tests measure, why min-spec claims don't compare, and what to check when Rockstar announces.",
+  "h1": "Can Your PC Run a GTA 6 Port?",
+  "heroText": "The honest answer, dated to the board's latest daily check: no public build runs GTA 6 at playable speed today, so no hardware spec makes an unofficial port playable, and Rockstar has announced no official PC system requirements. There is no minimum-spec table for your machine to be measured against yet — 'can I run it?' is a question with no number behind it. This page covers what the verified figures do say, why a port's 'min-spec' claims don't compare, and what changes the day real requirements arrive.",
+  "ctas": [
+    {
+      "label": "Open the live status board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the tracked projects",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-numbers-say",
+      "title": "What the verified numbers say about hardware",
+      "body": "Every performance figure on the board is checked daily against its source, which makes these the port numbers this site can stand behind. What they show is consistent: the verified tests report single-digit frame rates even on high-end GPUs. The discipline matters as much as the number — each figure is tied to its exact machine and its exact test scene, because those two facts change what the figure means.",
+      "items": [
+        {
+          "title": "A figure is a measurement, not a verdict",
+          "body": "A row on the board reads as a complete sentence: this build, on this machine, in this test scene, reached this frame rate, as reported by this source, checked on this date. Every part of that sentence carries weight. Change the machine or the scene and the figure changes with it — which is why no figure is ever presented as 'what this GPU gets', only as what that build did, there, that day."
+        },
+        {
+          "title": "Why the build is the bottleneck",
+          "body": "At speeds this low on hardware this capable, the limiting factor in every verified test is the state of the software, not the card. Read a slow figure as a report on the build's current condition — not as advice about your machine, and not as a purchase decision waiting to happen. No upgrade follows from these rows, because no row describes a hardware floor."
+        },
+        {
+          "title": "What the figures are not",
+          "body": "They are not a preview of the official port. An unofficial build's frame rate on a given GPU tells you nothing about what Rockstar's own PC version would require: different software, different engineering, different targets. The only specs that will ever describe the official game are the ones Rockstar publishes itself."
+        }
+      ]
+    },
+    {
+      "id": "why-claims-dont-compare",
+      "title": "Why a port's 'min-spec' claim isn't a system requirement",
+      "body": "Port projects sometimes publish minimum-spec claims — 'runs on mid-range hardware', or a named card and a frame rate. It is tempting to file those next to the official requirements of released games. They are not the same kind of statement, and the difference is structural, not a matter of degree: official requirements describe shipped software anyone can buy and test, while port claims come from unreleased builds that outsiders cannot run, on hardware this site cannot verify. The board therefore reports them as claims, at whatever evidence level the claim earns — never as a spec sheet.",
+      "items": [
+        {
+          "title": "An official requirement is accountable",
+          "body": "It comes from the publisher, describes software that exists and is on sale, and can be checked by anyone who owns a copy. If it is wrong, the publisher hears about it. That accountability is what makes a requirement usable for deciding whether to buy."
+        },
+        {
+          "title": "A port claim has nothing to re-run",
+          "body": "The build behind the claim is unreleased, so no outsider can install it and test the number for themselves, and the hardware it ran on is reported rather than verified. A figure nobody else can reproduce is a report — and it stays a report on the board until something open and checkable backs it."
+        },
+        {
+          "title": "How the board keeps them apart",
+          "body": "Claims are graded, not tabulated: an author self-report and a verified measurement never share a lane, whatever their numbers say. You can see every tracked project's claims at their grade, next to their sources and check dates, on the [projects list](/projects/)."
+        }
+      ]
+    },
+    {
+      "id": "when-rockstar-announces",
+      "title": "What changes the day Rockstar announces PC requirements",
+      "body": "This page is built to be superseded. The day Rockstar announces an official PC version with system requirements, the honest answer above gives way to something better: real minimum and recommended specs, from the one source accountable for them. That announcement will be a dated, linkable statement — the top grade of evidence — and the board will carry it the day it is verifiable, so this page's job shifts from explaining an absence to reading real numbers.",
+      "items": [
+        {
+          "title": "The answer flips, not fades",
+          "body": "'Can I run it?' becomes a question with an actual answer: compare your machine against the published minimum and recommended specs. This guide stays useful as the manual for reading them — what a minimum spec promises, what a recommended one assumes, and where the gap between them matters."
+        },
+        {
+          "title": "Until then, nothing substitutes",
+          "body": "No leak, estimate or port claim takes the place of an announcement, whatever format it arrives in. The board's rule already covers this: official PC status is sourced only to Rockstar's own statement, never to secondhand reports of one."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-hardware-column",
+      "title": "How to read the board's hardware column",
+      "body": "On the board, the hardware column answers one question: what machine was this figure reported on? 'Reported on' means exactly that — the machine named in the source, carried with its check date — not a class verdict about a GPU model and not a recommendation to buy one. Two rows can name the same card and carry different figures, because the build, the test scene and the day can all differ. That is why the column exists: so like is compared with like.",
+      "items": [
+        {
+          "title": "'Reported on' is provenance, not performance",
+          "body": "The phrase marks where a figure comes from, not what the hardware can do. A card appearing in a row is not being benchmarked, endorsed or recommended — it is the machine the source ran the test on, nothing more."
+        },
+        {
+          "title": "Read the scene with the machine",
+          "body": "A frame-rate figure without its test scene cannot be compared to any other figure, so the board keeps the pair together: machine, scene, figure, grade, date, source. When you quote a number from the board, quote it as a pair — a figure on its own is a sentence with the subject missing."
+        },
+        {
+          "title": "Every figure carries its grade",
+          "body": "The evidence level behind each figure, and the grading rules that decide it, are set out on the [methodology page](/methodology/). Check the grade before you weigh the number — a measurement from a source anyone can open and a self-report are labelled differently for exactly that reason."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can my PC run GTA 6 now?",
+      "answer": "No — and today the answer has nothing to do with your machine. No public build reaches playable speed on any hardware, so no upgrade changes the result. Hardware starts to matter again on the day official requirements exist, and the [live status board](/)'s dated answer will show when that happens."
+    },
+    {
+      "question": "What specs will the GTA 6 PC port need?",
+      "answer": "Nobody outside Rockstar can say. Requirements are written by a publisher against shipped software, and there is nothing shipped to write them against yet — every figure circulating today is a placeholder, not a spec. When Rockstar publishes real minimum and recommended specs, this page's answer changes with them."
+    },
+    {
+      "question": "Why can't I compare a port's min-spec claim with official requirements?",
+      "answer": "Because one is accountable and reproducible and the other is neither. An official requirement describes released software anyone can test; a port claim describes an unreleased build on hardware nobody outside the project has verified. Sincere or not, a claim no one can re-run is a report — which is why the board grades reports rather than listing them alongside requirements."
+    },
+    {
+      "question": "Where do the board's frame-rate numbers come from?",
+      "answer": "From the board's own daily checks. Each figure is taken from its original source and published with the exact machine and test scene it was measured on, its evidence grade and its check date — nothing is estimated or modeled, so a figure on the board always has a source behind it. You can read today's figures on the [live status board](/), and each project's claims and history on the [tracked projects list](/projects/)."
+    }
+  ]
+}
