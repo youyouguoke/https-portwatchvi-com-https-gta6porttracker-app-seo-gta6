@@ -1,0 +1,401 @@
+{
+  "title": "GTA 6 PC port tracker — Port Radar",
+  "description": "Is GTA 6 playable on PC yet? GTA 6 Port Radar tracks every unofficial GTA 6 PC port project, with frame rates, evidence levels and sources checked daily.",
+  "h1": "GTA 6 PC port tracker",
+  "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself.",
+  "ctas": [
+    {
+      "label": "Check today's board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Report a correction",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "Is GTA 6 playable on PC yet?",
+      "body": "No. Nothing runs the game at playable speed. The furthest efforts get into the game's open world at single-digit frame rates, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings.",
+      "items": [
+        {
+          "title": "What the community has actually built",
+          "body": "About ten projects are racing to run the leaked Xbox code on PC. The furthest public builds reach the open world at single-digit frame rates; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
+        }
+      ],
+      "table": {
+        "caption": "Today's one-line answer",
+        "columns": [
+          "Question",
+          "Answer as of 27 November 2026"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Is there an official GTA 6 PC port?",
+              "No. Console only since 19 November 2026."
+            ],
+            "status": "working",
+            "recordKey": "answer-official",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gtapcport.org/"
+          },
+          {
+            "cells": [
+              "Does any community build play the game?",
+              "Into the open world, at 3–22 fps depending on the project. Not playable."
+            ],
+            "status": "working",
+            "recordKey": "answer-community",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gta6pcporttracker.com/"
+          },
+          {
+            "cells": [
+              "What happened on 24 November?",
+              "Take-Two filed a DMCA takedown that disabled the Leonida project and 3,007 repositories on GitHub."
+            ],
+            "status": "expired",
+            "recordKey": "answer-dmca",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "status-board",
+      "title": "Every GTA 6 PC port project, today",
+      "body": "The table below is the board. Each row names the furthest confirmed point a build has reached, the frame rate and hardware it was reported on, and the date it was last seen. Frame rates are not comparable across rows: each comes from a different machine and scene, which is exactly why we keep the hardware next to the number. Found a row that is wrong, stale, or missing a project? [Report a correction](/contact/) and it gets checked the same day. Verified numbers carry their source: the [Take-Two DMCA notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) is public in GitHub's own log.",
+      "items": [
+        {
+          "title": "What the rows cover",
+          "body": "These are the projects a visitor can actually check. PortWatch's snapshot counted 16 projects including private builds, watchlist entries and offline efforts ([gta6port.app](https://gta6port.app/), read 27 Nov 2026); the rows above are the ones with a public state worth reading."
+        }
+      ],
+      "table": {
+        "caption": "GTA 6 PC port projects: status checked 27 November 2026",
+        "columns": [
+          "Project",
+          "Code",
+          "Furthest confirmed point",
+          "Frame rate and hardware",
+          "Evidence level"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Belobug build",
+              "Private build, public AMD repo",
+              "Missions in an open world that looks close to retail",
+              "~3 fps (PortWatch footage), 5–7 fps per project README, 25 Nov",
+              "Reported"
+            ],
+            "status": "working",
+            "recordKey": "belobug-build",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://gta6pcporttracker.com/"
+          },
+          {
+            "cells": [
+              "CGBJ",
+              "Private code",
+              "Story rated 80% by its own owner",
+              "~25 fps, verified by PortWatch in an observed session",
+              "Verified"
+            ],
+            "status": "working",
+            "recordKey": "cgbj",
+            "evidenceRefs": [
+              "ev_056"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://gta6port.app/"
+          },
+          {
+            "cells": [
+              "AvatarManz (VIctory 7900XTX)",
+              "Public repository",
+              "In control of the world",
+              "9–10 fps with ray tracing on, 16–25 fps off, RX 7900 XTX",
+              "Reported"
+            ],
+            "status": "working",
+            "recordKey": "avatarmanz",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gtapcport.org/"
+          },
+          {
+            "cells": [
+              "victory-fork",
+              "Public repository",
+              "Past the first boat mission",
+              "7.5–8.5 fps, i7-14700KF and RTX 4070, 26 Nov README",
+              "Reported"
+            ],
+            "status": "working",
+            "recordKey": "victory-fork",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://gta6pcporttracker.com/"
+          },
+          {
+            "cells": [
+              "Belobug AMD fork",
+              "Public repository",
+              "13–22 fps indoors",
+              "6–10 fps in busy streets",
+              "Reported"
+            ],
+            "status": "working",
+            "recordKey": "belobug-amd",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gtapcport.org/"
+          },
+          {
+            "cells": [
+              "XCL",
+              "Open source compatibility layer",
+              "World renders, Xbox Series mode",
+              "~5 fps in the world, RTX 5090 NVIDIA branch",
+              "Reported"
+            ],
+            "status": "working",
+            "recordKey": "xcl",
+            "evidenceRefs": [
+              "ev_051",
+              "ev_052"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gtapcport.org/"
+          },
+          {
+            "cells": [
+              "ZETTROX",
+              "Was open source",
+              "Reached rung 5 (controls)",
+              "Repository no longer available; state known only from third-party archives",
+              "Unconfirmed"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "zettrox",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_052"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://gta6pcporttracker.com/"
+          },
+          {
+            "cells": [
+              "Leonida (original)",
+              "Was open source",
+              "Disabled after a DMCA takedown",
+              "GitHub processed the notice against 3,007 repositories including Leonida",
+              "Verified"
+            ],
+            "status": "expired",
+            "recordKey": "leonida",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_060"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "How the race started",
+      "body": "The board is three weeks old because the game is. These are the dated events that built today's standings, each traceable to a public source.",
+      "steps": [
+        {
+          "title": "25–26 November: first in-game results",
+          "body": "A private build loads shaders in the opening prison scene at roughly 5 fps. victory-fork plays past the first boat mission. An observed session, reported by PortWatch, put CGBJ's private build at a speed no public build approaches, with sound."
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "What the port work involves",
+      "body": "A GTA 6 PC port is not one breakthrough. Each of its pieces advances on its own calendar, and a build can render a world long before it plays a game. Here is what those pieces are.",
+      "items": [
+        {
+          "title": "The system calls",
+          "body": "The game expects Xbox system services: files, saves, input, audio. The PC effort reimplements enough of them that the game believes it is still on a console. Missing calls crash the build in specific places, which is how each milestone gets named."
+        },
+        {
+          "title": "The graphics API",
+          "body": "The Xbox uses its own flavour of Direct3D 12. Port projects map it onto PC Direct3D 12 or Vulkan. Getting the mapping wrong shows up as artefacts or black screens before it shows up as slow frame rates."
+        },
+        {
+          "title": "Why private builds move differently",
+          "body": "The strongest reported build is private, and its numbers cannot be checked the way a public repository's can. We list it with its evidence level and note that no independent session has confirmed it. A claim that cannot be checked never gets promoted to verified on this board."
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "How to read the board",
+      "body": "Two minutes of orientation, and the rows above stop being a wall of numbers.",
+      "items": [
+        {
+          "title": "The evidence levels",
+          "body": "Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note. A statement on this page that carries no level beside it is context, not status."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "How this board works, and who runs it",
+      "body": "GTA 6 Port Radar is an independent site run by its owner. It exists for one job: telling you, on any given day, how far the GTA 6 PC port projects actually are, and letting you verify every line yourself. The board is checked daily by hand against project READMEs, public livestreams and community reports, and each row keeps the date it was checked so old claims visibly age. What the site does with your data is the short version in our [privacy policy](/privacy/), and what you may do with the board is in our [terms](/terms/). GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive.",
+      "items": [
+        {
+          "title": "Not an emulator, not a crack",
+          "body": "The projects on this board recompile or translate the Xbox build's code so Windows can run it. Recompilation rewrites the game's machine code for PC processors; a compatibility layer reimplements the system calls the game expects; shader translation converts its 26,503 GPU programs from AMD RDNA2 code into forms PC graphics cards accept. These are engineering efforts, not piracy tools, and this site links to none of the game files."
+        }
+      ],
+      "steps": [
+        {
+          "title": "We age and retire rows",
+          "body": "A repository that disappears does not vanish from the board. Its last confirmed state stays, marked with what is no longer knowable, so you can see when a number stopped being fresh."
+        }
+      ]
+    },
+    {
+      "id": "standings",
+      "title": "Where every project actually gets to",
+      "body": "Named stages beat progress bars. Grouped by the furthest point each effort has confirmed, the field looks like this.",
+      "items": [
+        {
+          "title": "At the menus and cutscenes",
+          "body": "This group is defined by scripted missions running past the prologue, which victory-fork is the public leader of. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim."
+        },
+        {
+          "title": "Private and unverifiable",
+          "body": "CGBJ's private build sits at roughly 25 fps in an observed session, the deepest confirmed result anywhere on the board. Because its code is closed, no visitor can reproduce the session, so the row stays labelled at the highest level its evidence supports and no higher."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "What we read every day",
+      "body": "The board is only as good as its inputs, so the inputs are named.",
+      "items": [
+        {
+          "title": "The projects themselves",
+          "body": "READMEs, commit histories and changelogs from public repositories. A milestone enters the board with its own date and wording before it gets any label from us."
+        },
+        {
+          "title": "Recorded sessions",
+          "body": "Public streams and captured footage, which is what turns a claim into a verified number. A frame rate without a scene and a machine attached to it does not enter the table."
+        },
+        {
+          "title": "What we do not count",
+          "body": "Rumour threads, prediction posts and second-hand screenshots are context, not status. They never move a row, and a milestone based only on them stays unconfirmed until a source that can be checked appears."
+        }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "Could a port beat Rockstar to PC?",
+      "body": "Honest answer: the community moves faster than any official port schedule has, but playable is still far away, and the finish line is narrower than headlines suggest.",
+      "items": [
+        {
+          "title": "What playable actually requires",
+          "body": "Stable gameplay means missions run without crashes, saves persist and the game holds its frame pacing on ordinary hardware, not just on a flagship in a curated scene. No public build meets that bar today."
+        },
+        {
+          "title": "What official history suggests",
+          "body": "Every previous Grand Theft Auto release reached PC after its console launch, years before any community effort could attempt this kind of translation work. The pattern favours waiting, but it is a pattern, not a schedule."
+        },
+        {
+          "title": "What to do with this page",
+          "body": "Check the dates, read the evidence level, and wait for a verified number before believing a headline. Nothing here requires a download, and no project on the board is usable as a game today."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will my PC run any of these builds?",
+      "answer": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the leaked console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+    },
+    {
+      "question": "How is this tracker different from the other boards?",
+      "answer": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and the date of the last check is printed on every row, so staleness is visible instead of hidden. Where another board claims more projects, ours shows only the ones you can verify."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "GTA 6 Port Radar",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GTA 6 Port Radar",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will my PC run any of these builds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the leaked console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this tracker different from the other boards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and the date of the last check is printed on every row, so staleness is visible instead of hidden. Where another board claims more projects, ours shows only the ones you can verify."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

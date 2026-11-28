@@ -1,0 +1,16 @@
+{
+  "name": "GTA 6 Port Radar",
+  "short_name": "GTA 6 Port Radar",
+  "description": "Check the latest verified GTA 6 PC port status, compare community projects, and open dated sources. Free, unofficial, and updated through documented checks.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f141c",
+  "theme_color": "#0f141c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Use | GTA 6 Port Radar",
+  "description": "The terms that apply when you use GTA 6 Port Radar: what the tracker is, what it is not, and how its information may be used.",
+  "h1": "Terms of use",
+  "heroText": "By using GTA 6 Port Radar you agree to the terms on this page. They are short because the site does little that needs regulating.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "What this site is",
+      "body": "GTA 6 Port Radar is an independent site run by its owner. It tracks community projects that try to run Grand Theft Auto VI on a Windows PC through a compatibility layer, and reports each one's progress, playable speed, reported frame rates and GitHub stars. It is not affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive. GTA and Grand Theft Auto are trademarks of their respective owners; this site makes only nominative use of the name."
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy and status of information",
+      "body": "Progress scores, frame rates and milestone reports come from project READMEs, public livestreams and community reports, on the dates shown. They are third-party estimates, not measurements made by this site, and a build that reaches a new stage today can be taken down tomorrow. Use the board as a snapshot, not a guarantee."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You may read, link to and quote the board with attribution. You may not use automated tools to scrape the site at a rate that degrades it for other visitors, or use the site to seek or share game files, build downloads or instructions that bypass access controls."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty",
+      "body": "The site is provided as is, without warranty of any kind. The owner is not liable for decisions made on the basis of the board, including hardware purchases made in expectation of a playable PC version that has not been announced."
+    },
+    {
+      "id": "changes-to-terms",
+      "title": "Changes",
+      "body": "These terms may be updated as the site grows; the current version is always the one on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use"
+  }
+}

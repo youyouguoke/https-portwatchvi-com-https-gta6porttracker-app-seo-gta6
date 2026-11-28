@@ -1,0 +1,21 @@
+{
+  "available": [
+    "/images/night-check-hero.png",
+    "/images/port-hardware.png",
+    "/images/port-sources.png",
+    "/images/timeline-night-city.png",
+    "/images/vision-manifest.json",
+    "/images/entities/answer-official.svg",
+    "/images/entities/answer-community.svg",
+    "/images/entities/answer-dmca.svg",
+    "/images/entities/belobug-build.svg",
+    "/images/entities/cgbj.svg",
+    "/images/entities/avatarmanz.svg",
+    "/images/entities/victory-fork.svg",
+    "/images/entities/belobug-amd.svg",
+    "/images/entities/xcl.svg",
+    "/images/entities/zettrox.svg",
+    "/images/entities/leonida.svg"
+  ],
+  "missing": []
+}

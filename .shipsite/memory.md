@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+- 2026-11-27 · 本项目的全部执行环节使用已连接的 GLM（智谱 zai-coding-cn）账号；Kimi Coding 套餐只接受从老板自己电脑发出的调用，云端直接调用会失败，不要再把执行环节切回 kimi-coding。 — owner's words: "用GLM" — why: 老板明确指示「用GLM」；此前 Kimi 云端调用反复导致文案环节停下。 (from dijiang:turn_90799e614ac043e290e8)
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+- 2026-11-28 · 手机 390 上工具必须在上半屏（标题→两行导语→工具），工具站正文不得低于 16px，控件按压态必须与 rest 明显不同、输入框边框 ≥3:1。 — why: 首页渲染 measured_broken 实测：搜索框起于 1195px、正文 13px、chip 按压态与 rest 相同、输入框边框 1.3:1，均判 blocking。 (from run_174209bb-bf3-design)
+
+## Lessons
+- 2026-11-28 · check_design 的 visual_recipe.css 里 CSS url() 带双引号会把解析打碎：写 url(/images/...) 或 SVG url(#id) 时不加引号。 — why: 上一回合两次 check_design 失败均由此引起，修复后通过。 (from run_174209bb-bf3-design)

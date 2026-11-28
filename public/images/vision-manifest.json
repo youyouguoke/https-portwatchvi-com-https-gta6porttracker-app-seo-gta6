@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T00:40:56.535Z",
+  "assets": {
+    "/images/night-check-hero.png": {
+      "path": "/images/night-check-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#040203",
+        "#170a06",
+        "#281209",
+        "#220e07",
+        "#3b1a0a"
+      ],
+      "contentDescription": "A dark room at dusk: a silhouetted person sits at a desk looking at a phone, with a lit monitor showing a video page, a desk lamp, keyboard and game controller visible.",
+      "subjectTags": [
+        "night",
+        "desk",
+        "monitor",
+        "silhouette",
+        "computer",
+        "dark"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T00:40:56.535Z",
+      "sourceEtag": "b9048cd2f51efee71c13bd293167e94a"
+    },
+    "/images/port-hardware.png": {
+      "path": "/images/port-hardware.png",
+      "width": 1880,
+      "height": 1250,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#020303",
+        "#181b18",
+        "#6c544d",
+        "#643837",
+        "#87615e"
+      ],
+      "contentDescription": "Close-up of a red graphics card circuit board with DVI ports and heatsink on a dark surface, shallow depth of field.",
+      "subjectTags": [
+        "graphics-card",
+        "circuit-board",
+        "hardware",
+        "electronics",
+        "macro"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T00:40:56.535Z",
+      "sourceEtag": "a77732f6b006d15f5d6142f8ba4eee64"
+    },
+    "/images/port-sources.png": {
+      "path": "/images/port-sources.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#161617",
+        "#373637",
+        "#2a2a2a",
+        "#444444",
+        "#1b1d21"
+      ],
+      "contentDescription": "A dark desk setup with two glowing monitors, a backlit keyboard, a microphone on an arm, and a PC case with fans, at night.",
+      "subjectTags": [
+        "desk",
+        "monitors",
+        "night",
+        "microphone",
+        "pc",
+        "streaming"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T00:40:56.535Z",
+      "sourceEtag": "57908d303215350fbf4b3be05d02abb8"
+    },
+    "/images/timeline-night-city.png": {
+      "path": "/images/timeline-night-city.png",
+      "width": 979,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#092426",
+        "#243937",
+        "#132b2b",
+        "#1b3232",
+        "#455243"
+      ],
+      "contentDescription": "A city building facade at night with rows of windows, many lit with warm yellow and white light.",
+      "subjectTags": [
+        "city",
+        "night",
+        "windows",
+        "building",
+        "skyline"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T00:40:56.535Z",
+      "sourceEtag": "4a282cc4c326e3f7d3e9ef8edeeb001e"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T00:40:56.535Z"
+  }
+}

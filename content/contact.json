@@ -1,0 +1,39 @@
+{
+  "title": "Contact GTA 6 Port Radar",
+  "description": "Report a wrong status line, a dead source or a missing project on GTA 6 Port Radar. Use the message form and see what to include and when to expect a reply.",
+  "h1": "Contact GTA 6 Port Radar",
+  "heroText": "GTA 6 Port Radar is an independent site run by its owner. The fastest way to reach it is the message form below. Every message goes to the owner, who reads them between board updates.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "report-a-correction",
+      "title": "Report a wrong status",
+      "body": "If a project's progress, frame rate or last-seen date on the [status board](/) looks wrong, write in. Include the project name, what the board says, what you believe is correct, and where you saw it (a README, a livestream, a forum post, with a link if possible)."
+    },
+    {
+      "id": "report-a-dead-source",
+      "title": "Report a dead source",
+      "body": "If a source link no longer works, or a repository has been taken down, tell me which link and which page it sits on. Takedowns happen: at least one tracked project has already been killed by a DMCA notice, so a dead link is useful news, not a complaint."
+    },
+    {
+      "id": "suggest-a-project",
+      "title": "Suggest a project to track",
+      "body": "New GTA 6 PC port efforts appear often, and the board only ranks projects it knows about. If you know one it misses, send the project name and its GitHub link. Whether it is added depends on whether its progress can be checked from public material, such as a README with port progress notes or a visible star count."
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "GTA 6 Port Radar reports port progress; it does not build or share anything. Messages asking for game files, build downloads, cracks or help installing a compatibility layer get no reply. The site is also not affiliated with Rockstar Games, so it cannot answer questions about the official PC version or an Xbox Series build of GTA VI."
+    },
+    {
+      "id": "when-to-expect-a-reply",
+      "title": "When to expect a reply",
+      "body": "Most messages get an answer within a few days. A correction that checks out usually reaches the board before the next update; if it cannot be verified from a public source, the board says so rather than guessing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact GTA 6 Port Radar"
+  }
+}
