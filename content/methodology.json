@@ -1,0 +1,75 @@
+{
+  "title": "GTA 6 Port Verification Methodology | GTA 6 Port Radar",
+  "description": "How Port Radar verifies GTA 6 PC port progress: evidence levels, daily source checks, dated rows, hardware-scoped frame rates and same-day corrections.",
+  "h1": "How We Track GTA 6 PC Port Progress",
+  "heroText": "Every conclusion on the board comes from one routine: a daily human check of public sources, graded against a single shared scale, published with its evidence label and check date attached. This page walks through each piece of that method — and everything it describes is already running on the live board, one click away.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Submit a correction",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "evidence-levels",
+      "title": "Two evidence levels, one question",
+      "body": "Every row carries exactly one of two labels, decided by a single question: can we open the evidence and re-check it ourselves? You can run that same test on any row, because the evidence behind it is reachable from the row itself.",
+      "items": [
+        {
+          "title": "Verified",
+          "body": "Granted when the proof is something we can open and read directly: an official statement, or a public repository whose contents show the claim."
+        },
+        {
+          "title": "Unconfirmed",
+          "body": "Covers the other two kinds of evidence — a project author's own claims and community reports. These are real statements by real people, and they are reported as claims: an author's word is never presented as a measured result. The label changes only when verifiable proof appears."
+        }
+      ]
+    },
+    {
+      "id": "progress-ladder",
+      "title": "One ladder, so rows can be compared",
+      "body": "Progress is graded against the site's shared progress ladder: one common scale, applied to every project row the same way. That is what makes rows comparable — \"further along\" means the same rung of the same ladder whichever project you are reading, instead of each project grading itself. A row's grade is drawn from its public evidence: repository status, latest update, test environment and stated limitations."
+    },
+    {
+      "id": "daily-check",
+      "title": "The daily check",
+      "body": "Once a day, a person reads the public sources in full: official statements, public project repositories, and project authors' public posts. What changed is updated; what didn't stays. Every row and every number carries the date of the check that last confirmed it, so freshness is visible on the row rather than implied. Times on the board are shown in your local time — the board converts them from our clock to yours.",
+      "items": [
+        {
+          "title": "What a dated row looks like",
+          "body": "Its evidence label, its check date, a link to the source that earned the label, its grade on the progress ladder, and its test environment — every claim on the row traceable without leaving the page."
+        }
+      ]
+    },
+    {
+      "id": "hardware-scoped-frame-rates",
+      "title": "Frame rates always name their machine and their scene",
+      "body": "A frame rate on its own is noise: the same scene scores differently on different hardware, and the same hardware scores differently scene to scene. So the board never reports a figure bare — every frame rate appears together with the hardware it was measured on and the scene it was measured in. The corollary matters just as much: rows are not comparable across different machines. A number from one rig describes that rig, not yours — use it scoped to its hardware and scene, or not at all."
+    },
+    {
+      "id": "corrections",
+      "title": "Corrections are checked the same day and published",
+      "body": "Visitors find things a daily pass can miss, and the method treats that as part of the check rather than an exception. Report a problem and it is reviewed the same day; if it holds, the fix is published with a dated correction record. The record is kept rather than quietly overwritten, so the history of what changed and when stays auditable. [Submit a correction](/contact/) — it is the same route whether you are a player who spotted a stale row or a project author correcting a misread."
+    },
+    {
+      "id": "what-the-board-leaves-out",
+      "title": "What the board deliberately leaves out",
+      "body": "The board reports only public, linkable facts — if a claim cannot be checked by following a link, it does not become a row. Three things are left out on purpose: private builds, which nobody outside the project can open or verify; expired projects, which no longer describe a state you can act on today (they stay in the history records, not on the live board); and repositories removed after takedowns, which are recorded as removals rather than carried as if still running. What is absent from the board is recorded, not hidden."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why is this a daily human check rather than a live feed?",
+      "answer": "Because a live feed can aggregate but cannot judge — it would pass along whatever its sources claim, at whatever speed they post it, and we do not present automated refreshing as human verification. The daily pass is slower on purpose: every conclusion that reaches the board has had a person read the source behind it."
+    },
+    {
+      "question": "How can this method page be cited or challenged?",
+      "answer": "Cite it by linking here — the method is public and describes every row on the board, so a link to this page explains how any conclusion on it was produced. To challenge it, use the same door as a factual correction: [tell us](/contact/) what the method gets wrong, and a challenge that holds up is published like any other correction."
+    }
+  ]
+}

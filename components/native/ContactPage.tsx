@@ -38,6 +38,9 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
                   <p>{mdInline(section.body)}</p>
                 </section>
               ))}
+              <p>
+                <a className="quiet-link" href="/methodology/">{t.methodologyLink}</a>
+              </p>
               {schemaDate ? (
                 <p className="legal-updated">
                   <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate) })}</time>

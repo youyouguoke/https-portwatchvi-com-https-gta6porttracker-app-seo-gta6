@@ -92,6 +92,7 @@ const primary = {
   dmcaLinkLabel: "Take-Two DMCA notice, 24 Nov 2026",
   detailChecked: "Checked",
   faqHeading: "Frequently asked questions",
+  methodologyLink: "The method behind the board: how rows are graded, sourced and corrected",
   figHeroAlt: "A dark room at night with a single computer monitor glowing over a desk",
   figHeroCaption: "Checked alone, at night, on a screen — the moment this board is built for. Photo: Phil Desforges via Pexels.",
   figTimelineCaption: "The city at night — the open world every project on this board is trying to reach. Photo: Pexels.",

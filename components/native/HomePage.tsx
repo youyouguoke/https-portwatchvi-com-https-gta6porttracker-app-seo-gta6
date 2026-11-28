@@ -296,6 +296,9 @@ function SectionBlock({
             </div>
             {figure("port-sources", t.figSourcesCaption)}
           </div>
+          <p>
+            <a className="quiet-link" href="/methodology/">{t.methodologyLink}</a>
+          </p>
         </section>
       );
     case "expectations":
