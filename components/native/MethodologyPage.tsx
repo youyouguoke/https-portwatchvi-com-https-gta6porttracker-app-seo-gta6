@@ -26,7 +26,7 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                   </time>
                 </p>
               ) : null}
-              <p className="legal-lede">{content.heroText}</p>
+              <p className="legal-lede">{mdInline(content.heroText)}</p>
               <div className="answer-ctas">
                 {primaryCta ? (
                   <a className="btn-primary" href={primaryCta.href}>
