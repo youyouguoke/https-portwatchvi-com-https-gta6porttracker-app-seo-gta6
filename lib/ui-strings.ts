@@ -97,6 +97,7 @@ const primary = {
   methodologyLink: "The method behind the board: how rows are graded, sourced and corrected",
   projectsDirectory: "The full projects list: every project's state, evidence and delisted history",
   safetyGuideLink: "Is the GTA 6 PC port safe? What the evidence shows",
+  pcReleaseDateLink: "When is GTA 6 coming to PC? The official status",
   figHeroAlt: "A dark room at night with a single computer monitor glowing over a desk",
   figHeroCaption: "Checked alone, at night, on a screen — the moment this board is built for. Photo: Phil Desforges via Pexels.",
   figTimelineCaption: "The city at night — the open world every project on this board is trying to reach. Photo: Pexels.",

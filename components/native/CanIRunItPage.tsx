@@ -83,6 +83,11 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
                 {t.methodologyLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/pc-release-date/">
+                {t.pcReleaseDateLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

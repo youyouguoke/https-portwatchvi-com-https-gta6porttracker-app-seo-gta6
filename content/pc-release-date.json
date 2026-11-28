@@ -1,0 +1,81 @@
+{
+  "title": "GTA 6 PC Release Date: Official Status | GTA 6 Port Radar",
+  "description": "No GTA 6 PC release date has been announced. GTA 6 released 19 November 2026 on PS5 and Xbox Series X|S — every dated official statement, checked daily.",
+  "h1": "When Is GTA 6 Coming to PC? The Official Status",
+  "heroText": "No. As of this page's last check on 1 December 2026, Rockstar Games has announced no PC version of GTA 6 and no date for one. The game was released on 19 November 2026 for PS5 and Xbox Series X|S only, and that announcement's platform list remains the fullest official word on where GTA 6 runs. What this page keeps is the record behind the answer: every dated public statement from Rockstar or Take-Two that touches the question, a rumor log graded by the site's evidence levels and kept apart from the official facts, and the same daily check the rest of the site runs — so what you read here is the status of a named day, not a hunch about the future. The unofficial port scene is a different question, and it lives on the live board.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Check if your PC will run it",
+      "href": "/can-i-run-it/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-dated-record",
+      "title": "Every dated statement on the record",
+      "body": "The rule for this record comes before its contents: an entry belongs here only if Rockstar Games or Take-Two published it themselves, it carries a date, and its original source can be opened. As of the last check, exactly two dated public statements touch the question of a PC version — and neither announces, confirms or dates one. Everything else in circulation is either interpretation of these two entries or a rumor, and rumors are kept in their own section below. The list is short because the record is short; the list grows the day the record does.",
+      "items": [
+        {
+          "title": "19 November 2026 — the release announcement",
+          "body": "Rockstar's release announcement named PS5 and Xbox Series X|S as the platforms GTA 6 shipped on. A platform list is exactly where a PC version would be named, and this one does not name one — and no separate PC statement preceded the launch or has followed it. The original announcement lives on [Rockstar's own site](https://www.rockstargames.com/), which remains the only source this page treats as official."
+        },
+        {
+          "title": "24 November 2026 — the Take-Two DMCA notice",
+          "body": "Five days after launch, Take-Two — Rockstar's parent company — issued a DMCA takedown notice against unofficial GTA 6 port projects. It is dated, public and official, and it is still not a statement about a PC version: a takedown is enforcement against the distribution of unofficial builds, not a signal about release plans in either direction. The notice itself sits in the public takedown record; what a notice like this can and cannot tell you is covered on the site's safety page."
+        },
+        {
+          "title": "What is not on the record",
+          "body": "No dated statement from either company announces, confirms, denies or dates a PC version. That absence is the finding, and it is reported as an absence: this page does not fill the gap with paraphrase dressed up as sourcing. If you have read a concrete PC date attributed to Rockstar, it did not come from this list — and the rumor section below explains where such dates usually come from instead."
+        }
+      ]
+    },
+    {
+      "id": "gta-5-context",
+      "title": "The GTA 5 gap is context, not a countdown",
+      "body": "The expectation behind this page's headline question has a real basis in history, and it is worth stating plainly. GTA 5 launched on home consoles in 2013 and reached PC only in 2015 — a wait long enough that 'is it coming to PC?' was, back then, this same standing question. Rockstar has released its biggest titles console-first and brought them to PC afterwards, which is the honest reason a PC version of GTA 6 is widely expected rather than dismissed.\n\nWhat that history cannot do is become a date. A past gap measures nothing about the current one: it binds Rockstar to nothing, and a pattern noticed by players is not a plan published by a company. This site records announcements; it does not extrapolate gaps into forecasts, and any 'PC in X months' figure you see elsewhere is arithmetic stacked on an absence. Read the GTA 5 story as the reason patience is reasonable — not as a promise that patience sets a schedule."
+    },
+    {
+      "id": "rumor-log",
+      "title": "Where rumors live: dated, sourced, and kept apart",
+      "body": "Rumors about a GTA 6 PC release date are neither deleted nor blended in. Each one that crosses the site's daily check is logged with the date it appeared and a link to where it circulated, and it is graded with the site's four evidence levels — where only an official statement sits at the top, and anonymous 'insider' posts, unexplained retailer placeholders and styled-but-sourceless 'announcement' screenshots sit at the bottom, however confident they sound and however far they travel.\n\nThe separation is the point. The official record above never inherits a rumor's confidence, and a rumor never borrows the record's dates — a claim graded as a rumor stays a rumor until something open and dated replaces it, which is also why dead rumors stay in the log rather than being quietly scrubbed. [How each evidence level is assigned](/methodology/) is documented in full, so you can grade what you see anywhere else yourself."
+    },
+    {
+      "id": "announcement-day",
+      "title": "What changes the day an announcement lands",
+      "body": "The day Rockstar itself names a PC version — a dated statement on its own channels — this page flips in one move, and so does the board. The dated list above gains a third entry, sourced to the announcement and never to a report about one; the answer at the top stops being 'not announced' and becomes the date, with its source one click away. On the live status board, the official-status line moves to the top carrying the announcement's link and date, and the unofficial projects below it are re-framed against a new baseline: an official PC version changes what an unofficial port is even for.\n\nThe practical questions change too. From that day, 'when?' is joined by 'will my machine run it?' — and that answer can come only from official system requirements, which do not exist yet. The site's build check at [/can-i-run-it/](/can-i-run-it/) is built for exactly that moment: it turns official specs into an answer for your specific hardware the day they are published, and it waits for an official source rather than a rumored one, like everything else here."
+    },
+    {
+      "id": "official-vs-unofficial",
+      "title": "The official version and the unofficial ports are different questions",
+      "body": "Keep the two tracks apart, because they answer different questions and are judged by different standards. This page follows the official PC version: a thing that does not exist yet, that only a dated statement from Rockstar can bring into being, and whose only honest current status is not announced. The unofficial ports are the opposite — projects that exist right now, changing weekly in public repositories and development threads — and they are tracked on the [live status board](/), each with its own evidence grade, check date and history of claims and corrections.\n\nNeither track moves the other. No unofficial progress, however impressive a clip looks, shifts the official date by a single day; no silence on this page slows a repository down. And the enforcement activity around the unofficial scene — the notice listed above is part of it — belongs to that track's story, never to this one. If what you actually want to know is how the port projects are doing today, the board is where that answer lives; this page answers only the official question."
+    },
+    {
+      "id": "fake-downloads",
+      "title": "Until an official version exists, every 'GTA 6 PC download' is fake",
+      "body": "This can be stated flatly, because it follows from the record: there is no official GTA 6 PC version, so there is nothing official to download. Any page, ad or video offering one — a free 'beta', a paid 'early access', a 'full PC port' — is offering a thing that cannot be what it claims, because the thing it claims to be has never been announced. The offer is the impersonation: a download page pretending to be the announcement this page watches for.\n\nWhat those offers actually contain, and how to read the warning signs before clicking anything, is laid out in [Is the GTA 6 PC Port Safe?](/is-it-safe/) — the site's guide to the fake-download patterns and the enforcement record around them. For the same reason, this page carries no download links: the site never hosts or links game files, and a page about the official record that handed you an unofficial file would undercut its own answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Did GTA 6 come out on PC?",
+      "answer": "No. It launched on PS5 and Xbox Series X|S only — the dated answer at the top of this page — and nothing in the record has changed since the last check. If you have read otherwise, what you read was either a rumor graded in the section above or a page pretending an announcement happened that did not."
+    },
+    {
+      "question": "Is GTA 6 coming to PC at all, or is it console-exclusive?",
+      "answer": "Neither claim is on the record. No statement announces a PC version, and no statement locks the game to consoles permanently — so the accurate current state is not announced, in either direction. The series' own history is the reason expectation is reasonable, and that history, together with its limits, is set out in the context section above."
+    },
+    {
+      "question": "Why hasn't Rockstar announced a PC version yet?",
+      "answer": "Only Rockstar can answer that, and it hasn't. The record contains an absence, not a reason; every explanation in circulation — sales sequencing, technical readiness, platform strategy — is speculation wearing a confident tone. This page reports what is published and leaves motive alone; the 'why' changes only if the company ever chooses to answer it."
+    },
+    {
+      "question": "Can I pre-order GTA 6 for PC?",
+      "answer": "Not officially. A store listing for a platform with no announced version is either a meaningless placeholder or a fake built to take money in the gap — and money is the tell: genuine pre-orders follow an official announcement, never precede one. Until the announcement this page watches for, any PC checkout button is the fake-download pattern with a price on it."
+    }
+  ]
+}
