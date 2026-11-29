@@ -202,7 +202,6 @@ html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
 .proj-compare[aria-pressed="true"] { color: var(--warning); text-decoration: none; font-weight: 700; }
 .stale-badge { color: var(--warning); font-weight: 700; }
 .fps { font-variant-numeric: tabular-nums; }
-.src a { font-weight: 600; font-size: 14px; }
 
 .board-feedback { margin-top: 16px; }
 .feedback-line { background: transparent; border-radius: 0; padding: 12px 2px 0; font-size: 15px; }
@@ -412,7 +411,6 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .searchfield input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search-count { font-size: 14px; color: var(--text-quiet); white-space: nowrap; }
 .toolcard .board td { padding-block: 6px; }
-.board td.src { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .board td:nth-child(5) { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .th-sort { text-decoration: underline dotted; text-decoration-color: var(--control-edge); text-underline-offset: 3px; }
 .quiet-link { cursor: pointer; }
@@ -451,7 +449,6 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .toolcard .board tbody td:first-child { padding: 4px 10px; }
 .toolcard .board tbody td:first-child .proj-name { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toolcard .board tbody td.fps { font-variant-numeric: tabular-nums; }
-.toolcard .board tbody td.src a { font-size: 13.5px; }
 .toolcard .board tr.detail-row > td { padding: 8px 12px 10px; background: var(--surface-raised); white-space: normal; overflow: visible; }
 @media (max-width: 640px) {
   .toolcard .board { display: block; }

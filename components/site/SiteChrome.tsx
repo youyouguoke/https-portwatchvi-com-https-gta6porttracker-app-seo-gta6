@@ -36,11 +36,6 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   // the first client render both start closed, so hydration never mismatches.
   const [menuOpen, setMenuOpen] = useState(false);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
-  const routes = config.routes as { path: string; navLabel?: string }[];
-  const contactRoute = routes.find((route) => route.path === "/contact/");
-  if (contactRoute && !navItems.some((item) => item.href === "/contact/")) {
-    navItems.push({ label: contactRoute.navLabel ?? "Contact", href: "/contact/" });
-  }
 
   return (
     <header className={menuOpen ? "bar nav-open" : "bar"}>

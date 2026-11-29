@@ -450,7 +450,6 @@ export function BoardTool({
                     {columns[4]}
                   </button>
                 </th>
-                <th scope="col">{t.srcOther}</th>
               </tr>
             </thead>
             <tbody>
@@ -493,20 +492,10 @@ export function BoardTool({
                       <td data-label={columns[4]}>
                         <span className={stampClass(row.cells[4])}>{row.cells[4]}</span>
                       </td>
-                      <td data-label={t.srcOther} className="src">
-                        <a
-                          href={meta.sourceUrl ?? "#"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => onSourceOpen(key, meta.sourceUrl ?? "")}
-                        >
-                          {t[sourceLabelKey(meta.sourceUrl ?? "")]}
-                        </a>
-                      </td>
                     </tr>
                     {detailKey === key ? (
                       <tr className="detail-row">
-                        <td colSpan={6} data-label=" ">
+                        <td colSpan={5} data-label=" ">
                           <div className="detail-panel-inner">
                             <p className="detail-title" role="region" aria-label={formatMessage(t.detailRegion, { name: row.cells[0] })}>
                               {row.cells[0]}

@@ -1117,6 +1117,18 @@
         {
           "label": "Today's board",
           "href": "/"
+        },
+        {
+          "label": "Projects",
+          "href": "/projects/"
+        },
+        {
+          "label": "Can your PC run a GTA 6 port?",
+          "href": "/can-i-run-it/"
+        },
+        {
+          "label": "When is GTA 6 coming to PC?",
+          "href": "/pc-release-date/"
         }
       ]
     },
@@ -1136,17 +1148,14 @@
           "href": "/about/"
         },
         {
-          "label": "Can your PC run a GTA 6 port?",
-          "href": "/can-i-run-it/"
-        },
-        {
           "label": "Is the GTA 6 PC port safe?",
           "href": "/is-it-safe/"
-        },
-        {
-          "label": "When is GTA 6 coming to PC?",
-          "href": "/pc-release-date/"
-        },
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
         {
           "label": "Contact",
           "href": "/contact/"
@@ -1167,5 +1176,11 @@
     }
   ],
   "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
-  "attribution": false
+  "attribution": false,
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta6portradar.app"
+    }
+  }
 }
