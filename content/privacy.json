@@ -11,6 +11,11 @@
       "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
     },
     {
+      "id": "contact-form-messages",
+      "title": "Contact form messages",
+      "body": "A message sent through the contact form contains only what you write plus the contact address you give for the reply. It is read only by the site owner, used only to reply to you, and is never shared, sold or used for marketing. The store also keeps a one-way rate-limit key with each message — no name, no IP address — and both the message and that key are deleted on request, or automatically after 90 days."
+    },
+    {
       "id": "rights-contact",
       "title": "Rights/Contact",
       "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."

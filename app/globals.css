@@ -110,6 +110,18 @@ html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 .verdict-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 14px; }
 .answer-question { color: var(--text-quiet); font-weight: 600; margin: 0; }
 .verdict { font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: clamp(52px, 8vw, 88px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: var(--accent); }
+.unofficial-note {
+  margin: 10px 0 0;
+  display: inline-block;
+  max-width: 72ch;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--surface));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+}
 .lede { color: var(--text-quiet); max-width: 62ch; margin-top: 16px; }
 .lede-more { display: none; }
 .stamp-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; font-size: 14px; color: var(--text-quiet); }

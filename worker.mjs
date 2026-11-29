@@ -134,11 +134,19 @@ function requestId(prefix) {
   return `${prefix}_${id.slice(0, 18)}`;
 }
 
-function visitorKey(request) {
+async function visitorKey(request) {
+  // One-way: what is stored beside a message or an event is a hash of the
+  // request's address, never the address itself (privacy: Contact form messages).
   const qa = request.headers.get("x-shipsite-qa-visit");
-  if (qa) return `qa:${qa}`;
-  const ip = request.headers.get("cf-connecting-ip");
-  return ip ? `ip:${ip}` : "unknown";
+  const source = qa ?? request.headers.get("cf-connecting-ip") ?? "unknown";
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(`gta6-port-radar:${source}`),
+  );
+  return [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 32);
 }
 
 async function rateLimited(env, table, timeColumn, visitor, windowMinutes, limit) {
@@ -189,7 +197,7 @@ async function handleApi(request, env, ctx) {
   }
   if (!body || typeof body !== "object") return apiResponse({ error: "bad_request" }, 400, env);
 
-  const visitor = visitorKey(request);
+  const visitor = await visitorKey(request);
 
   if (isContact) {
     const message = typeof body.message === "string" ? body.message.trim() : "";

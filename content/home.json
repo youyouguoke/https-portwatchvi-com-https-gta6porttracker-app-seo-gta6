@@ -2,6 +2,7 @@
   "title": "GTA 6 PC port tracker — Port Radar",
   "description": "Is GTA 6 playable on PC yet? GTA 6 Port Radar tracks every unofficial GTA 6 PC port project, with frame rates, evidence levels and sources checked daily.",
   "h1": "GTA 6 PC port tracker",
+  "unofficial": "Unofficial fan-made tracker — not affiliated with, sponsored or endorsed by Rockstar Games or Take-Two.",
   "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself.",
   "ctas": [
     {
@@ -23,7 +24,7 @@
       "items": [
         {
           "title": "What the community has actually built",
-          "body": "About ten projects are racing to run the leaked Xbox code on PC. The furthest public builds reach the open world at single-digit frame rates; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
+          "body": "About ten projects are racing to run the game's console build on PC. The furthest public builds reach the open world at single-digit frame rates; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
         }
       ],
       "table": {
@@ -348,7 +349,7 @@
   "faq": [
     {
       "question": "Will my PC run any of these builds?",
-      "answer": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the leaked console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+      "answer": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
     },
     {
       "question": "How is this tracker different from the other boards?",
@@ -384,7 +385,7 @@
             "name": "Will my PC run any of these builds?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the leaked console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+              "text": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
             }
           },
           {
