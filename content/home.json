@@ -20,11 +20,11 @@
     {
       "id": "answer",
       "title": "Is GTA 6 playable on PC yet?",
-      "body": "No. Nothing runs the game at playable speed. The furthest efforts get into the game's open world at single-digit frame rates, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings.",
+      "body": "No. Nothing runs the game at playable speed. The furthest efforts get into the game's open world at 3–25 fps depending on the project and settings, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings.",
       "items": [
         {
           "title": "What the community has actually built",
-          "body": "About ten projects are racing to run the game's console build on PC. The furthest public builds reach the open world at single-digit frame rates; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
+          "body": "About ten projects are racing to run the game's console build on PC. The furthest public builds reach the open world at well under playable speed — single digits in busy scenes, up to the mid-20s with ray tracing off; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
         }
       ],
       "table": {
@@ -50,7 +50,7 @@
           {
             "cells": [
               "Does any community build play the game?",
-              "Into the open world, at 3–22 fps depending on the project. Not playable."
+              "Into the open world, at 3–25 fps depending on the project. Not playable."
             ],
             "status": "working",
             "recordKey": "answer-community",
@@ -349,11 +349,11 @@
   "faq": [
     {
       "question": "Will my PC run any of these builds?",
-      "answer": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+      "answer": "Not usefully. The best public results are double-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX — up to about 25 fps with ray tracing off — and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
     },
     {
       "question": "How is this tracker different from the other boards?",
-      "answer": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and the date of the last check is printed on every row, so staleness is visible instead of hidden. Where another board claims more projects, ours shows only the ones you can verify."
+      "answer": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and every row carries a direct link to the public source it stands on, so any claim can be checked in one click. Where another board claims more projects, ours shows only the ones you can verify."
     }
   ],
   "schema": {
@@ -385,7 +385,7 @@
             "name": "Will my PC run any of these builds?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not usefully. The best public results are single-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX, and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
+              "text": "Not usefully. The best public results are double-digit frame rates on flagship cards such as the RTX 4070 and RX 7900 XTX — up to about 25 fps with ray tracing off — and every build assumes the game's console code, which carries legal risk you should weigh yourself. There is no setup worth doing today; check the board again when a verified row clears 30 fps on ordinary hardware."
             }
           },
           {
@@ -393,7 +393,7 @@
             "name": "How is this tracker different from the other boards?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and the date of the last check is printed on every row, so staleness is visible instead of hidden. Where another board claims more projects, ours shows only the ones you can verify."
+              "text": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and every row carries a direct link to the public source it stands on, so any claim can be checked in one click. Where another board claims more projects, ours shows only the ones you can verify."
             }
           }
         ]

@@ -58,6 +58,8 @@ export function BoardTool({
   contextText?: string;
 }) {
   const [query, setQuery] = useState("");
+  const [runCount, setRunCount] = useState(0);
+  const [checkedAt, setCheckedAt] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [evidence, setEvidence] = useState("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
@@ -152,6 +154,7 @@ export function BoardTool({
         } else {
           setState("success");
           setResultRows(result.table?.rows ?? []);
+          setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
         }
         const interaction = pendingRef.current;
         pendingRef.current = null;
@@ -205,6 +208,7 @@ export function BoardTool({
     const next = value.trim();
     pendingRef.current = "search";
     reportEvent("task_start", { interaction: "search", route: "/" });
+    setRunCount((n) => n + 1);
     if (next === appliedQuery) {
       // The same query pressed again still runs: a click or Enter must always
       // answer, never silently do nothing.
@@ -297,7 +301,6 @@ export function BoardTool({
 
   function clearAll() {
     setQuery("");
-    setQuery("");
     setRunNonce((n) => n + 1);
     applyQuery("");
     setEvidence("all");
@@ -322,6 +325,15 @@ export function BoardTool({
     });
     return sorted;
   }, [resultRows, metaByName, sort]);
+
+  // Every press of the main button leaves a visible mark: the status note
+  // carries the result count and the moment this check ran, so no press —
+  // not even a repeated empty one — is invisible on screen.
+  const pressFeedback =
+    runCount > 0
+      ? ` · ${formatMessage(t.countOf, { shown: displayed.length, total: table.rows.length })}` +
+        (checkedAt ? ` · ${formatMessage(t.checkedAt, { time: checkedAt })}` : "")
+      : "";
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
@@ -378,12 +390,12 @@ export function BoardTool({
             : state === "error"
               ? t.boardError
               : state === "success" && appliedQuery
-                ? formatMessage(t.searchedFor, { query: appliedQuery })
+                ? formatMessage(t.searchedFor, { query: appliedQuery }) + pressFeedback
                 : evidence !== "all"
                   ? formatMessage(t.searchedFilter, {
                       filter: evidenceOptions.find((option) => option.value === evidence)?.label ?? "",
-                    })
-                  : t.searchedAll}
+                    }) + pressFeedback
+                  : t.searchedAll + pressFeedback}
         </p>
       </div>
       <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
@@ -459,10 +471,12 @@ export function BoardTool({
                           {row.cells[0]}
                         </button>
                         <span className="proj-sub">
-                          <span>
-                            {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
-                            {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
-                          </span>
+                          {meta.observedAt ? (
+                            <span>
+                              {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
+                              {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
+                            </span>
+                          ) : null}
                           <button
                             type="button"
                             className="proj-compare"
@@ -502,7 +516,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></dd></div>
-                              <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div>
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -551,7 +565,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></td></tr>
-                    <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr>
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>

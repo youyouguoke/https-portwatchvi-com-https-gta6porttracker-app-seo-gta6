@@ -93,6 +93,27 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - In production the Worker still answers its workers.dev address (that is
+//   how QA and the owner always reach the current version). Once the site's
+//   own domain serves, that address moves to the domain with a 301 on the
+//   same path and query, so links and search ranking gather on one host.
+//   The preview and dev Workers never redirect, and a request that already
+//   arrives on the domain (apex or www) is served where it is.
+export function domainRedirectFor(requestUrl, env) {
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const home = typeof env.NEXT_PUBLIC_SITE_URL === "string" ? env.NEXT_PUBLIC_SITE_URL.trim() : "";
+  if (!home) return null;
+  let url, target;
+  try { url = new URL(requestUrl); target = new URL(home); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const targetHost = target.hostname.toLowerCase();
+  if (!targetHost || host === targetHost) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  target.pathname = url.pathname;
+  target.search = url.search;
+  return target.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -253,6 +274,11 @@ export default {
     if (secureUrl) {
       const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
       if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    const domainUrl = domainRedirectFor(request.url, env);
+    if (domainUrl) {
+      const redirectHeaders = new Headers({ Location: domainUrl, "Cache-Control": "public, max-age=3600" });
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
     }
     const apiResponse = await handleApi(request, env, ctx);

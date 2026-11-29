@@ -18,12 +18,12 @@
     {
       "id": "rights-contact",
       "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Email hello@gta6portradar.app or use the contact form; the operator responds within a reasonable time."
     },
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "This site uses no non-essential cookies, so no consent banner is required. The site runs no analytics at this time: page views and clicks are not counted anywhere, and no analytics script loads. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described."
     },
     {
       "id": "non-affiliation",
@@ -35,6 +35,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-11-29"
   }
 }

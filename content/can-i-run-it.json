@@ -18,7 +18,7 @@
     {
       "id": "what-the-numbers-say",
       "title": "What the verified numbers say about hardware",
-      "body": "Every performance figure on the board is checked daily against its source, which makes these the port numbers this site can stand behind. What they show is consistent: the verified tests report single-digit frame rates even on high-end GPUs. The discipline matters as much as the number — each figure is tied to its exact machine and its exact test scene, because those two facts change what the figure means.",
+      "body": "Every performance figure on the board is checked daily against its source, which makes these the port numbers this site can stand behind. What they show is consistent: the verified tests still sit well under playable speed even on high-end GPUs — single digits in demanding scenes, up to the mid-20s with ray tracing off. The discipline matters as much as the number — each figure is tied to its exact machine and its exact test scene, because those two facts change what the figure means.",
       "items": [
         {
           "title": "A figure is a measurement, not a verdict",

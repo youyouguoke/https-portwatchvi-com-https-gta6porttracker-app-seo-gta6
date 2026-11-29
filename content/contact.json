@@ -2,7 +2,7 @@
   "title": "Contact GTA 6 Port Radar",
   "description": "Report a wrong status line, a dead source or a missing project on GTA 6 Port Radar. Use the message form and see what to include and when to expect a reply.",
   "h1": "Contact GTA 6 Port Radar",
-  "heroText": "GTA 6 Port Radar is an independent site run by its owner. The fastest way to reach it is the message form below. Every message goes to the owner, who reads them between board updates.",
+  "heroText": "GTA 6 Port Radar is an independent site run by its owner. The fastest way to reach it is the message form below; email [hello@gta6portradar.app](mailto:hello@gta6portradar.app) lands in the same inbox. Every message goes to the owner, who reads them between board updates.",
   "ctas": [],
   "sections": [
     {
@@ -35,6 +35,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact GTA 6 Port Radar",
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-11-29"
   }
 }

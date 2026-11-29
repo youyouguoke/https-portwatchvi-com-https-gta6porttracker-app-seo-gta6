@@ -2,7 +2,8 @@
   "title": "GTA 6 PC Port Tracker | GTA 6 Port Radar",
   "description": "Check the latest verified GTA 6 PC port status, compare community projects, and open dated sources. Free, unofficial, and updated through documented checks.",
   "brandName": "GTA 6 Port Radar",
-  "domain": "https-portwatchvi-com-https-gta6porttracker-app-seo-gta6.shipsite-preview.dev",
+  "domain": "gta6portradar.app",
+  "contactEmail": "hello@gta6portradar.app",
   "language": "en",
   "locales": [],
   "routes": [
@@ -1149,6 +1150,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "hello@gta6portradar.app",
+          "href": "mailto:hello@gta6portradar.app"
         },
         {
           "label": "Privacy policy",

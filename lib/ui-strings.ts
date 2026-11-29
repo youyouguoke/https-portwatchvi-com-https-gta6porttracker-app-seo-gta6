@@ -46,6 +46,7 @@ const primary = {
   searchedFor: "Searched for \"{query}\"",
   searchedAll: "Showing the full board",
   searchedFilter: "Showing {filter} projects",
+  checkedAt: "checked at {time}",
   boardError: "The board data failed to load.",
   boardErrorHint: "The board was last checked {date}. Reload the page to try again.",
   sortProject: "Sort by project name",

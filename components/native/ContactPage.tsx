@@ -18,7 +18,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <section className="contact-grid">
             <div className="contact-intro">
               <h1>{content.h1}</h1>
-              <p className="contact-lede">{content.heroText}</p>
+              <p className="contact-lede">{mdInline(content.heroText)}</p>
               <div className="contact-cards">
                 {[first, second].filter(Boolean).map((section) => (
                   <section className="card" id={section.id} key={section.id}>

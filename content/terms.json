@@ -28,13 +28,13 @@
     {
       "id": "changes-to-terms",
       "title": "Changes",
-      "body": "These terms may be updated as the site grows; the current version is always the one on this page."
+      "body": "These terms may be updated as the site grows; the current version is always the one on this page. Questions about these terms go to hello@gta6portradar.app."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use",
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-11-29"
   }
 }

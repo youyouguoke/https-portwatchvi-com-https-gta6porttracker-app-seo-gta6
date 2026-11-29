@@ -1,49 +1,28 @@
-// The site's own event recording. Every event is appended to
-// window.__shipsiteEvents (the page's own data line, readable in the browser)
-// and posted to the site's Worker, which keeps it in D1. QA reads the window
-// array; the Worker row is the durable copy. Nothing here goes to a third
-// party: the site records its own numbers.
+// The site's own in-page event line. The owner decided on 2026-11-29 not to
+// connect Shipsite's statistics: nothing is posted to the Worker, nothing is
+// stored in D1, and no third-party analytics loads, so the site records no
+// numbers about its visitors at all. reportEvent only appends to
+// window.__shipsiteEvents — the page's own local line, readable in the
+// browser — so the wiring that already calls it keeps working unchanged.
+// The /api/_site/events route stays in worker.mjs (it answers, unused).
 
 type EventProps = Record<string, string | number | boolean>;
 
 const SESSION_ENTRANCE_KEY = "gta6pr-entrance";
 
-function post(body: string): void {
-  try {
-    const blob = new Blob([body], { type: "application/json" });
-    if (typeof navigator !== "undefined" && navigator.sendBeacon && navigator.sendBeacon("/api/_site/events", blob)) {
-      return;
-    }
-  } catch {
-    // fall through to fetch
-  }
-  try {
-    void fetch("/api/_site/events", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body,
-      keepalive: true,
-    }).catch(() => undefined);
-  } catch {
-    // The event line is best-effort: it never blocks the page.
-  }
-}
-
 export function reportEvent(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
   const at = new Date().toISOString();
   const path = window.location.pathname;
-  const entry = { name, path, at };
   const win = window as unknown as { __shipsiteEvents?: unknown[] };
   if (!Array.isArray(win.__shipsiteEvents)) win.__shipsiteEvents = [];
-  win.__shipsiteEvents.push(entry);
   const trimmed: EventProps = {};
   for (const [key, value] of Object.entries(props)) {
     if (value === undefined || value === null) continue;
     const serialized = String(value);
     trimmed[key] = serialized.length > 80 ? serialized.slice(0, 80) : value;
   }
-  post(JSON.stringify({ name, path, props: trimmed }));
+  win.__shipsiteEvents.push({ name, path, at, props: trimmed });
 }
 
 // One page_view per document load. entrance marks the session's first view or
