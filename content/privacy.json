@@ -23,7 +23,7 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. The site runs no analytics at this time: page views and clicks are not counted anywhere, and no analytics script loads. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described."
+      "body": "This site measures traffic with Google Analytics, loaded through the site's own Google Tag Manager container (GTM-PN7RQLMJ). Google Analytics sets first-party cookies such as _ga and _ga_* to count visits and distinguish visitors from one another. These cookies are the only non-essential cookies the site uses, and no consent banner blocks them. If you would rather not be measured, you can block Google Analytics with your browser settings or install Google's official opt-out add-on. The site runs no Shipsite statistics, and no other analytics script loads."
     },
     {
       "id": "non-affiliation",

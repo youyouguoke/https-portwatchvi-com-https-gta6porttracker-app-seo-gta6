@@ -5,6 +5,7 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import { GTM_INLINE_SCRIPT, GTM_SCRIPT_SRC } from "../lib/gtm";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -261,10 +262,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
-  // No analytics, ads, sign-in or checkout script, preview notice or skip
-  // link is stamped here (owner 2026-11-20): the site's own code adds each
-  // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
-  // and QA measures the outcome.
+  // Ads, sign-in or checkout script, preview notice and skip link are not
+  // stamped here (owner 2026-11-20): the site's own code adds each with the
+  // owner's connected accounts (.shipsite/plan/owner-accounts.md), and QA
+  // measures the outcome. Analytics is the one thing this head DOES stamp:
+  // the owner's own Google Tag Manager container (orq_r1aa1fsu1h, verbatim
+  // as they supplied it) sits at the end of <head> on every authored route,
+  // and Shipsite's own telemetry (lib/telemetry.ts) stays inert.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
@@ -413,11 +417,19 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): their
+            GTM container at the end of <head> on every authored route,
+            verbatim as supplied. No noscript iframe and no GTM parts beyond
+            these two tags. */}
+        <script async src={GTM_SCRIPT_SRC}></script>
+        <script dangerouslySetInnerHTML={{ __html: GTM_INLINE_SCRIPT }} />
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
-            notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
+            notice, sign-in, checkout and ads are the site's own code (owner
+            2026-11-20); QA measures each outcome. Analytics is no longer in
+            that list: the owner's GTM container is at the end of <head>
+            above. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
