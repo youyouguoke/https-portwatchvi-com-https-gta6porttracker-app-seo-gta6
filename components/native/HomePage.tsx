@@ -33,6 +33,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="answer" id="answer" aria-labelledby="home-h1">
             <div className="answer-main">
               <h1 id="home-h1">{content.h1}</h1>
+              {content.unofficial ? (
+                <p className="unofficial-note">{content.unofficial}</p>
+              ) : null}
               <div className="verdict-row">
                 <p className="verdict">
                   <span className="answer-question">{answer.title}</span> {t.verdict}
