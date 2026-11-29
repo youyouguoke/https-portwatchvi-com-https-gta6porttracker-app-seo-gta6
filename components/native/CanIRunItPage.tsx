@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline, Prose } from "./Prose";
 
 /** /can-i-run-it/ — "Can Your PC Run a GTA 6 Port?".
@@ -91,6 +92,7 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

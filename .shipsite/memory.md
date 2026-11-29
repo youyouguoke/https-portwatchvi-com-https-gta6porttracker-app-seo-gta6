@@ -8,14 +8,13 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-- 2026-11-29 · Keep Shipsite analytics (Plausible, GA4, Clarity) off this site for now, even after gta6portradar.app goes live — install nothing, and do not file the Plausible site that would normally be created once the domain exists. — owner's words: "先不要接入shipsite统计" — examples, not rules: Plausible is normally filed automatically once the site has its own domain — ski; GA4 / Clarity setup and any analytics install stay undone — why: Owner said so in the same message that asked to deploy gta6portradar.app; they may connect analytics themselves later. (from dijiang:turn_a5ae2e32bc8242bfbd06)
 - 2026-11-27 · 本项目的全部执行环节使用已连接的 GLM（智谱 zai-coding-cn）账号；Kimi Coding 套餐只接受从老板自己电脑发出的调用，云端直接调用会失败，不要再把执行环节切回 kimi-coding。 — owner's words: "用GLM" — why: 老板明确指示「用GLM」；此前 Kimi 云端调用反复导致文案环节停下。 (from dijiang:turn_90799e614ac043e290e8)
 
 ## Never do
 _(none yet)_
 
 ## Product decisions
-- 2026-11-29 · Do not connect Shipsite statistics: lib/telemetry.ts posts nothing (window.__shipsiteEvents stays a local, in-browser line only); the /api/_site/events route answers but no client sends; privacy.json's Cookies section sa — why: Owner request B1 2026-11-29: "先不要接入shipsite统计". Later runs must not re-wire the event POST or add analytics tags without a new owner instruction. (from run_74133add-071)
+- 2026-11-29 · Shipsite's own statistics (Plausible auto-file, GA4, Clarity) stay off this site; the owner's earlier 「先不要接入shipsite统计」 targets Shipsite's telemetry, not their own GA tag which is now being installed per their explicit m — why: Two different analytics decisions were conflated in memory; lib/telemetry.ts stays inert while the owner's own GTM container goes into the head of every page. (from dijiang:turn_e0ad570afb064a109bb5)
 - 2026-11-29 · Privacy/compliance decision: contact messages and analytics events store only a salted SHA-256 hash of the request address in `visitor` (worker.mjs visitorKey), never the raw IP; migrations/0002 replaced pre-hardening ra — why: The production compliance check flagged personal-data exposure; privacy.json's 'Contact form messages' section promises no IP storage — the code must keep matching that wording in every later change. (from run_62bfde48-6f5)
 
 ## Open issues

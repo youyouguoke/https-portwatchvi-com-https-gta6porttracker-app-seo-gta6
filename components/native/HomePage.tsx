@@ -6,6 +6,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
 import { capabilityById } from "@/lib/capabilities";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { Prose, mdInline } from "./Prose";
 
 type PlanEntry = { path?: string; alt?: string };
@@ -156,6 +157,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           ) : null}
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

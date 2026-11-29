@@ -197,6 +197,19 @@ export type SiteConfig = {
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
+  /** The owner's ad-network monetization units (owner request orq_r6ziz9m9wz,
+   * Adsterra). The popunder loader is injected before </head> and the social
+   * bar loader above </body> of every exported HTML page at postbuild
+   * (scripts/inject-adsterra.mjs); the native banner renders in the body via
+   * NativeAdSlot. scriptUrls feeds the CSP script-src host allowlist. */
+  ads?: {
+    provider?: string;
+    popunderSrc?: string;
+    socialBarSrc?: string;
+    nativeBanner?: { scriptSrc?: string; containerId?: string };
+    scriptUrl?: string;
+    scriptUrls?: string[];
+  };
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
 };

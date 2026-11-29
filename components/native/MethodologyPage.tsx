@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline } from "./Prose";
 
 /** /methodology/ — the approved copy of content/methodology.json, rendered
@@ -88,6 +89,7 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

@@ -23,7 +23,12 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. The site runs no analytics at this time: page views and clicks are not counted anywhere, and no analytics script loads. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described."
+      "body": "This site itself sets no cookies — no first-party cookies of any kind, essential or otherwise. Advertising partners that serve ads on the site (see Advertising below) may set their own cookies when an ad is shown. The site runs no analytics at this time: page views and clicks are not counted anywhere, and no analytics script loads. If analytics cookies are ever introduced, this policy will be updated first and consent collected as described."
+    },
+    {
+      "id": "advertising",
+      "title": "Advertising",
+      "body": "GTA 6 Port Radar is free to read and is funded by advertising. Ads on this site are served through [Adsterra](https://adsterra.com/privacy-policy-managed/). Advertising partners may set their own cookies and process data such as your IP address and device details under their own policies, including [Adsterra's cookies policy](https://adsterra.com/cookies/); this site does not control those third-party practices."
     },
     {
       "id": "non-affiliation",

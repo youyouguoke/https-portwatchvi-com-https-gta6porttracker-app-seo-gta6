@@ -1167,5 +1167,26 @@
     }
   ],
   "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
-  "attribution": false
+  "attribution": false,
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta6portradar.app"
+    }
+  },
+  "ads": {
+    "provider": "Adsterra",
+    "popunderSrc": "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e",
+    "socialBarSrc": "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5",
+    "nativeBanner": {
+      "scriptSrc": "https://bauval.org/21/057f8c18c0adaf47a67b8f3dca2e0bf8",
+      "containerId": "container-057f8c18c0adaf47a67b8f3dca2e0bf8"
+    },
+    "scriptUrl": "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5",
+    "scriptUrls": [
+      "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e",
+      "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5",
+      "https://bauval.org/21/057f8c18c0adaf47a67b8f3dca2e0bf8"
+    ]
+  }
 }

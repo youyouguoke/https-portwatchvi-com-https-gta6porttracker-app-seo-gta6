@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline, Prose } from "./Prose";
 
 /** /is-it-safe/ — "Is the GTA 6 PC Port Safe? What the Evidence Shows".
@@ -91,6 +92,7 @@ export default function IsItSafePage({ route, content, config }: NativeRouteProp
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

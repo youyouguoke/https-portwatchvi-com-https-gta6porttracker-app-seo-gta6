@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline } from "./Prose";
 
 /** /projects/ — "GTA 6 PC Port Projects: The Full Tracked List". The same
@@ -85,6 +86,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

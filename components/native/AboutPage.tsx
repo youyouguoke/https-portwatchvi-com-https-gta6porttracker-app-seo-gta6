@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline, Prose } from "./Prose";
 
 /** /about/ — the approved copy of content/about.json, rendered in the same
@@ -72,6 +73,7 @@ export default function AboutPage({ route, content, config }: NativeRouteProps) 
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );

@@ -88,5 +88,17 @@ export function cspScriptSrcHosts(siteConfig) {
       // An unparseable owner-configured URL simply contributes no host.
     }
   }
+  // A network that rotates a loader per placement (Adsterra ships one loader
+  // URL per unit) contributes several origins.
+  const zoneScriptUrls = Array.isArray(siteConfig?.ads?.scriptUrls) ? siteConfig.ads.scriptUrls : [];
+  for (const zoneScriptUrlEntry of zoneScriptUrls) {
+    if (typeof zoneScriptUrlEntry !== "string" || !zoneScriptUrlEntry) continue;
+    try {
+      const origin = new URL(zoneScriptUrlEntry).origin;
+      if (origin.startsWith("https://")) hosts.add(origin);
+    } catch {
+      // An unparseable owner-configured URL simply contributes no host.
+    }
+  }
   return [...hosts].sort((left, right) => left.localeCompare(right, "en"));
 }

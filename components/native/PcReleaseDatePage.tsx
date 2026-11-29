@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { NativeAdSlot } from "@/components/site/NativeAdSlot";
 import { mdInline, Prose } from "./Prose";
 
 /** /pc-release-date/ — "When Is GTA 6 Coming to PC? The Official Status".
@@ -92,6 +93,7 @@ export default function PcReleaseDatePage({ route, content, config }: NativeRout
           </article>
         </div>
       </main>
+      <NativeAdSlot />
       <SiteFooter config={config} />
     </>
   );
