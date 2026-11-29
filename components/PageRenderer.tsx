@@ -416,13 +416,16 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
         {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): their
             GTM container at the end of <head> on every authored route,
             verbatim as supplied. No noscript iframe and no GTM parts beyond
             these two tags. */}
         <script async src={GTM_SCRIPT_SRC}></script>
-        <script dangerouslySetInnerHTML={{ __html: GTM_INLINE_SCRIPT }} />
+        {/* The data-layer bootstrap as a plain string child: authored code
+            never uses raw-HTML injection, and React 19 renders script text
+            children raw, so the served <script> is byte-verbatim. */}
+        <script>{GTM_INLINE_SCRIPT}</script>
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview

@@ -79,12 +79,15 @@ export default function NotFound() {
             recipe is linked as the same cached file PageRenderer links
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
         {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): the same
             GTM container PageRenderer stamps on authored routes, so the 404
             page is measured too. Verbatim as supplied; no noscript iframe. */}
         <script async src={GTM_SCRIPT_SRC}></script>
-        <script dangerouslySetInnerHTML={{ __html: GTM_INLINE_SCRIPT }} />
+        {/* The data-layer bootstrap as a plain string child: authored code
+            never uses raw-HTML injection, and React 19 renders script text
+            children raw, so the served <script> is byte-verbatim. */}
+        <script>{GTM_INLINE_SCRIPT}</script>
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.

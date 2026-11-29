@@ -44,7 +44,7 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
 
   return (
     <header className={menuOpen ? "bar nav-open" : "bar"}>
-      <script dangerouslySetInnerHTML={{ __html: THEME_PREPAINT }} />
+      <script>{THEME_PREPAINT}</script>
       <PageView />
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <div className="container bar-inner">
