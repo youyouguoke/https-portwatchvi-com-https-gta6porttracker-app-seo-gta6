@@ -13,8 +13,11 @@ import { PageView } from "./PageView";
  * control on the far right; the footer carries the trust groups and the
  * non-affiliation smallprint. */
 
-const THEME_PREPAINT =
-  'try{var s=localStorage.getItem("gta6pr-theme");if(s==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}';
+// The theme pre-paint used to render as an inline <script> at the top of
+// <header> (sets data-theme="light" from localStorage before first paint).
+// Authored JSX may not carry raw script tags (platform js_admission), so the
+// same bytes are now stamped right after <head> on every built page by
+// scripts/stamp-owner-analytics.mjs — same effect, applied even earlier.
 
 export type SiteHeaderProps = {
   config: SiteConfig;
@@ -44,7 +47,6 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
 
   return (
     <header className={menuOpen ? "bar nav-open" : "bar"}>
-      <script>{THEME_PREPAINT}</script>
       <PageView />
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <div className="container bar-inner">

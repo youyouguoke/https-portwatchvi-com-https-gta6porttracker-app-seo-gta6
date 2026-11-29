@@ -5,7 +5,6 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
-import { GTM_INLINE_SCRIPT, GTM_SCRIPT_SRC } from "../lib/gtm";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -265,10 +264,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // Ads, sign-in or checkout script, preview notice and skip link are not
   // stamped here (owner 2026-11-20): the site's own code adds each with the
   // owner's connected accounts (.shipsite/plan/owner-accounts.md), and QA
-  // measures the outcome. Analytics is the one thing this head DOES stamp:
-  // the owner's own Google Tag Manager container (orq_r1aa1fsu1h, verbatim
-  // as they supplied it) sits at the end of <head> on every authored route,
-  // and Shipsite's own telemetry (lib/telemetry.ts) stays inert.
+  // measures the outcome. Analytics is the one exception: the owner's own
+  // Google Tag Manager container (orq_r1aa1fsu1h, verbatim as they supplied
+  // it) sits at the end of this <head> on every authored route — written by
+  // scripts/stamp-owner-analytics.mjs at build time, since authored JSX may
+  // not carry raw script tags — and Shipsite's own telemetry
+  // (lib/telemetry.ts) stays inert.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
@@ -417,22 +418,24 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
-        {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): their
-            GTM container at the end of <head> on every authored route,
-            verbatim as supplied. No noscript iframe and no GTM parts beyond
-            these two tags. */}
-        <script async src={GTM_SCRIPT_SRC}></script>
-        {/* The data-layer bootstrap as a plain string child: authored code
-            never uses raw-HTML injection, and React 19 renders script text
-            children raw, so the served <script> is byte-verbatim. */}
-        <script>{GTM_INLINE_SCRIPT}</script>
+        {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): their GTM
+            container GTM-PN7RQLMJ sits at the end of this <head> on every
+            authored route — verbatim as supplied, no noscript iframe and no
+            GTM parts beyond the two tags. Authored JSX may not carry raw
+            script tags (the platform's js_admission check refuses them), so
+            scripts/stamp-owner-analytics.mjs stamps those two tags into the
+            built HTML of every page at the end of </head> as a postbuild
+            step, and generate-csp-manifest.mjs runs after it and hashes the
+            stamped bootstrap per route so the served CSP admits it. This
+            comment marks that spot honestly: the owner's tags are the site's
+            only analytics. */}
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout and ads are the site's own code (owner
             2026-11-20); QA measures each outcome. Analytics is no longer in
-            that list: the owner's GTM container is at the end of <head>
-            above. */}
+            that list: the owner's GTM container is stamped at the end of
+            this page's </head> by the build (scripts/stamp-owner-analytics.mjs). */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>

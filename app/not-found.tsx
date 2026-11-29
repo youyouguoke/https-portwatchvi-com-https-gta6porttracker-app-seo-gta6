@@ -1,7 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
-import { GTM_INLINE_SCRIPT, GTM_SCRIPT_SRC } from "@/lib/gtm";
 
 // Why this file exists at all.
 //
@@ -81,13 +80,12 @@ export default function NotFound() {
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
         {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): the same
-            GTM container PageRenderer stamps on authored routes, so the 404
-            page is measured too. Verbatim as supplied; no noscript iframe. */}
-        <script async src={GTM_SCRIPT_SRC}></script>
-        {/* The data-layer bootstrap as a plain string child: authored code
-            never uses raw-HTML injection, and React 19 renders script text
-            children raw, so the served <script> is byte-verbatim. */}
-        <script>{GTM_INLINE_SCRIPT}</script>
+            GTM container GTM-PN7RQLMJ lands at the end of this document's
+            <head> too, so the 404 page is measured — stamped onto the built
+            HTML by scripts/stamp-owner-analytics.mjs (authored JSX may not
+            carry raw script tags; platform js_admission). Verbatim as the
+            owner supplied it; no noscript iframe and no GTM parts beyond
+            the two tags. */}
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
