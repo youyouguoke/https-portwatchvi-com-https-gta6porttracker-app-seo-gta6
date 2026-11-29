@@ -467,12 +467,21 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
   .toolcard .board tbody tr.detail-row { border-bottom: none; padding-top: 8px; }
 }
 
-/* A selected filter chip reads as selected without competing with the
-   primary button: a tonal tint of the accent, never a solid fill, so the
-   start button stays the only accent-filled control on the screen. */
-.toolcard .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 60%, var(--surface)); color: var(--accent-text, var(--accent)); }
-.toolcard .chip[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
-.toolcard .chip[aria-pressed="true"]:active { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+/* The evidence filter is a real radio group dressed as chips: the input is
+   absorbed into its label (still focusable, screen-reader native, and
+   playable by any form driver), the chip carries the selected look, and a
+   tonal tint — never a solid fill — keeps the start button the only
+   accent-filled control on the screen. */
+.toolcard .chip { position: relative; }
+/* The input stretches over its whole chip, so the chip itself is the
+   radio's hit box (pointer drivers and Playwright's check() included)
+   while staying visually invisible; the label keeps it screen-reader
+   native and the chip carries the selected look. */
+.toolcard .chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.toolcard .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.toolcard .chip.is-selected { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 60%, var(--surface)); color: var(--accent-text, var(--accent)); }
+.toolcard .chip.is-selected:hover { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.toolcard .chip.is-selected:active { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
 
 /* The sources band follows its own section head at the page edge. */
 .band { margin-top: 16px; }

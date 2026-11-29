@@ -73,7 +73,6 @@ export function BoardTool({
   const [emptyDetail, setEmptyDetail] = useState("");
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const debounceRef = useRef<number | undefined>(undefined);
   const readyRef = useRef(false);
   const pendingRef = useRef<string | null>(null);
 
@@ -221,13 +220,13 @@ export function BoardTool({
   function onSearchChange(event: ChangeEvent<HTMLInputElement>) {
     const value = event.target.value;
     setQuery(value);
-    window.clearTimeout(debounceRef.current);
-    debounceRef.current = window.setTimeout(() => applyQuery(value), 350);
+    // The capability contract declares instant filtering ("the count updates
+    // in the same frame"): apply every keystroke immediately, no debounce.
+    applyQuery(value);
   }
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter") {
-      window.clearTimeout(debounceRef.current);
       applyQuery(event.currentTarget.value);
     }
   }
@@ -378,7 +377,6 @@ export function BoardTool({
           data-primary
           data-jtbd-action="search-board"
           onClick={() => {
-            window.clearTimeout(debounceRef.current);
             applyQuery(query);
           }}
         >
@@ -398,18 +396,22 @@ export function BoardTool({
                   : t.searchedAll + pressFeedback}
         </p>
       </div>
-      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
+      <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
         {evidenceOptions.map((option) => (
-          <button
+          <label
             key={option.value}
-            type="button"
-            className="chip"
+            className={`chip${evidence === option.value ? " is-selected" : ""}`}
             data-value={option.value}
-            aria-pressed={evidence === option.value}
-            onClick={() => onEvidenceChange(option.value)}
           >
+            <input
+              type="radio"
+              name="evidence"
+              value={option.value}
+              checked={evidence === option.value}
+              onChange={() => onEvidenceChange(option.value)}
+            />
             {option.label}
-          </button>
+          </label>
         ))}
       </div>
 
