@@ -2,18 +2,23 @@
 
 import { useMemo, useState } from "react";
 import type { TrackerProject } from "@/lib/tracker-data";
-import { EVIDENCE_LABELS, STAGE_LABELS } from "@/lib/tracker-data";
+import { EVIDENCE_LABELS } from "@/lib/tracker-data";
+import { formatMessage } from "@/lib/ui-strings";
+import { displayLabel, ns } from "@/lib/native-i18n";
+import type { SiteLocale } from "@/lib/site-config";
 import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui";
 
 /** Interactive project directory for /projects/ (PRD §4): filter by stage,
  * evidence and status; sort by confirmed stage, evidence, or verification
  * date — never by an author's own percentage. Runs fully in the browser over
- * the build-time data snapshot handed down as props. */
+ * the build-time data snapshot handed down as props. UI strings follow the
+ * page locale via lib/native-i18n.ts. */
 
 type Props = {
   projects: TrackerProject[];
   stageOrder: string[];
   dataAsOf: string;
+  locale?: SiteLocale;
 };
 
 const selectStyle: React.CSSProperties = { minWidth: 150 };
@@ -22,7 +27,9 @@ function rank(project: TrackerProject, stageOrder: string[]) {
   return project.stage ? stageOrder.indexOf(project.stage) : -1;
 }
 
-export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Props) {
+export default function ProjectDirectory({ projects, stageOrder, dataAsOf, locale }: Props) {
+  const n = ns(locale);
+  const d = n.directory;
   const [stage, setStage] = useState("all");
   const [evidence, setEvidence] = useState("all");
   const [status, setStatus] = useState("all");
@@ -53,7 +60,7 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Pro
   const stagesPresent = stageOrder.filter((entry) => projects.some((project) => project.stage === entry));
 
   return (
-    <section aria-label="Project directory" style={{ margin: "28px 0" }}>
+    <section aria-label={d.ariaLabel} style={{ margin: "28px 0" }}>
       <div
         style={{
           display: "flex",
@@ -64,46 +71,46 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Pro
         }}
       >
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Development stage
+          {d.filterStage}
           <select className="select" style={selectStyle} value={stage} onChange={(e) => setStage(e.target.value)}>
-            <option value="all">All stages</option>
+            <option value="all">{d.allStages}</option>
             {stagesPresent.map((entry) => (
               <option key={entry} value={entry}>
-                {STAGE_LABELS[entry as keyof typeof STAGE_LABELS]}
+                {displayLabel(n.stages, entry)}
               </option>
             ))}
           </select>
         </label>
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Evidence level
+          {d.filterEvidence}
           <select className="select" style={selectStyle} value={evidence} onChange={(e) => setEvidence(e.target.value)}>
-            <option value="all">All levels</option>
-            {Object.entries(EVIDENCE_LABELS).map(([code, label]) => (
+            <option value="all">{d.allLevels}</option>
+            {Object.entries(EVIDENCE_LABELS).map(([code]) => (
               <option key={code} value={code}>
-                {code} — {label}
+                {displayLabel(n.evidenceLevels, code)}
               </option>
             ))}
           </select>
         </label>
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Project status
+          {d.filterStatus}
           <select className="select" style={selectStyle} value={status} onChange={(e) => setStatus(e.target.value)}>
-            <option value="all">All statuses</option>
-            <option value="active">Active</option>
-            <option value="unknown">Unknown</option>
-            <option value="taken-down">Taken down</option>
+            <option value="all">{d.allStatuses}</option>
+            <option value="active">{displayLabel(n.projectStatus, "active")}</option>
+            <option value="unknown">{displayLabel(n.projectStatus, "unknown")}</option>
+            <option value="taken-down">{displayLabel(n.projectStatus, "taken-down")}</option>
           </select>
         </label>
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Sort by
+          {d.sortLabel}
           <select className="select" style={selectStyle} value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="stage">Confirmed stage</option>
-            <option value="evidence">Evidence level</option>
-            <option value="updated">Recently verified</option>
+            <option value="stage">{d.sortStageEvidence}</option>
+            <option value="evidence">{d.sortEvidence}</option>
+            <option value="updated">{d.sortRecentlyVerified}</option>
           </select>
         </label>
         <span style={{ ...numStyle, color: "var(--text-quiet)", fontSize: 14, paddingBottom: 10 }}>
-          {filtered.length} of {projects.length} projects · data as of {dataAsOf}
+          {formatMessage(d.countOf, { shown: filtered.length, total: projects.length, date: dataAsOf })}
         </span>
       </div>
 
@@ -116,15 +123,15 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Pro
                 <EvidenceChip level={project.evidence_level} />
               </div>
               <div style={{ fontSize: 14 }}>
-                <strong>{project.stage ? STAGE_LABELS[project.stage] : "Stage not confirmed"}</strong>
-                <span style={{ color: "var(--text-quiet)" }}> · {project.status}</span>
+                <strong>{project.stage ? displayLabel(n.stages, project.stage) : d.stageNotConfirmed}</strong>
+                <span style={{ color: "var(--text-quiet)" }}> · {displayLabel(n.projectStatus, project.status)}</span>
               </div>
               <p style={{ margin: 0, fontSize: 14, color: "var(--text-quiet)", flex: 1 }}>
                 {project.furthest_confirmed}
               </p>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
-                <span style={{ ...numStyle, color: "var(--text-quiet)" }}>verified {project.last_verified_at}</span>
-                <a href={`/projects/${project.slug}/`}>View details →</a>
+                <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatMessage(d.verifiedPrefix, { date: project.last_verified_at })}</span>
+                <a href={`/projects/${project.slug}/`}>{d.viewDetails}</a>
               </div>
             </article>
           ))}
@@ -132,7 +139,7 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Pro
       ) : (
         <div style={cardStyle}>
           <p style={{ margin: 0, color: "var(--text-quiet)" }}>
-            No projects match these filters.{" "}
+            {d.noMatch}{" "}
             <button
               type="button"
               onClick={() => {
@@ -142,7 +149,7 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf }: Pro
               }}
               style={{ background: "none", border: "none", color: "var(--accent)", cursor: "pointer", font: "inherit", padding: 0, textDecoration: "underline" }}
             >
-              Clear filters
+              {d.clearFilters}
             </button>
           </p>
         </div>

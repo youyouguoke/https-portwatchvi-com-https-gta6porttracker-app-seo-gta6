@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeFooterGroups, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -256,9 +256,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       return entry ? ogLocaleFor(entry.code, entry.ogLocale) : ogLocaleFor(alt.hrefLang);
     })
     .filter((value) => value !== ogLocale))];
-  // Locale pages get the primary nav projected into their language; nothing
-  // else about the composition contract changes per locale.
-  const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
+  // Locale pages get the primary nav and footer projected into their
+  // language; nothing else about the composition contract changes per locale.
+  const renderConfig = locale
+    ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale), footerGroups: localeFooterGroups(locale), ...(locale.footerNote ? { footerNote: locale.footerNote } : {}) }
+    : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // Ads, sign-in or checkout script, preview notice and skip link are not
@@ -436,7 +438,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             2026-11-20); QA measures each outcome. Analytics is no longer in
             that list: the owner's GTM container is stamped at the end of
             this page's </head> by the build (scripts/stamp-owner-analytics.mjs). */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} locale={locale} /> : null}
       </body>
     </html>
   );

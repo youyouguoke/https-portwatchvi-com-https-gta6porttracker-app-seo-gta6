@@ -3,9 +3,19 @@
 import { useState } from "react";
 
 /** Copy-to-clipboard button with a quiet success state. Used for share links
- * and snapshot citations; degrades to selecting the text when the clipboard
- * API is unavailable. */
-export default function CopyButton({ text, label = "Copy link" }: { text: string; label?: string }) {
+ * and snapshot citations; degrades gracefully when the clipboard API is
+ * unavailable. Labels come from the caller so they follow the page locale. */
+export default function CopyButton({
+  text,
+  label = "Copy link",
+  copiedLabel = "Copied ✓",
+  failedLabel = "Copy failed",
+}: {
+  text: string;
+  label?: string;
+  copiedLabel?: string;
+  failedLabel?: string;
+}) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   const copy = async () => {
@@ -25,7 +35,7 @@ export default function CopyButton({ text, label = "Copy link" }: { text: string
       className="btn-secondary"
       style={{ minHeight: 36, padding: "6px 14px", fontSize: 14, cursor: "pointer" }}
     >
-      {state === "copied" ? "Copied ✓" : state === "failed" ? "Copy failed" : label}
+      {state === "copied" ? copiedLabel : state === "failed" ? failedLabel : label}
     </button>
   );
 }

@@ -14,11 +14,14 @@ import {
   type EvidenceLevel,
 } from "@/lib/tracker-data";
 import { formatDay } from "@/lib/format";
+import { formatMessage } from "@/lib/ui-strings";
+import { displayLabel, ns } from "@/lib/native-i18n";
+import type { SiteLocale } from "@/lib/site-config";
 
 /** V2.0 dashboard modules (PRD §3, modules B–G). Every number is derived at
  * build time from data/*.json by lib/tracker-data.ts; a value that cannot be
  * computed renders as N/A, never as a placeholder. Server component: no
- * client JavaScript. */
+ * client JavaScript. UI strings come from lib/native-i18n.ts by locale. */
 
 const num: CSSProperties = {
   fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -33,6 +36,13 @@ const card: CSSProperties = {
 };
 
 const sectionTitle: CSSProperties = { marginTop: 0 };
+
+/** Routes that exist in the locale get the prefix; everything else (detail
+ * pages, which stay English in V1) keeps its primary href. */
+const LOCALE_ROUTES = new Set(["/", "/projects/", "/gpu-database/", "/methodology/", "/is-it-safe/", "/can-i-run-it/", "/pc-release-date/", "/changelog/", "/about/", "/contact/", "/privacy/", "/terms/"]);
+function localeHref(locale: SiteLocale | undefined, path: string): string {
+  return locale && LOCALE_ROUTES.has(path) ? `/${locale.code}${path}` : path;
+}
 
 function evidenceChip(level: EvidenceLevel) {
   const color =
@@ -66,7 +76,10 @@ function StatCard({ label, value, note }: { label: string; value: number | null;
   );
 }
 
-export default function Dashboard() {
+export default function Dashboard({ locale }: { locale?: SiteLocale }) {
+  const s = ns(locale).dashboard;
+  const n = ns(locale);
+  const stageName = (stage: string) => displayLabel(n.stages, stage);
   const maxStageCount = Math.max(1, ...stageDistribution.map((entry) => entry.count));
   const offLadder = projects.filter((project) => project.stage === null);
   const gpuBenchmarks = benchmarksWithContext.filter((bench) => bench.gpu !== null);
@@ -76,7 +89,7 @@ export default function Dashboard() {
       {/* Module B — Overview Dashboard */}
       <section aria-labelledby="dash-overview" style={{ marginTop: 40 }}>
         <div className="section-head">
-          <h2 id="dash-overview">The board in numbers</h2>
+          <h2 id="dash-overview">{s.title}</h2>
         </div>
         <div
           style={{
@@ -85,18 +98,18 @@ export default function Dashboard() {
             gap: 14,
           }}
         >
-          <StatCard label="Tracked projects" value={stats.trackedProjects} note="Public rows with a checkable state" />
+          <StatCard label={s.trackedProjects} value={stats.trackedProjects} note={s.trackedNote} />
           <StatCard
-            label="Playable projects"
+            label={s.playableProjects}
             value={stats.playableProjects}
-            note="Confirmed playable or stable — none so far"
+            note={s.playableNote}
           />
           <StatCard
-            label="Verified benchmarks"
+            label={s.verifiedBenchmarks}
             value={stats.verifiedBenchmarks}
-            note="FPS records with primary or independent evidence"
+            note={s.benchmarksNote}
           />
-          <StatCard label="Updates, last 30 days" value={stats.recentUpdates} note={`Data as of ${formatDay(dataAsOf)}`} />
+          <StatCard label={s.updates30} value={stats.recentUpdates} note={formatMessage(s.dataAsOf, { date: formatDay(dataAsOf) })} />
         </div>
       </section>
 
@@ -104,7 +117,7 @@ export default function Dashboard() {
       <section aria-labelledby="dash-stages" style={{ marginTop: 40 }}>
         <div className="section-head">
           <h2 id="dash-stages" style={sectionTitle}>
-            Where projects stand on the ladder
+            {s.ladderTitle}
           </h2>
         </div>
         <div style={card}>
@@ -119,10 +132,10 @@ export default function Dashboard() {
                 padding: "7px 0",
               }}
             >
-              <span style={{ fontWeight: 600 }}>{STAGE_LABELS[stage]}</span>
+              <span style={{ fontWeight: 600 }}>{STAGE_LABELS[stage] && stageName(stage)}</span>
               <span
                 role="img"
-                aria-label={`${count} projects at ${STAGE_LABELS[stage]}`}
+                aria-label={formatMessage(s.projectsAtStage, { count, stage: stageName(stage) })}
                 style={{
                   height: 14,
                   borderRadius: 7,
@@ -146,10 +159,11 @@ export default function Dashboard() {
           ))}
           <p style={{ color: "var(--text-quiet)", fontSize: 14, marginBottom: 0, marginTop: 12 }}>
             {offLadder.length > 0
-              ? `${offLadder.length} further ${offLadder.length === 1 ? "project has" : "projects have"} no publicly confirmed rung (${offLadder
-                  .map((project) => project.name)
-                  .join(", ")}) — a takedown or a vanished repository is not a stage.`
-              : "Every tracked project has a publicly confirmed rung."}
+              ? formatMessage(offLadder.length === 1 ? s.offLadderOne : s.offLadderOther, {
+                  count: offLadder.length,
+                  names: offLadder.map((project) => project.name).join(", "),
+                })
+              : s.allConfirmed}
           </p>
         </div>
       </section>
@@ -158,18 +172,18 @@ export default function Dashboard() {
       <section aria-labelledby="dash-leaderboard" style={{ marginTop: 40 }}>
         <div className="section-head">
           <h2 id="dash-leaderboard" style={sectionTitle}>
-            Project leaderboard
+            {s.leaderboardTitle}
           </h2>
         </div>
         <div style={{ ...card, padding: 0, overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 720 }}>
             <thead>
               <tr style={{ textAlign: "left", color: "var(--text-quiet)", fontSize: 14 }}>
-                <th style={{ padding: "12px 16px" }}>Project</th>
-                <th style={{ padding: "12px 16px" }}>Stage</th>
-                <th style={{ padding: "12px 16px" }}>Evidence</th>
-                <th style={{ padding: "12px 16px" }}>Last verified</th>
-                <th style={{ padding: "12px 16px" }}>Reported FPS</th>
+                <th style={{ padding: "12px 16px" }}>{s.colProject}</th>
+                <th style={{ padding: "12px 16px" }}>{s.colStage}</th>
+                <th style={{ padding: "12px 16px" }}>{s.colEvidence}</th>
+                <th style={{ padding: "12px 16px" }}>{s.colLastVerified}</th>
+                <th style={{ padding: "12px 16px" }}>{s.colReportedFps}</th>
                 <th style={{ padding: "12px 16px" }}></th>
               </tr>
             </thead>
@@ -178,13 +192,13 @@ export default function Dashboard() {
                 <tr key={project.id} style={{ borderTop: "1px solid var(--line)" }}>
                   <td style={{ padding: "12px 16px", fontWeight: 600 }}>{project.name}</td>
                   <td style={{ padding: "12px 16px" }}>
-                    {project.stage ? STAGE_LABELS[project.stage] : <span style={{ color: "var(--text-quiet)" }}>Not confirmed</span>}
+                    {project.stage ? stageName(project.stage) : <span style={{ color: "var(--text-quiet)" }}>{s.notConfirmed}</span>}
                   </td>
                   <td style={{ padding: "12px 16px" }}>{evidenceChip(project.evidence_level)}</td>
                   <td style={{ padding: "12px 16px", ...num }}>{formatDay(project.last_verified_at)}</td>
                   <td style={{ padding: "12px 16px", ...num }}>{project.fps_text ?? "N/A"}</td>
                   <td style={{ padding: "12px 16px" }}>
-                    <a href={`/projects/${project.slug}/`}>Details</a>
+                    <a href={`/projects/${project.slug}/`}>{s.details}</a>
                   </td>
                 </tr>
               ))}
@@ -192,8 +206,7 @@ export default function Dashboard() {
           </table>
         </div>
         <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
-          Ordered by confirmed stage, then evidence level, then verification date — never by an author&apos;s own
-          percentage. Each project keeps its own page with the full change history.
+          {s.leaderboardNote}
         </p>
       </section>
 
@@ -201,7 +214,7 @@ export default function Dashboard() {
       <section aria-labelledby="dash-changes" style={{ marginTop: 40 }}>
         <div className="section-head">
           <h2 id="dash-changes" style={sectionTitle}>
-            Recent changes
+            {s.recentChanges}
           </h2>
         </div>
         <div style={{ display: "grid", gap: 12 }}>
@@ -220,7 +233,7 @@ export default function Dashboard() {
                       color: event.event_type === "taken_down" ? "var(--warning)" : "var(--accent)",
                     }}
                   >
-                    {event.event_type.replace(/_/g, " ")}
+                    {displayLabel(n.changeTypes, event.event_type)}
                   </span>
                   {evidenceChip(event.evidence_level)}
                 </div>
@@ -228,15 +241,15 @@ export default function Dashboard() {
                   <strong>{project?.name ?? event.project_id}</strong> — {event.new_value}
                 </p>
                 <a href={event.source_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>
-                  Source
+                  {s.source}
                 </a>
               </article>
             );
           })}
         </div>
         <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
-          {changes.length} reviewed events on record. The full dated log lives on{" "}
-          <a href="/changelog/">the changelog</a>.
+          {formatMessage(s.changesOnRecord, { count: changes.length })}{" "}
+          <a href={localeHref(locale, "/changelog/")}>{s.theChangelog}</a>.
         </p>
       </section>
 
@@ -244,7 +257,7 @@ export default function Dashboard() {
       <section aria-labelledby="dash-gpu" style={{ marginTop: 40 }}>
         <div className="section-head">
           <h2 id="dash-gpu" style={sectionTitle}>
-            GPU test records
+            {s.gpuTitle}
           </h2>
         </div>
         {gpuBenchmarks.length > 0 ? (
@@ -253,12 +266,12 @@ export default function Dashboard() {
               <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 720 }}>
                 <thead>
                   <tr style={{ textAlign: "left", color: "var(--text-quiet)", fontSize: 14 }}>
-                    <th style={{ padding: "12px 16px" }}>GPU</th>
-                    <th style={{ padding: "12px 16px" }}>Project</th>
-                    <th style={{ padding: "12px 16px" }}>Scene</th>
-                    <th style={{ padding: "12px 16px" }}>Resolution</th>
-                    <th style={{ padding: "12px 16px" }}>FPS</th>
-                    <th style={{ padding: "12px 16px" }}>Evidence</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colGpu}</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colProject}</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colScene}</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colResolution}</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colFps}</th>
+                    <th style={{ padding: "12px 16px" }}>{s.colEvidence}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -276,15 +289,14 @@ export default function Dashboard() {
               </table>
             </div>
             <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
-              These rows come from different projects, scenes and machines, so they are records, not a ranking.
-              Direct GPU comparison only happens under identical conditions — same project, scene, resolution and
-              settings — per <a href="/methodology/">the methodology</a>.
+              {s.gpuNote}{" "}
+              <a href={localeHref(locale, "/methodology/")}>{s.theMethodology}</a>.
             </p>
           </>
         ) : (
           <div style={card}>
             <p style={{ margin: 0, color: "var(--text-quiet)" }}>
-              No GPU-attributed benchmark records yet. Figures appear here only when a source names the hardware.
+              {s.gpuEmpty}
             </p>
           </div>
         )}
@@ -294,22 +306,21 @@ export default function Dashboard() {
       <section aria-labelledby="dash-methodology" style={{ marginTop: 40 }}>
         <div style={{ ...card, borderLeft: "4px solid var(--accent)" }}>
           <h2 id="dash-methodology" style={{ ...sectionTitle, fontSize: 22 }}>
-            How these numbers are made
+            {s.methodTitle}
           </h2>
           <p style={{ marginTop: 8 }}>
-            Sources are checked daily by a person; every figure carries an evidence level and a check date.
-            Automatic collection finds changes, AI drafts summaries, and a human approves anything that moves a
-            project&apos;s state. Official status ({officialStatus.pc_announced ? "PC announced" : "no PC version announced"})
-            and community progress are always reported separately.
+            {formatMessage(s.methodBody, {
+              status: officialStatus.pc_announced ? s.pcAnnounced : s.noPcAnnounced,
+            })}
           </p>
           <p style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 8 }}>
             {(Object.keys(EVIDENCE_LABELS) as EvidenceLevel[]).map((level) => (
               <span key={level} style={{ display: "inline-flex", gap: 6, alignItems: "center", fontSize: 14 }}>
-                {evidenceChip(level)} {EVIDENCE_LABELS[level]}
+                {evidenceChip(level)} {displayLabel(n.evidenceLevels, level)}
               </span>
             ))}
           </p>
-          <a href="/methodology/">Read the full methodology</a>
+          <a href={localeHref(locale, "/methodology/")}>{s.readMethodology}</a>
         </div>
       </section>
     </>

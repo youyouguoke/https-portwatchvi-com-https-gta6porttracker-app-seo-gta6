@@ -5,8 +5,8 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { ContactForm } from "./ContactForm";
 import { mdInline } from "./Prose";
 
-export default function ContactPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function ContactPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const schemaDate = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   const [first, second, ...rest] = content.sections;
 

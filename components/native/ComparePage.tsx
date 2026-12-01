@@ -8,8 +8,8 @@ import CompareTool from "./CompareTool";
 
 /** /compare/ — side-by-side project comparison over the canonical data
  * snapshot. Field-level only; FPS columns carry the non-comparability rule. */
-export default function ComparePage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function ComparePage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const crumbs = [
     { label: "Tracker", href: "/" },
     { label: "Projects", href: "/projects/" },

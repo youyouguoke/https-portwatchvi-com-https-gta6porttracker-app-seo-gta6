@@ -1,0 +1,18 @@
+{
+  "title": "Base de datos de GPUs para el port de GTA 6: registros de pruebas por tarjeta gráfica | GTA 6 Port Radar",
+  "description": "Cada GPU mencionada en una prueba publicada del port de GTA 6 para PC, con el proyecto, la escena y el nivel de evidencia detrás de cada cifra. Registros, no rankings — las condiciones difieren.",
+  "h1": "Base de datos de GPUs",
+  "heroText": "Tarjetas gráficas que aparecen en registros de pruebas del port publicados. Una cifra aquí es un registro de una máquina en una escena — nunca un ranking entre proyectos.",
+  "ctas": [
+    {
+      "label": "Volver al tablero",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [],
+  "generatedFrom": "generated:tracker-detail",
+  "tracker": {
+    "kind": "gpu-index"
+  }
+}

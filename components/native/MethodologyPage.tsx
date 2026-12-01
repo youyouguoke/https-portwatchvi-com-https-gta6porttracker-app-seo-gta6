@@ -7,8 +7,8 @@ import { mdInline } from "./Prose";
 /** /methodology/ — the approved copy of content/methodology.json, rendered
  * in the same reading column as the legal pages: dated h1, lede, the two
  * calls to action, the method sections, the FAQ, the way back to the board. */
-export default function MethodologyPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function MethodologyPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (

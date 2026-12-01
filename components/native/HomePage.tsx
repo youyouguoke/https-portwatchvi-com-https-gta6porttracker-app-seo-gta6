@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { ns } from "@/lib/native-i18n";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
@@ -17,8 +18,9 @@ type PlanEntry = { path?: string; alt?: string };
  * that explain the standings, exactly in the order the approved copy lists
  * them. The explanation sits under the tool so the first screen reads
  * headline → verdict → tool, and the tool's own loop stays on one screen. */
-export default function HomePage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function HomePage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
+  const hn = ns(locale).home;
   const answer = content.sections.find((section) => section.id === "answer") ?? content.sections[0];
   const board = content.sections.find((section) => section.id === "status-board" && section.table);
   const contract = capabilityById("board-search");
@@ -44,7 +46,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </p>
               </div>
               <div className="stamp-meta">
-                <span className="stamp stamp-verified">Verified</span>
+                <span className="stamp stamp-verified">{hn.verifiedStamp}</span>
                 {lastChecked ? (
                   <span className="stamp-checked">
                     <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked) })}</time>
@@ -56,17 +58,17 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
               <dl className="status-split" style={{ display: "flex", flexWrap: "wrap", gap: "8px 28px", margin: "14px 0 0", padding: 0 }}>
                 <div>
-                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Official release status</dt>
+                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{hn.officialStatus}</dt>
                   <dd style={{ margin: 0, fontWeight: 600 }}>
-                    {officialStatus.pc_announced ? "PC version announced" : "No PC version announced"}
-                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · console only since {formatDay(officialStatus.console_release_date)} · checked {formatDay(officialStatus.last_checked)}</span>
+                    {officialStatus.pc_announced ? hn.pcVersionAnnounced : hn.noPcVersionAnnounced}
+                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {formatMessage(hn.consoleSinceChecked, { date: `${formatDay(officialStatus.console_release_date)} · ${formatDay(officialStatus.last_checked)}` })}</span>
                   </dd>
                 </div>
                 <div>
-                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>Community port progress</dt>
+                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{hn.communityProgress}</dt>
                   <dd style={{ margin: 0, fontWeight: 600 }}>
-                    Furthest confirmed: Gameplay, not playable
-                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {stats.trackedProjects} projects tracked · {stats.playableProjects} playable</span>
+                    {hn.furthestConfirmed}
+                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {stats.trackedProjects} {hn.projectsTracked} · {stats.playableProjects} {hn.playable}</span>
                   </dd>
                 </div>
               </dl>
@@ -112,7 +114,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </section>
           ) : null}
 
-          <Dashboard />
+          <Dashboard locale={locale} />
 
           <section className="answer-detail" aria-label={answer.title}>
             <div className="answer-grid">

@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-import type { Route, SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig, SiteLocale } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
@@ -28,6 +28,9 @@ export type NativeRouteProps = {
   route: Route;
   content: PageContent;
   config: SiteConfig;
+  /** Present when this page is a locale projection (e.g. /es/…); components
+   * pick their UI strings by locale.code and default to English. */
+  locale?: SiteLocale;
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
@@ -57,4 +60,18 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/gpu-database/rtx-4070/": GpuDetailPage,
   "/gpu-database/rtx-5090/": GpuDetailPage,
   "/compare/": ComparePage,
+  // Spanish locale (/es/…): same components, Spanish content JSONs, UI
+  // strings picked by locale prop. Detail pages stay English in V1.
+  "/es/": HomePage,
+  "/es/projects/": ProjectsPage,
+  "/es/gpu-database/": GpuDatabasePage,
+  "/es/methodology/": MethodologyPage,
+  "/es/is-it-safe/": IsItSafePage,
+  "/es/can-i-run-it/": CanIRunItPage,
+  "/es/pc-release-date/": PcReleaseDatePage,
+  "/es/changelog/": ChangelogPage,
+  "/es/about/": AboutPage,
+  "/es/contact/": ContactPage,
+  "/es/privacy/": PrivacyPage,
+  "/es/terms/": TermsPage,
 };

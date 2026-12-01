@@ -9,8 +9,8 @@ import { changes, projects } from "@/lib/tracker-data";
 /** /changelog/ — the approved copy of content/changelog.json, rendered in the
  * same reading column as /methodology/: dated h1, lede, the two calls to
  * action, the log sections and entries, the FAQ, the way back to the board. */
-export default function ChangelogPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function ChangelogPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -42,7 +42,7 @@ export default function ChangelogPage({ route, content, config }: NativeRoutePro
                 ) : null}
               </div>
             </div>
-            <ChangeEventLog
+            <ChangeEventLog locale={locale}
               events={[...changes].sort((a, b) => b.event_date.localeCompare(a.event_date))}
               projects={projects.map((p) => ({ id: p.id, slug: p.slug, name: p.name }))}
             />

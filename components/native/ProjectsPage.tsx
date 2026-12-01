@@ -12,8 +12,8 @@ import projectsFile from "../../data/projects.json";
  * column, the approved copy rendered exactly as written through mdInline
  * (the copy carries [links](/paths/)), and the ways back to the board and to
  * the method behind it. */
-export default function ProjectsPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function ProjectsPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -45,7 +45,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 ) : null}
               </div>
             </div>
-            <ProjectDirectory projects={projects} stageOrder={projectsFile.stageLadder} dataAsOf={dataAsOf} />
+            <ProjectDirectory projects={projects} stageOrder={projectsFile.stageLadder} dataAsOf={dataAsOf} locale={locale} />
             <div className="legal-body">
               {content.sections.map((section) => (
                 <section id={section.id} key={section.id}>

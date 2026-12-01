@@ -18,8 +18,8 @@ import CopyButton from "./CopyButton";
 /** Project detail (PRD §5): one traceable data file per public project —
  * current state, evidence, benchmark records, full change history and the
  * sources behind every claim. All data from data/*.json at build time. */
-export default function ProjectDetailPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function ProjectDetailPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const slug = route.path.split("/").filter(Boolean).at(-1) ?? "";
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) return null;

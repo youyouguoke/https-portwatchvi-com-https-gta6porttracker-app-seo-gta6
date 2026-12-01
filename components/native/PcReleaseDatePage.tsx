@@ -11,8 +11,8 @@ import { mdInline, Prose } from "./Prose";
  * Prose, the copy's own [links] through mdInline — the four FAQs, and the
  * ways back to the board, the projects list, the method behind them and the
  * safety answer the reader will want next. */
-export default function PcReleaseDatePage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function PcReleaseDatePage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (

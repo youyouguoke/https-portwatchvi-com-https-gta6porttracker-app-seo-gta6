@@ -108,18 +108,28 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <div className="footer-cols">
           {groups.map((group) => (
-            <div key={group.title}>
+            <nav key={group.title} aria-label={group.title}>
               <h2>{group.title}</h2>
               <ul>
                 {group.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.href + link.label}>
                     <a href={link.href}>{link.label}</a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
+        {(config.locales?.length ?? 0) > 0 ? (
+          <p className="footer-langs">
+            <a href="/" hrefLang="en" lang="en">English</a>
+            {(config.locales ?? []).map((entry) => (
+              <a key={entry.code} href={`/${entry.code}/`} hrefLang={entry.code} lang={entry.code}>
+                {entry.label}
+              </a>
+            ))}
+          </p>
+        ) : null}
         {note ? <p className="footer-note">{note}</p> : null}
       </div>
     </footer>

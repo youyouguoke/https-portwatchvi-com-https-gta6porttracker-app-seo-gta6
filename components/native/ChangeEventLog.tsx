@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 import type { ChangeEvent, TrackerProject } from "@/lib/tracker-data";
+import { formatMessage } from "@/lib/ui-strings";
+import { displayLabel, ns } from "@/lib/native-i18n";
+import type { SiteLocale } from "@/lib/site-config";
 import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui";
 import CopyButton from "./CopyButton";
 
@@ -12,19 +15,13 @@ import CopyButton from "./CopyButton";
 type Props = {
   events: ChangeEvent[];
   projects: Pick<TrackerProject, "id" | "slug" | "name">[];
+  locale?: SiteLocale;
 };
 
-const EVENT_TYPE_LABELS: Record<string, string> = {
-  stage_changed: "Stage changed",
-  new_project: "New project",
-  new_benchmark: "New benchmark",
-  evidence_upgrade: "Evidence upgrade",
-  status_change: "Status change",
-  data_correction: "Data correction",
-  taken_down: "Taken down",
-};
-
-export default function ChangeEventLog({ events, projects }: Props) {
+export default function ChangeEventLog({ events, projects, locale }: Props) {
+  const n = ns(locale);
+  const el = n.eventLog;
+  const typeLabel = (value: string) => displayLabel(n.changeTypes, value);
   const [type, setType] = useState("all");
   const [project, setProject] = useState("all");
 
@@ -42,23 +39,23 @@ export default function ChangeEventLog({ events, projects }: Props) {
   const typesPresent = [...new Set(events.map((event) => event.event_type))];
 
   return (
-    <section aria-label="Change event log" style={{ margin: "28px 0" }}>
+    <section aria-label={el.ariaLabel} style={{ margin: "28px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "end", marginBottom: 16 }}>
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Event type
+          {el.filterType}
           <select className="select" style={{ minWidth: 170 }} value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="all">All types</option>
+            <option value="all">{el.allTypes}</option>
             {typesPresent.map((entry) => (
               <option key={entry} value={entry}>
-                {EVENT_TYPE_LABELS[entry] ?? entry}
+                {typeLabel(entry)}
               </option>
             ))}
           </select>
         </label>
         <label style={{ display: "grid", gap: 4, fontSize: 13, color: "var(--text-quiet)" }}>
-          Project
+          {el.filterProject}
           <select className="select" style={{ minWidth: 190 }} value={project} onChange={(e) => setProject(e.target.value)}>
-            <option value="all">All projects</option>
+            <option value="all">{el.allProjects}</option>
             {projects.map((entry) => (
               <option key={entry.id} value={entry.id}>
                 {entry.name}
@@ -67,7 +64,7 @@ export default function ChangeEventLog({ events, projects }: Props) {
           </select>
         </label>
         <span style={{ ...numStyle, color: "var(--text-quiet)", fontSize: 14, paddingBottom: 10 }}>
-          {filtered.length} of {events.length} events
+          {formatMessage(el.eventsCount, { shown: filtered.length, total: events.length })}
         </span>
       </div>
 
@@ -85,7 +82,7 @@ export default function ChangeEventLog({ events, projects }: Props) {
                   color: event.event_type === "taken_down" ? "var(--warning)" : "var(--accent)",
                 }}
               >
-                {EVENT_TYPE_LABELS[event.event_type] ?? event.event_type}
+                {typeLabel(event.event_type)}
               </span>
               <EvidenceChip level={event.evidence_level} />
             </div>
@@ -102,15 +99,15 @@ export default function ChangeEventLog({ events, projects }: Props) {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center", fontSize: 14 }}>
               <a href={event.source_url} target="_blank" rel="noopener noreferrer">
-                Source
+                {el.source}
               </a>
-              <CopyButton text={`https://gta6portradar.app/changelog/#${event.event_id}`} label="Copy event link" />
+              <CopyButton text={`https://gta6portradar.app/changelog/#${event.event_id}`} label={el.copyEventLink} copiedLabel={n.copy.copied} failedLabel={n.copy.failed} />
             </div>
           </article>
         ))}
         {filtered.length === 0 ? (
           <div style={cardStyle}>
-            <p style={{ margin: 0, color: "var(--text-quiet)" }}>No events match these filters.</p>
+            <p style={{ margin: 0, color: "var(--text-quiet)" }}>{el.noMatch}</p>
           </div>
         ) : null}
       </div>

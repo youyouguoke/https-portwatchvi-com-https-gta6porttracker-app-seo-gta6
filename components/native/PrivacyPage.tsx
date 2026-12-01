@@ -4,8 +4,8 @@ import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
 
-export default function PrivacyPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function PrivacyPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const schemaDate = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (

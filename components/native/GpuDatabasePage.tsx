@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { ns } from "@/lib/native-i18n";
 import { formatDay } from "@/lib/format";
 import { absoluteSiteUrl } from "@/lib/site-config";
 import { benchmarksWithContext, dataAsOf, gpus, projects } from "@/lib/tracker-data";
@@ -9,8 +10,9 @@ import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, n
 /** GPU database index (PRD §6): the GPU models named in published port test
  * records, every record with its conditions and evidence. Records, never a
  * cross-project ranking. */
-export default function GpuDatabasePage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function GpuDatabasePage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
+  const g = ns(locale).gpuDb;
   const allBenchmarks = benchmarksWithContext;
   const gpuBenchmarks = allBenchmarks.filter((bench) => bench.gpu !== null);
   const recent = [...allBenchmarks].sort((a, b) => b.verified_at.localeCompare(a.verified_at)).slice(0, 5);
@@ -66,11 +68,11 @@ export default function GpuDatabasePage({ route, content, config }: NativeRouteP
                   <thead>
                     <tr style={{ textAlign: "left", color: "var(--text-quiet)", fontSize: 14 }}>
                       <th style={{ padding: "12px 16px" }}>GPU</th>
-                      <th style={{ padding: "12px 16px" }}>Project</th>
-                      <th style={{ padding: "12px 16px" }}>Scene</th>
-                      <th style={{ padding: "12px 16px" }}>Resolution</th>
+                      <th style={{ padding: "12px 16px" }}>{g.colProject}</th>
+                      <th style={{ padding: "12px 16px" }}>{g.colScene}</th>
+                      <th style={{ padding: "12px 16px" }}>{g.colResolution}</th>
                       <th style={{ padding: "12px 16px" }}>FPS</th>
-                      <th style={{ padding: "12px 16px" }}>Evidence</th>
+                      <th style={{ padding: "12px 16px" }}>{g.colEvidence}</th>
                       <th style={{ padding: "12px 16px" }}>Verified</th>
                     </tr>
                   </thead>

@@ -1,0 +1,109 @@
+{
+  "title": "¿Mi PC puede correr GTA 6? Requisitos del port y pruebas | GTA 6 Port Radar",
+  "description": "Aún no existen requisitos de GTA 6 para PC. Mira qué miden las pruebas verificadas del port, por qué las afirmaciones de min-spec no son comparables y qué revisar cuando Rockstar anuncie.",
+  "h1": "¿Tu PC puede correr un port de GTA 6?",
+  "heroText": "La respuesta honesta, fechada según la última revisión diaria del tablero: hoy ningún build público corre GTA 6 a velocidad jugable, así que ninguna especificación de hardware hace jugable un port no oficial, y Rockstar no ha anunciado requisitos del sistema para PC. Todavía no hay tabla de especificaciones mínimas contra la cual medir tu máquina — '¿lo puedo correr?' es una pregunta sin cifra detrás. Esta página cubre lo que sí dicen las cifras verificadas, por qué las afirmaciones de 'min-spec' de un port no son comparables, y qué cambia el día que lleguen requisitos reales.",
+  "ctas": [
+    {
+      "label": "Abrir el tablero de estado en vivo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ver los proyectos rastreados",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-numbers-say",
+      "title": "Qué dicen las cifras verificadas sobre el hardware",
+      "body": "Cada cifra de rendimiento del tablero se verifica a diario contra su fuente, lo que hace de estas las cifras del port que este sitio puede respaldar. Lo que muestran es consistente: las pruebas verificadas siguen muy por debajo de la velocidad jugable incluso en GPUs de gama alta — dígitos individuales en escenas exigentes, hasta mediados de los 20 con el trazado de rayos apagado. La disciplina importa tanto como la cifra — cada número está atado a su máquina exacta y su escena de prueba exacta, porque esos dos datos cambian lo que la cifra significa.",
+      "items": [
+        {
+          "title": "Una cifra es una medición, no un veredicto",
+          "body": "Una fila del tablero se lee como una oración completa: este build, en esta máquina, en esta escena de prueba, alcanzó este FPS, según reporta esta fuente, verificado en esta fecha. Cada parte de esa oración pesa. Cambia la máquina o la escena y la cifra cambia con ellas — por eso ninguna cifra se presenta como 'lo que da esta GPU', solo como lo que hizo ese build, ahí, ese día."
+        },
+        {
+          "title": "Por qué el build es el cuello de botella",
+          "body": "A velocidades tan bajas en hardware tan capaz, el factor limitante en cada prueba verificada es el estado del software, no la tarjeta. Lee una cifra baja como un reporte sobre la condición actual del build — no como un consejo sobre tu máquina ni como una decisión de compra esperando ocurrir. Ninguna mejora de hardware se deduce de estas filas, porque ninguna fila describe un piso de hardware."
+        },
+        {
+          "title": "Lo que las cifras no son",
+          "body": "No son un adelanto del port oficial. El FPS de un build no oficial en una GPU dada no te dice nada sobre lo que requeriría la propia versión de PC de Rockstar: software distinto, ingeniería distinta, objetivos distintos. Las únicas especificaciones que jamás describirán el juego oficial son las que la propia Rockstar publique."
+        }
+      ]
+    },
+    {
+      "id": "why-claims-dont-compare",
+      "title": "Por qué la afirmación de 'min-spec' de un port no es un requisito del sistema",
+      "body": "Los proyectos de port a veces publican afirmaciones de especificaciones mínimas — 'corre en hardware de gama media', o una tarjeta con nombre y un FPS. Es tentador archivarlas junto a los requisitos oficiales de juegos ya lanzados. No son el mismo tipo de declaración, y la diferencia es estructural, no de grado: los requisitos oficiales describen software lanzado que cualquiera puede comprar y probar, mientras que las afirmaciones de un port provienen de builds sin lanzar que los externos no pueden ejecutar, en hardware que este sitio no puede verificar. Por eso el tablero las reporta como afirmaciones, en el nivel de evidencia que la afirmación merezca — nunca como una hoja de especificaciones.",
+      "items": [
+        {
+          "title": "Un requisito oficial es responsable ante alguien",
+          "body": "Proviene del editor, describe software que existe y está a la venta, y cualquiera que tenga una copia puede verificarlo. Si está mal, el editor se entera. Esa responsabilidad es lo que hace que un requisito sirva para decidir si comprar."
+        },
+        {
+          "title": "Una afirmación de port no tiene nada que reejecutar",
+          "body": "El build detrás de la afirmación no está lanzado, así que ningún externo puede instalarlo y probar la cifra por sí mismo, y el hardware en el que corrió se reporta en lugar de verificarse. Una cifra que nadie más puede reproducir es un reporte — y sigue siendo un reporte en el tablero hasta que algo abierto y verificable la respalde."
+        },
+        {
+          "title": "Cómo el tablero los mantiene separados",
+          "body": "Las afirmaciones se califican, no se tabulan: un autorreporte y una medición verificada nunca comparten carril, digan lo que digan sus cifras. Puedes ver las afirmaciones de cada proyecto rastreado a su nivel, junto a sus fuentes y fechas de verificación, en la [lista de proyectos](/projects/)."
+        }
+      ]
+    },
+    {
+      "id": "when-rockstar-announces",
+      "title": "Qué cambia el día que Rockstar anuncie los requisitos para PC",
+      "body": "Esta página está construida para ser reemplazada. El día que Rockstar anuncie una versión oficial para PC con requisitos del sistema, la respuesta honesta de arriba cede ante algo mejor: especificaciones mínimas y recomendadas reales, de la única fuente responsable de ellas. Ese anuncio será una declaración fechada y enlazable — el nivel más alto de evidencia — y el tablero lo cargará el día en que sea verificable, así que el trabajo de esta página pasa de explicar una ausencia a leer cifras reales. Todavía no existe fecha para ese anuncio; [la página de la fecha de lanzamiento para PC](/pc-release-date/) rastrea cada declaración oficial fechada hasta entonces.",
+      "items": [
+        {
+          "title": "La respuesta cambia, no se desvanece",
+          "body": "'¿Lo puedo correr?' se convierte en una pregunta con respuesta real: compara tu máquina contra las especificaciones mínimas y recomendadas publicadas. Esta guía sigue siendo útil como el manual para leerlas — qué promete una spec mínima, qué asume una recomendada y dónde importa la brecha entre ambas."
+        },
+        {
+          "title": "Hasta entonces, nada lo sustituye",
+          "body": "Ninguna filtración, estimación o afirmación de port ocupa el lugar de un anuncio, sin importar el formato en que llegue. La regla del tablero ya cubre esto: el estado oficial de PC solo se atribuye a un comunicado de la propia Rockstar, nunca a reportes de segunda mano de uno."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-hardware-column",
+      "title": "Cómo leer la columna de hardware del tablero",
+      "body": "En el tablero, la columna de hardware responde una pregunta: ¿en qué máquina se reportó esta cifra? 'Reportado en' significa exactamente eso — la máquina nombrada en la fuente, cargada con su fecha de verificación — no un veredicto de clase sobre un modelo de GPU ni una recomendación de comprarla. Dos filas pueden nombrar la misma tarjeta y cargar cifras distintas, porque el build, la escena de prueba y el día pueden diferir. Por eso existe la columna: para comparar lo comparable con lo comparable.",
+      "items": [
+        {
+          "title": "'Reportado en' es procedencia, no rendimiento",
+          "body": "La frase marca de dónde viene una cifra, no lo que el hardware puede hacer. Una tarjeta que aparece en una fila no está siendo sometida a un benchmark, respaldada ni recomendada — es la máquina en la que la fuente ejecutó la prueba, nada más."
+        },
+        {
+          "title": "Lee la escena junto con la máquina",
+          "body": "Una cifra de FPS sin su escena de prueba no se puede comparar con ninguna otra cifra, así que el tablero mantiene el par junto: máquina, escena, cifra, nivel, fecha, fuente. Cuando cites una cifra del tablero, cítala como par — una cifra sola es una oración a la que le falta el sujeto."
+        },
+        {
+          "title": "Cada cifra lleva su nivel",
+          "body": "El nivel de evidencia detrás de cada cifra, y las reglas de calificación que lo deciden, están en la [página de metodología](/methodology/). Revisa el nivel antes de dar peso a la cifra — una medición de una fuente que cualquiera puede abrir y un autorreporte se etiquetan distinto exactamente por esa razón."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Mi PC puede correr GTA 6 ahora?",
+      "answer": "No — y hoy la respuesta no tiene nada que ver con tu máquina. Ningún build público alcanza velocidad jugable en ningún hardware, así que ninguna mejora cambia el resultado. El hardware vuelve a importar el día que existan requisitos oficiales, y la respuesta fechada del [tablero de estado en vivo](/) mostrará cuándo ocurre eso."
+    },
+    {
+      "question": "¿Qué especificaciones necesitará el port de GTA 6 para PC?",
+      "answer": "Nadie fuera de Rockstar puede decirlo. Los requisitos los escribe un editor contra software lanzado, y todavía no hay nada lanzado contra lo cual escribirlos — cada cifra que circula hoy es un marcador de posición, no una spec. Cuando Rockstar publique especificaciones mínimas y recomendadas reales, la respuesta de esta página cambiará con ellas."
+    },
+    {
+      "question": "¿Por qué no puedo comparar la afirmación de min-spec de un port con los requisitos oficiales?",
+      "answer": "Porque uno es responsable y reproducible y el otro no es ninguna de las dos. Un requisito oficial describe software lanzado que cualquiera puede probar; una afirmación de port describe un build sin lanzar en hardware que nadie fuera del proyecto ha verificado. Sincera o no, una afirmación que nadie puede reejecutar es un reporte — por eso el tablero califica los reportes en lugar de listarlos junto a los requisitos."
+    },
+    {
+      "question": "¿De dónde salen las cifras de FPS del tablero?",
+      "answer": "De las revisiones diarias del propio tablero. Cada cifra se toma de su fuente original y se publica con la máquina exacta y la escena de prueba en la que se midió, su nivel de evidencia y su fecha de verificación — nada se estima ni se modela, así que una cifra en el tablero siempre tiene una fuente detrás. Puedes ver las cifras de hoy en el [tablero de estado en vivo](/), y las afirmaciones e historial de cada proyecto en la [lista de proyectos rastreados](/projects/)."
+    }
+  ]
+}

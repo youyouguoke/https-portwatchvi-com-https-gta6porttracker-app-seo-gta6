@@ -10,8 +10,8 @@ import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, n
  * that names it. Comparison is allowed only under identical conditions; since
  * no two current records share a project+scene+resolution, no ranking is
  * shown. */
-export default function GpuDetailPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor(config.language);
+export default function GpuDetailPage({ route, content, config, locale }: NativeRouteProps) {
+  const t = uiStringsFor(locale?.code ?? config.language);
   const slug = route.path.split("/").filter(Boolean).at(-1) ?? "";
   const gpu = gpus.find((entry) => entry.slug === slug);
   if (!gpu) return null;
