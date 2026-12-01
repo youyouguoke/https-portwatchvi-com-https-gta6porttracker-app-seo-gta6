@@ -1,0 +1,30 @@
+{
+  "$schema": "gta6radar.sources.v1",
+  "observedAt": "2026-11-27",
+  "sources": [
+    {
+      "id": "src-gta6pcporttracker",
+      "url": "https://gta6pcporttracker.com/",
+      "kind": "third-party tracker",
+      "used_for": ["project rows", "benchmark reports"]
+    },
+    {
+      "id": "src-gta6port-app",
+      "url": "https://gta6port.app/",
+      "kind": "third-party tracker (PortWatch)",
+      "used_for": ["observed session figures", "project snapshot counts"]
+    },
+    {
+      "id": "src-gtapcport",
+      "url": "https://gtapcport.org/",
+      "kind": "third-party tracker",
+      "used_for": ["project rows", "official-status cross-check"]
+    },
+    {
+      "id": "src-github-dmca-2026-11-24",
+      "url": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md",
+      "kind": "primary legal notice",
+      "used_for": ["Leonida takedown", "3,007 repository count"]
+    }
+  ]
+}
