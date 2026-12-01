@@ -356,8 +356,9 @@ figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-
 .footer-langs { display: flex; gap: 8px; margin-top: 20px; }
 .footer-langs a { display: inline-block; padding: 5px 14px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--text-quiet); text-decoration: none; }
 .footer-langs a:hover { color: var(--text); border-color: var(--control-edge); }
+html[lang="en"] .footer-langs a[hreflang="en"],
 html[lang="es"] .footer-langs a[hreflang="es"],
-html:not([lang="es"]) .footer-langs a[hreflang="en"] { color: var(--accent); border-color: var(--accent); }
+html[lang="ru"] .footer-langs a[hreflang="ru"] { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 900px) {
   .footer { margin-top: 48px; }
 }

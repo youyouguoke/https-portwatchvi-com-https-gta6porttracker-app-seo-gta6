@@ -30,27 +30,44 @@ export type SiteHeaderProps = {
  * router's pathname may arrive as "/contact". */
 const normalize = (path: string) => (path.replace(/\/+$/, "") || "/");
 
-/** Header language switch: a compact pill naming the OTHER language. On an
- * English page it links the Spanish twin of the current page when one exists
- * (else the /es/ home); on a Spanish page it links back to the English twin. */
+/** Header language switch: one compact pill per OTHER language. Each pill
+ * links the twin of the current page in that language when it exists (else
+ * that language's home). */
+const LANG_ARIA: Record<string, string> = {
+  en: "Switch to English",
+  es: "Cambiar a Español",
+  ru: "Переключить на русский",
+};
+
 function LangSwitch({ config, pathname }: { config: SiteConfig; pathname: string }) {
-  const locale = (config.locales ?? [])[0];
-  if (!locale) return null;
+  const locales = config.locales ?? [];
+  if (!locales.length) return null;
   const segments = (pathname || "/").split("/").filter(Boolean);
-  const onLocale = segments[0] === locale.code;
-  const base = normalize(onLocale ? `/${segments.slice(1).join("/")}` : pathname || "/");
-  const twin = locale.routes.find((route) => normalize(route.path) === base);
-  const target = onLocale
-    ? base === "/" ? "/" : `${base}/`
-    : twin
-      ? `/${locale.code}${base === "/" ? "/" : `${base}/`}`
-      : `/${locale.code}/`;
-  const label = onLocale ? "EN" : locale.code.toUpperCase();
-  const langName = onLocale ? "English" : locale.label;
+  const active = locales.find((entry) => entry.code === segments[0]) ?? null;
+  const base = normalize(active ? `/${segments.slice(1).join("/")}` : pathname || "/");
+  const primaryLang = config.language || "en";
+  const targets: { code: string; label: string; href: string }[] = [];
+  // English twin first, then every other locale.
+  if (active) {
+    targets.push({ code: primaryLang, label: "EN", href: base === "/" ? "/" : `${base}/` });
+  }
+  for (const entry of locales) {
+    if (entry.code === active?.code) continue;
+    const twin = entry.routes.find((route) => normalize(route.path) === base);
+    targets.push({
+      code: entry.code,
+      label: entry.code.toUpperCase(),
+      href: twin ? `/${entry.code}${base === "/" ? "/" : `${base}/`}` : `/${entry.code}/`,
+    });
+  }
   return (
-    <a className="lang-switch" href={target} hrefLang={onLocale ? "en" : locale.code} lang={onLocale ? "en" : locale.code} aria-label={onLocale ? "Switch to English" : `Cambiar a ${langName}`}>
-      {label}
-    </a>
+    <>
+      {targets.map((target) => (
+        <a key={target.code} className="lang-switch" href={target.href} hrefLang={target.code} lang={target.code} aria-label={LANG_ARIA[target.code] ?? `Switch to ${target.code}`}>
+          {target.label}
+        </a>
+      ))}
+    </>
   );
 }
 
