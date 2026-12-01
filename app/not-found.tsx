@@ -78,7 +78,14 @@ export default function NotFound() {
             recipe is linked as the same cached file PageRenderer links
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
+        {/* The owner's connected analytics measure the 404 too: this tree is
+            built under the same root layout, whose
+            components/site/AnalyticsTags.tsx appends the config's tags on
+            the production build. The theme pre-paint (and, on production
+            builds, the owner's Adsterra popunder) is stamped onto the built
+            HTML by scripts/stamp-owner-analytics.mjs — authored JSX may not
+            carry raw script tags; platform js_admission. */}
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.

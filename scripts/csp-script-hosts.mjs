@@ -25,6 +25,9 @@
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.googletagmanager.com/gtag/js",
+  // Google Tag Manager container loader — the tag-manager snippet owners supply
+  // (?id=GTM-…); same analytics host as the gtag/js line above (P24).
+  "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
@@ -49,6 +52,15 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
+  // Owner-configured Adsterra zone loaders (abscloud.org popunder,
+  // bauval.org social bar + native banner), stamped onto production builds
+  // by stamp-owner-analytics.mjs since 2026-12-01.
+  "https://abscloud.org",
+  "https://bauval.org",
+  // Cloudflare Web Analytics: the beacon script and its reporting host
+  // (the beacon's token comes from analyticsTags.cloudflare).
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
 ]);
 
 /**

@@ -21,7 +21,7 @@ html[data-theme="light"] {
   --accent-deep: #115a3d;
   --on-accent: #ffffff;
   --warning: #a6740f;
-  --warning-ink: #ffffff;
+  --on-warning: #ffffff;
   --danger: #b3401e;
   --line: #c3d0e0;
   --control-edge: #5f7591;
