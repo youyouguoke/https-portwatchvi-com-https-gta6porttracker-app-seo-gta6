@@ -3,6 +3,8 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
+import ChangeEventLog from "./ChangeEventLog";
+import { changes, projects } from "@/lib/tracker-data";
 
 /** /changelog/ — the approved copy of content/changelog.json, rendered in the
  * same reading column as /methodology/: dated h1, lede, the two calls to
@@ -40,6 +42,10 @@ export default function ChangelogPage({ route, content, config }: NativeRoutePro
                 ) : null}
               </div>
             </div>
+            <ChangeEventLog
+              events={[...changes].sort((a, b) => b.event_date.localeCompare(a.event_date))}
+              projects={projects.map((p) => ({ id: p.id, slug: p.slug, name: p.name }))}
+            />
             <div className="legal-body">
               {content.sections.map((section) => (
                 <section id={section.id} key={section.id}>

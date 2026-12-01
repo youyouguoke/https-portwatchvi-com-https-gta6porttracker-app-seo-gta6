@@ -207,6 +207,17 @@
       "canonical": "/about/"
     },
     {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "title": "Compare GTA 6 PC Port Projects Side by Side | GTA 6 Port Radar",
+      "description": "Compare GTA 6 PC port projects field by field: confirmed stage, evidence level, furthest verified point and reported FPS — with the rules that keep unequal test conditions from becoming a ranking.",
+      "index": true,
+      "canonical": "/compare/",
+      "navLabel": "Compare",
+      "role": "tool",
+      "lastModified": "2026-11-27"
+    },
+    {
       "path": "/gpu-database/",
       "contentKey": "gpu-database",
       "title": "GTA 6 Port GPU Database: Test Records by Graphics Card | GTA 6 Port Radar",
@@ -1269,6 +1280,10 @@
         {
           "label": "GPU database",
           "href": "/gpu-database/"
+        },
+        {
+          "label": "Compare projects",
+          "href": "/compare/"
         }
       ]
     },
@@ -1314,6 +1329,10 @@
         {
           "label": "Terms of use",
           "href": "/terms/"
+        },
+        {
+          "label": "RSS feed",
+          "href": "/rss.xml"
         }
       ]
     }

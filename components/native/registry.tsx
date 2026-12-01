@@ -18,6 +18,7 @@ import AboutPage from "./AboutPage";
 import ProjectDetailPage from "./ProjectDetailPage";
 import GpuDatabasePage from "./GpuDatabasePage";
 import GpuDetailPage from "./GpuDetailPage";
+import ComparePage from "./ComparePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -55,4 +56,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/gpu-database/rx-7900-xtx/": GpuDetailPage,
   "/gpu-database/rtx-4070/": GpuDetailPage,
   "/gpu-database/rtx-5090/": GpuDetailPage,
+  "/compare/": ComparePage,
 };

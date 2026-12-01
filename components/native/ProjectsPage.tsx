@@ -3,6 +3,9 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
+import ProjectDirectory from "./ProjectDirectory";
+import { dataAsOf, projects } from "@/lib/tracker-data";
+import projectsFile from "../../data/projects.json";
 
 /** /projects/ — "GTA 6 PC Port Projects: The Full Tracked List". The same
  * article family as /methodology/: one dated article in the site's reading
@@ -42,6 +45,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 ) : null}
               </div>
             </div>
+            <ProjectDirectory projects={projects} stageOrder={projectsFile.stageLadder} dataAsOf={dataAsOf} />
             <div className="legal-body">
               {content.sections.map((section) => (
                 <section id={section.id} key={section.id}>

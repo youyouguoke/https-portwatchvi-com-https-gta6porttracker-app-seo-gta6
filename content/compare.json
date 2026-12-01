@@ -1,0 +1,8 @@
+{
+  "title": "Compare GTA 6 PC Port Projects Side by Side | GTA 6 Port Radar",
+  "description": "Compare GTA 6 PC port projects field by field: confirmed stage, evidence level, furthest verified point and reported FPS — with the rules that keep unequal test conditions from becoming a ranking.",
+  "h1": "Compare projects",
+  "heroText": "Put up to three tracked projects side by side. Every field comes from the same canonical data as the board; FPS figures describe each project's own record and are never compared across columns.",
+  "ctas": [{ "label": "Back to the project list", "href": "/projects/", "primary": false }],
+  "sections": []
+}

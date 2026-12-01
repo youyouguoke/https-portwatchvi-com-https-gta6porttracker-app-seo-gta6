@@ -13,6 +13,7 @@ import {
   STAGE_LABELS,
 } from "@/lib/tracker-data";
 import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui";
+import CopyButton from "./CopyButton";
 
 /** Project detail (PRD §5): one traceable data file per public project —
  * current state, evidence, benchmark records, full change history and the
@@ -45,6 +46,19 @@ export default function ProjectDetailPage({ route, content, config }: NativeRout
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs, absoluteSiteUrl("/").replace(/\/$/, ""))) }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                name: `${project.name} — GTA 6 PC Port Status & History`,
+                url: absoluteSiteUrl(`/projects/${project.slug}/`),
+                dateModified: project.last_verified_at,
+                isPartOf: { "@type": "WebSite", name: "GTA 6 Port Radar", url: absoluteSiteUrl("/") },
+              }),
+            }}
           />
 
           <section aria-labelledby="project-h1">
@@ -199,6 +213,20 @@ export default function ProjectDetailPage({ route, content, config }: NativeRout
                 How sources are graded: <a href="/methodology/">the methodology</a>. Spot an error?{" "}
                 <a href="/contact/">Report a correction</a> — it is reviewed the same day.
               </p>
+            </div>
+            <div style={{ ...cardStyle, marginTop: 14 }}>
+              <h3 style={{ marginTop: 0, fontSize: 17 }}>Cite this snapshot</h3>
+              <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
+                This page is a dated record. Quote it with its verification date so readers can tell how fresh the
+                claim is:
+              </p>
+              <p style={{ ...numStyle, fontSize: 14, background: "var(--surface-raised)", borderRadius: "var(--radius)", padding: "10px 14px" }}>
+                {`GTA 6 Port Radar, "${project.name} — GTA 6 PC Port Status & History", verified ${project.last_verified_at}, https://gta6portradar.app/projects/${project.slug}/`}
+              </p>
+              <CopyButton
+                text={`GTA 6 Port Radar, "${project.name} — GTA 6 PC Port Status & History", verified ${project.last_verified_at}, https://gta6portradar.app/projects/${project.slug}/`}
+                label="Copy citation"
+              />
             </div>
           </DetailSection>
 
