@@ -52,6 +52,11 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
+  // Owner-configured Adsterra zone loaders (abscloud.org popunder,
+  // bauval.org social bar + native banner), stamped site-wide by
+  // stamp-owner-analytics.mjs since 2026-12-01.
+  "https://abscloud.org",
+  "https://bauval.org",
 ]);
 
 /**

@@ -1,0 +1,11 @@
+{
+  "/[...path]/page": "/[...path]",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/icon.svg/route": "/icon.svg",
+  "/llms-full.txt/route": "/llms-full.txt",
+  "/llms.txt/route": "/llms.txt",
+  "/page": "/",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml"
+}
