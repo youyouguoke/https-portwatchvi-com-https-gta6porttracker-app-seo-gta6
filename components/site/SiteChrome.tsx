@@ -30,6 +30,30 @@ export type SiteHeaderProps = {
  * router's pathname may arrive as "/contact". */
 const normalize = (path: string) => (path.replace(/\/+$/, "") || "/");
 
+/** Header language switch: a compact pill naming the OTHER language. On an
+ * English page it links the Spanish twin of the current page when one exists
+ * (else the /es/ home); on a Spanish page it links back to the English twin. */
+function LangSwitch({ config, pathname }: { config: SiteConfig; pathname: string }) {
+  const locale = (config.locales ?? [])[0];
+  if (!locale) return null;
+  const segments = (pathname || "/").split("/").filter(Boolean);
+  const onLocale = segments[0] === locale.code;
+  const base = normalize(onLocale ? `/${segments.slice(1).join("/")}` : pathname || "/");
+  const twin = locale.routes.find((route) => normalize(route.path) === base);
+  const target = onLocale
+    ? base === "/" ? "/" : `${base}/`
+    : twin
+      ? `/${locale.code}${base === "/" ? "/" : `${base}/`}`
+      : `/${locale.code}/`;
+  const label = onLocale ? "EN" : locale.code.toUpperCase();
+  const langName = onLocale ? "English" : locale.label;
+  return (
+    <a className="lang-switch" href={target} hrefLang={onLocale ? "en" : locale.code} lang={onLocale ? "en" : locale.code} aria-label={onLocale ? "Switch to English" : `Cambiar a ${langName}`}>
+      {label}
+    </a>
+  );
+}
+
 export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeaderProps) {
   // aria-current comes from the router's own pathname, so no page has to pass
   // its path down for the header to mark the current link.
@@ -68,6 +92,7 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
         </nav>
         <div className="bar-right">
           {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} /> : null}
+          <LangSwitch config={config} pathname={pathname} />
           <ThemeToggle t={t} />
           <button
             type="button"
