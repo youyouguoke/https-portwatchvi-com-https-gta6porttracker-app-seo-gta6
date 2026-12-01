@@ -184,7 +184,7 @@ export default function Dashboard() {
                   <td style={{ padding: "12px 16px", ...num }}>{formatDay(project.last_verified_at)}</td>
                   <td style={{ padding: "12px 16px", ...num }}>{project.fps_text ?? "N/A"}</td>
                   <td style={{ padding: "12px 16px" }}>
-                    <a href="/projects/">Details</a>
+                    <a href={`/projects/${project.slug}/`}>Details</a>
                   </td>
                 </tr>
               ))}
@@ -193,7 +193,7 @@ export default function Dashboard() {
         </div>
         <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
           Ordered by confirmed stage, then evidence level, then verification date — never by an author&apos;s own
-          percentage. Project pages with full histories arrive with the next update.
+          percentage. Each project keeps its own page with the full change history.
         </p>
       </section>
 
@@ -264,7 +264,7 @@ export default function Dashboard() {
                 <tbody>
                   {gpuBenchmarks.map((bench) => (
                     <tr key={bench.id} style={{ borderTop: "1px solid var(--line)" }}>
-                      <td style={{ padding: "12px 16px", fontWeight: 600 }}>{bench.gpu?.model}</td>
+                      <td style={{ padding: "12px 16px", fontWeight: 600 }}>{bench.gpu ? <a href={`/gpu-database/${bench.gpu.slug}/`}>{bench.gpu.model}</a> : "N/A"}</td>
                       <td style={{ padding: "12px 16px" }}>{bench.project?.name}</td>
                       <td style={{ padding: "12px 16px" }}>{bench.test_scene}</td>
                       <td style={{ padding: "12px 16px", ...num }}>{bench.resolution ?? "N/A"}</td>

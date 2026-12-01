@@ -205,6 +205,150 @@
       "navLabel": "About",
       "lastModified": "2026-11-28",
       "canonical": "/about/"
+    },
+    {
+      "path": "/gpu-database/",
+      "contentKey": "gpu-database",
+      "title": "GTA 6 Port GPU Database: Test Records by Graphics Card | GTA 6 Port Radar",
+      "description": "Every GPU named in a published GTA 6 PC port test, with the project, scene and evidence level behind each figure. Records, not rankings — conditions differ.",
+      "index": true,
+      "canonical": "/gpu-database/",
+      "navLabel": "GPU database",
+      "role": "directory",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/cgbj/",
+      "contentKey": "proj-cgbj",
+      "title": "CGBJ — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "CGBJ: Story mode progress rated 80% by its own owner; a private build playing the prologue with sound was seen in one observed Evidence E2, last verified 2026-11-26.",
+      "index": true,
+      "canonical": "/projects/cgbj/",
+      "navLabel": "CGBJ",
+      "role": "article",
+      "lastModified": "2026-11-26",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/avatarmanz-victory-7900xtx/",
+      "contentKey": "proj-avatarmanz-victory-7900xtx",
+      "title": "AvatarManz (VIctory 7900XTX) — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "AvatarManz (VIctory 7900XTX): In control of the world Evidence E4, last verified 2026-11-27.",
+      "index": true,
+      "canonical": "/projects/avatarmanz-victory-7900xtx/",
+      "navLabel": "AvatarManz (VIctory 7900XTX)",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/victory-fork/",
+      "contentKey": "proj-victory-fork",
+      "title": "victory-fork — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "victory-fork: Past the first boat mission Evidence E3, last verified 2026-11-26.",
+      "index": true,
+      "canonical": "/projects/victory-fork/",
+      "navLabel": "victory-fork",
+      "role": "article",
+      "lastModified": "2026-11-26",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/belobug-amd-fork/",
+      "contentKey": "proj-belobug-amd-fork",
+      "title": "Belobug AMD fork — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "Belobug AMD fork: 13–22 fps indoors Evidence E4, last verified 2026-11-27.",
+      "index": true,
+      "canonical": "/projects/belobug-amd-fork/",
+      "navLabel": "Belobug AMD fork",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/belobug-build/",
+      "contentKey": "proj-belobug-build",
+      "title": "Belobug build — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "Belobug build: Missions in an open world that looks close to retail Evidence E4, last verified 2026-11-26.",
+      "index": true,
+      "canonical": "/projects/belobug-build/",
+      "navLabel": "Belobug build",
+      "role": "article",
+      "lastModified": "2026-11-26",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/xcl/",
+      "contentKey": "proj-xcl",
+      "title": "XCL — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "XCL: World renders, Xbox Series mode Evidence E4, last verified 2026-11-27.",
+      "index": true,
+      "canonical": "/projects/xcl/",
+      "navLabel": "XCL",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/zettrox/",
+      "contentKey": "proj-zettrox",
+      "title": "ZETTROX — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "ZETTROX: Reached rung 5 (controls) per third-party archives; repository no longer available Evidence E5, last verified 2026-11-27.",
+      "index": true,
+      "canonical": "/projects/zettrox/",
+      "navLabel": "ZETTROX",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/projects/leonida-original/",
+      "contentKey": "proj-leonida-original",
+      "title": "Leonida (original) — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+      "description": "Leonida (original): Disabled after a DMCA takedown; GitHub processed the notice against 3,007 repositories including Leonida Evidence E1, last verified 2026-11-26.",
+      "index": true,
+      "canonical": "/projects/leonida-original/",
+      "navLabel": "Leonida (original)",
+      "role": "article",
+      "lastModified": "2026-11-26",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/gpu-database/rx-7900-xtx/",
+      "contentKey": "gpu-rx-7900-xtx",
+      "title": "Radeon RX 7900 XTX — GTA 6 Port Test Records | GTA 6 Port Radar",
+      "description": "Radeon RX 7900 XTX in GTA 6 PC port testing: published records with project, scene and evidence level.",
+      "index": true,
+      "canonical": "/gpu-database/rx-7900-xtx/",
+      "navLabel": "Radeon RX 7900 XTX",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/gpu-database/rtx-4070/",
+      "contentKey": "gpu-rtx-4070",
+      "title": "GeForce RTX 4070 — GTA 6 Port Test Records | GTA 6 Port Radar",
+      "description": "GeForce RTX 4070 in GTA 6 PC port testing: published records with project, scene and evidence level.",
+      "index": true,
+      "canonical": "/gpu-database/rtx-4070/",
+      "navLabel": "GeForce RTX 4070",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
+    },
+    {
+      "path": "/gpu-database/rtx-5090/",
+      "contentKey": "gpu-rtx-5090",
+      "title": "GeForce RTX 5090 — GTA 6 Port Test Records | GTA 6 Port Radar",
+      "description": "GeForce RTX 5090 in GTA 6 PC port testing: published records with project, scene and evidence level.",
+      "index": true,
+      "canonical": "/gpu-database/rtx-5090/",
+      "navLabel": "GeForce RTX 5090",
+      "role": "article",
+      "lastModified": "2026-11-27",
+      "generatedFrom": "generated:tracker-detail"
     }
   ],
   "nav": [
@@ -215,6 +359,10 @@
     {
       "label": "Projects",
       "href": "/projects/"
+    },
+    {
+      "label": "GPU database",
+      "href": "/gpu-database/"
     },
     {
       "label": "Is it safe?",
@@ -1117,6 +1265,10 @@
         {
           "label": "Today's board",
           "href": "/"
+        },
+        {
+          "label": "GPU database",
+          "href": "/gpu-database/"
         }
       ]
     },

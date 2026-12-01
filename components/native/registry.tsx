@@ -15,6 +15,9 @@ import PcReleaseDatePage from "./PcReleaseDatePage";
 import CanIRunItPage from "./CanIRunItPage";
 import ChangelogPage from "./ChangelogPage";
 import AboutPage from "./AboutPage";
+import ProjectDetailPage from "./ProjectDetailPage";
+import GpuDatabasePage from "./GpuDatabasePage";
+import GpuDetailPage from "./GpuDetailPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,4 +41,18 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
   "/about/": AboutPage,
+  // V2.0 tracker detail pages (paths generated from data/*.json by
+  // scripts/generate-detail-pages.mjs — keep in sync with its output).
+  "/projects/cgbj/": ProjectDetailPage,
+  "/projects/avatarmanz-victory-7900xtx/": ProjectDetailPage,
+  "/projects/victory-fork/": ProjectDetailPage,
+  "/projects/belobug-amd-fork/": ProjectDetailPage,
+  "/projects/belobug-build/": ProjectDetailPage,
+  "/projects/xcl/": ProjectDetailPage,
+  "/projects/zettrox/": ProjectDetailPage,
+  "/projects/leonida-original/": ProjectDetailPage,
+  "/gpu-database/": GpuDatabasePage,
+  "/gpu-database/rx-7900-xtx/": GpuDetailPage,
+  "/gpu-database/rtx-4070/": GpuDetailPage,
+  "/gpu-database/rtx-5090/": GpuDetailPage,
 };
