@@ -39,11 +39,6 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   // the first client render both start closed, so hydration never mismatches.
   const [menuOpen, setMenuOpen] = useState(false);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
-  const routes = config.routes as { path: string; navLabel?: string }[];
-  const contactRoute = routes.find((route) => route.path === "/contact/");
-  if (contactRoute && !navItems.some((item) => item.href === "/contact/")) {
-    navItems.push({ label: contactRoute.navLabel ?? "Contact", href: "/contact/" });
-  }
 
   return (
     <header className={menuOpen ? "bar nav-open" : "bar"}>
@@ -104,6 +99,13 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer-brand">
+          <a className="brand" href="/" aria-label={config.brandName}>
+            <img className="brand-logo" src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={26} height={26} />
+            <span className="brand-name">{config.brandName}</span>
+          </a>
+          <p className="footer-tagline">Track the progress. Verify the evidence. Understand the performance.</p>
+        </div>
         <div className="footer-cols">
           {groups.map((group) => (
             <div key={group.title}>
