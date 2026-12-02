@@ -20,6 +20,7 @@ import CopyButton from "./CopyButton";
  * sources behind every claim. All data from data/*.json at build time. */
 export default function ProjectDetailPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const slug = route.path.split("/").filter(Boolean).at(-1) ?? "";
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) return null;
@@ -68,7 +69,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
               <EvidenceChip level={project.evidence_level} />
               <span style={{ color: "var(--text-quiet)" }}>{EVIDENCE_LABELS[project.evidence_level]}</span>
               <span className="stamp stamp-checked">
-                <time dateTime={project.last_verified_at}>Last verified {formatDay(project.last_verified_at)}</time>
+                <time dateTime={project.last_verified_at}>Last verified {fd(project.last_verified_at)}</time>
               </span>
             </div>
           </section>
@@ -113,7 +114,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                       borderTop: index === 0 ? "none" : "1px solid var(--line)",
                     }}
                   >
-                    <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatDay(event.event_date)}</span>
+                    <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{fd(event.event_date)}</span>
                     <div>
                       <span
                         style={{
@@ -185,7 +186,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                         <td style={{ padding: "12px 16px" }}>
                           <EvidenceChip level={bench.evidence_level} />
                         </td>
-                        <td style={{ padding: "12px 16px", ...numStyle }}>{formatDay(bench.verified_at)}</td>
+                        <td style={{ padding: "12px 16px", ...numStyle }}>{fd(bench.verified_at)}</td>
                       </tr>
                     ))}
                   </tbody>

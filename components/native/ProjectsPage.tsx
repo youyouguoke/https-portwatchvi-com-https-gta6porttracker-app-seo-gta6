@@ -14,6 +14,7 @@ import projectsFile from "../../data/projects.json";
  * the method behind it. */
 export default function ProjectsPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -27,7 +28,7 @@ export default function ProjectsPage({ route, content, config, locale }: NativeR
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

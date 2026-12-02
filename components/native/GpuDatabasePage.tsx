@@ -12,6 +12,7 @@ import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, n
  * cross-project ranking. */
 export default function GpuDatabasePage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const g = ns(locale).gpuDb;
   const allBenchmarks = benchmarksWithContext;
   const gpuBenchmarks = allBenchmarks.filter((bench) => bench.gpu !== null);
@@ -96,7 +97,7 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
                         <td style={{ padding: "12px 16px" }}>
                           <EvidenceChip level={bench.evidence_level} />
                         </td>
-                        <td style={{ padding: "12px 16px", ...numStyle }}>{formatDay(bench.verified_at)}</td>
+                        <td style={{ padding: "12px 16px", ...numStyle }}>{fd(bench.verified_at)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -120,7 +121,7 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
               {recent.map((bench) => (
                 <article key={bench.id} style={cardStyle}>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "baseline" }}>
-                    <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatDay(bench.verified_at)}</span>
+                    <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{fd(bench.verified_at)}</span>
                     <EvidenceChip level={bench.evidence_level} />
                   </div>
                   <p style={{ margin: "8px 0 4px" }}>

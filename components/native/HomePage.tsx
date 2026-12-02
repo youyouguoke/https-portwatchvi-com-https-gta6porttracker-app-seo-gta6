@@ -20,6 +20,7 @@ type PlanEntry = { path?: string; alt?: string };
  * headline → verdict → tool, and the tool's own loop stays on one screen. */
 export default function HomePage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const hn = ns(locale).home;
   const answer = content.sections.find((section) => section.id === "answer") ?? content.sections[0];
   const board = content.sections.find((section) => section.id === "status-board" && section.table);
@@ -49,7 +50,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 <span className="stamp stamp-verified">{hn.verifiedStamp}</span>
                 {lastChecked ? (
                   <span className="stamp-checked">
-                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked) })}</time>
+                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: fd(lastChecked) })}</time>
                   </span>
                 ) : null}
                 {dmcaRow?.sourceUrl ? (
@@ -61,7 +62,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                   <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{hn.officialStatus}</dt>
                   <dd style={{ margin: 0, fontWeight: 600 }}>
                     {officialStatus.pc_announced ? hn.pcVersionAnnounced : hn.noPcVersionAnnounced}
-                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {formatMessage(hn.consoleSinceChecked, { date: `${formatDay(officialStatus.console_release_date)} · ${formatDay(officialStatus.last_checked)}` })}</span>
+                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {formatMessage(hn.consoleSinceChecked, { date: `${fd(officialStatus.console_release_date)} · ${fd(officialStatus.last_checked)}` })}</span>
                   </dd>
                 </div>
                 <div>
@@ -81,6 +82,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 <h2>{board.title}</h2>
               </div>
               <BoardTool
+                language={locale?.code ?? config.language}
                 contextText={[
                   // The page's promise about this board — its h1, lede, title
                   // and description — plus the board section's own words. A

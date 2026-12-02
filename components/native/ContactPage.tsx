@@ -7,6 +7,7 @@ import { mdInline } from "./Prose";
 
 export default function ContactPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const schemaDate = (content.schema as { dateModified?: string } | undefined)?.dateModified;
   const [first, second, ...rest] = content.sections;
 
@@ -46,7 +47,7 @@ export default function ContactPage({ route, content, config, locale }: NativeRo
               </p>
               {schemaDate ? (
                 <p className="legal-updated">
-                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate) })}</time>
+                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: fd(schemaDate) })}</time>
                 </p>
               ) : null}
             </div>

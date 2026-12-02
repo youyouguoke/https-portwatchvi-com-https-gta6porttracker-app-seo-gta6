@@ -12,6 +12,7 @@ import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, n
  * shown. */
 export default function GpuDetailPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const slug = route.path.split("/").filter(Boolean).at(-1) ?? "";
   const gpu = gpus.find((entry) => entry.slug === slug);
   if (!gpu) return null;
@@ -117,7 +118,7 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
                   <a key={project.id} href={`/projects/${project.slug}/`} style={{ ...cardStyle, textDecoration: "none", color: "inherit", display: "block" }}>
                     <div style={{ fontWeight: 700 }}>{project.name}</div>
                     <div style={{ color: "var(--text-quiet)", fontSize: 14, marginTop: 4 }}>
-                      Last verified {formatDay(project.last_verified_at)}
+                      Last verified {fd(project.last_verified_at)}
                     </div>
                   </a>
                 ))}

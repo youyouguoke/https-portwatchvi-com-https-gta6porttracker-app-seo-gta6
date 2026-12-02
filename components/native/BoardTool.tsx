@@ -48,15 +48,19 @@ export function BoardTool({
   capability,
   evidenceOptions,
   contextText,
+  language,
 }: {
   table: PageTable;
   t: UiStrings;
   capability: { id: string; operation: string };
   evidenceOptions: EvidenceOption[];
+  /** Page language for date formatting (locale code; English default). */
+  language?: string;
   /** The section's own words (title, intro, cards): searchable, because a
    * query made of them is about the whole board, not about no rows. */
   contextText?: string;
 }) {
+  const fd = (value?: string) => formatDay(value, language);
   const [query, setQuery] = useState("");
   const [runCount, setRunCount] = useState(0);
   const [checkedAt, setCheckedAt] = useState("");
@@ -337,7 +341,7 @@ export function BoardTool({
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
-  const lastCheckedLabel = formatDay(table.lastCheckedAt);
+  const lastCheckedLabel = fd(table.lastCheckedAt);
 
   return (
     <div
@@ -473,7 +477,7 @@ export function BoardTool({
                         <span className="proj-sub">
                           {meta.observedAt ? (
                             <span>
-                              {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
+                              {t.checkedPrefixSmall} {fd(meta.observedAt)}
                               {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
                             </span>
                           ) : null}
@@ -516,7 +520,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></dd></div>
-                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{fd(meta.observedAt)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -565,7 +569,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></td></tr>
-                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{fd(meta.observedAt)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>

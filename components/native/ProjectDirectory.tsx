@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { TrackerProject } from "@/lib/tracker-data";
 import { EVIDENCE_LABELS } from "@/lib/tracker-data";
 import { formatMessage } from "@/lib/ui-strings";
+import { formatDay } from "@/lib/format";
 import { displayLabel, ns } from "@/lib/native-i18n";
 import type { SiteLocale } from "@/lib/site-config";
 import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui";
@@ -130,7 +131,7 @@ export default function ProjectDirectory({ projects, stageOrder, dataAsOf, local
                 {project.furthest_confirmed}
               </p>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13 }}>
-                <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatMessage(d.verifiedPrefix, { date: project.last_verified_at })}</span>
+                <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatMessage(d.verifiedPrefix, { date: formatDay(project.last_verified_at, locale?.code) })}</span>
                 <a href={`/projects/${project.slug}/`}>{d.viewDetails}</a>
               </div>
             </article>

@@ -11,6 +11,7 @@ import { changes, projects } from "@/lib/tracker-data";
  * action, the log sections and entries, the FAQ, the way back to the board. */
 export default function ChangelogPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -24,7 +25,7 @@ export default function ChangelogPage({ route, content, config, locale }: Native
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

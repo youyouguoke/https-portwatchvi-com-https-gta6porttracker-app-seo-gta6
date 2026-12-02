@@ -79,6 +79,7 @@ function StatCard({ label, value, note }: { label: string; value: number | null;
 export default function Dashboard({ locale }: { locale?: SiteLocale }) {
   const s = ns(locale).dashboard;
   const n = ns(locale);
+  const fd = (value?: string) => formatDay(value, locale?.code);
   const stageName = (stage: string) => displayLabel(n.stages, stage);
   const maxStageCount = Math.max(1, ...stageDistribution.map((entry) => entry.count));
   const offLadder = projects.filter((project) => project.stage === null);
@@ -109,7 +110,7 @@ export default function Dashboard({ locale }: { locale?: SiteLocale }) {
             value={stats.verifiedBenchmarks}
             note={s.benchmarksNote}
           />
-          <StatCard label={s.updates30} value={stats.recentUpdates} note={formatMessage(s.dataAsOf, { date: formatDay(dataAsOf) })} />
+          <StatCard label={s.updates30} value={stats.recentUpdates} note={formatMessage(s.dataAsOf, { date: fd(dataAsOf) })} />
         </div>
       </section>
 
@@ -195,7 +196,7 @@ export default function Dashboard({ locale }: { locale?: SiteLocale }) {
                     {project.stage ? stageName(project.stage) : <span style={{ color: "var(--text-quiet)" }}>{s.notConfirmed}</span>}
                   </td>
                   <td style={{ padding: "12px 16px" }}>{evidenceChip(project.evidence_level)}</td>
-                  <td style={{ padding: "12px 16px", ...num }}>{formatDay(project.last_verified_at)}</td>
+                  <td style={{ padding: "12px 16px", ...num }}>{fd(project.last_verified_at)}</td>
                   <td style={{ padding: "12px 16px", ...num }}>{project.fps_text ?? "N/A"}</td>
                   <td style={{ padding: "12px 16px" }}>
                     <a href={`/projects/${project.slug}/`}>{s.details}</a>
@@ -223,7 +224,7 @@ export default function Dashboard({ locale }: { locale?: SiteLocale }) {
             return (
               <article key={event.event_id} style={card}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "baseline" }}>
-                  <span style={{ ...num, color: "var(--text-quiet)" }}>{formatDay(event.event_date)}</span>
+                  <span style={{ ...num, color: "var(--text-quiet)" }}>{fd(event.event_date)}</span>
                   <span
                     style={{
                       fontSize: 13,

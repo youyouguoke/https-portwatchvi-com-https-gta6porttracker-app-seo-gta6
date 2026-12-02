@@ -9,6 +9,7 @@ import { mdInline } from "./Prose";
  * calls to action, the method sections, the FAQ, the way back to the board. */
 export default function MethodologyPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -22,7 +23,7 @@ export default function MethodologyPage({ route, content, config, locale }: Nati
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

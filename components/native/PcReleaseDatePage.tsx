@@ -13,6 +13,7 @@ import { mdInline, Prose } from "./Prose";
  * safety answer the reader will want next. */
 export default function PcReleaseDatePage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -26,7 +27,7 @@ export default function PcReleaseDatePage({ route, content, config, locale }: Na
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

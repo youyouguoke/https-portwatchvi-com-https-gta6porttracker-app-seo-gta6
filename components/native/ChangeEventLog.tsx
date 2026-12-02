@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import type { ChangeEvent, TrackerProject } from "@/lib/tracker-data";
 import { formatMessage } from "@/lib/ui-strings";
+import { formatDay } from "@/lib/format";
 import { displayLabel, ns } from "@/lib/native-i18n";
 import type { SiteLocale } from "@/lib/site-config";
 import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui";
@@ -72,7 +73,7 @@ export default function ChangeEventLog({ events, projects, locale }: Props) {
         {filtered.map((event) => (
           <article key={event.event_id} id={event.event_id} style={cardStyle}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "baseline" }}>
-              <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{event.event_date}</span>
+              <span style={{ ...numStyle, color: "var(--text-quiet)" }}>{formatDay(event.event_date, locale?.code)}</span>
               <span
                 style={{
                   fontSize: 12,

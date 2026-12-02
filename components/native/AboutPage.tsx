@@ -10,6 +10,7 @@ import { mdInline, Prose } from "./Prose";
  * way back to the board, the method and the contact page. */
 export default function AboutPage({ route, content, config, locale }: NativeRouteProps) {
   const t = uiStringsFor(locale?.code ?? config.language);
+  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -23,7 +24,7 @@ export default function AboutPage({ route, content, config, locale }: NativeRout
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
                   </time>
                 </p>
               ) : null}
