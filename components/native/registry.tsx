@@ -100,4 +100,17 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/zh/contact/": ContactPage,
   "/zh/privacy/": PrivacyPage,
   "/zh/terms/": TermsPage,
+  // German locale (/de/…): same components, German content JSONs.
+  "/de/": HomePage,
+  "/de/projects/": ProjectsPage,
+  "/de/gpu-database/": GpuDatabasePage,
+  "/de/methodology/": MethodologyPage,
+  "/de/is-it-safe/": IsItSafePage,
+  "/de/can-i-run-it/": CanIRunItPage,
+  "/de/pc-release-date/": PcReleaseDatePage,
+  "/de/changelog/": ChangelogPage,
+  "/de/about/": AboutPage,
+  "/de/contact/": ContactPage,
+  "/de/privacy/": PrivacyPage,
+  "/de/terms/": TermsPage,
 };

@@ -38,8 +38,9 @@ const LANG_ARIA: Record<string, string> = {
   es: "Cambiar a Español",
   ru: "Переключить на русский",
   zh: "切换到中文",
+  de: "Auf Deutsch wechseln",
 };
-const LANG_SHORT: Record<string, string> = { en: "EN", es: "ES", ru: "RU", zh: "中文" };
+const LANG_SHORT: Record<string, string> = { en: "EN", es: "ES", ru: "RU", zh: "中文", de: "DE" };
 
 function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }) {
   const locales = config.locales ?? [];

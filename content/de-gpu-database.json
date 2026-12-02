@@ -1,0 +1,18 @@
+{
+  "title": "GTA 6 Port GPU-Datenbank: Test-Einträge nach Grafikkarte | GTA 6 Port Radar",
+  "description": "Jede GPU, die in einem veröffentlichten GTA 6 PC Port-Test genannt wird, mit dem Projekt, der Szene und der Belegstufe hinter jedem Wert. Einträge, keine Ranglisten — die Bedingungen unterscheiden sich.",
+  "h1": "GPU-Datenbank",
+  "heroText": "Grafikkarten, die in veröffentlichten Port-Test-Einträgen auftauchen. Ein Wert hier ist ein Eintrag von einer Maschine in einer Szene — niemals eine projektübergreifende Rangliste.",
+  "ctas": [
+    {
+      "label": "Zurück zum Board",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [],
+  "generatedFrom": "generated:tracker-detail",
+  "tracker": {
+    "kind": "gpu-index"
+  }
+}
