@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -30,45 +30,86 @@ export type SiteHeaderProps = {
  * router's pathname may arrive as "/contact". */
 const normalize = (path: string) => (path.replace(/\/+$/, "") || "/");
 
-/** Header language switch: one compact pill per OTHER language. Each pill
- * links the twin of the current page in that language when it exists (else
- * that language's home). */
+/** Header language menu: a dropdown after the last nav item listing every
+ * language; each entry links the twin of the current page in that language
+ * when it exists (else that language's home). */
 const LANG_ARIA: Record<string, string> = {
   en: "Switch to English",
   es: "Cambiar a Español",
   ru: "Переключить на русский",
   zh: "切换到中文",
 };
+const LANG_SHORT: Record<string, string> = { en: "EN", es: "ES", ru: "RU", zh: "中文" };
 
-function LangSwitch({ config, pathname }: { config: SiteConfig; pathname: string }) {
+function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }) {
   const locales = config.locales ?? [];
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [open]);
   if (!locales.length) return null;
+
   const segments = (pathname || "/").split("/").filter(Boolean);
   const active = locales.find((entry) => entry.code === segments[0]) ?? null;
   const base = normalize(active ? `/${segments.slice(1).join("/")}` : pathname || "/");
   const primaryLang = config.language || "en";
-  const targets: { code: string; label: string; href: string }[] = [];
-  // English twin first, then every other locale.
-  if (active) {
-    targets.push({ code: primaryLang, label: "EN", href: base === "/" ? "/" : `${base}/` });
-  }
-  for (const entry of locales) {
-    if (entry.code === active?.code) continue;
-    const twin = entry.routes.find((route) => normalize(route.path) === base);
-    targets.push({
-      code: entry.code,
-      label: entry.code.toUpperCase(),
-      href: twin ? `/${entry.code}${base === "/" ? "/" : `${base}/`}` : `/${entry.code}/`,
-    });
-  }
+
+  const entries: { code: string; label: string; href: string; current: boolean }[] = [
+    { code: primaryLang, label: "English", href: base === "/" ? "/" : `${base}/`, current: !active },
+    ...locales.map((entry) => {
+      const twin = entry.routes.find((route) => normalize(route.path) === base);
+      return {
+        code: entry.code,
+        label: entry.label,
+        href: twin ? `/${entry.code}${base === "/" ? "/" : `${base}/`}` : `/${entry.code}/`,
+        current: active?.code === entry.code,
+      };
+    }),
+  ];
+  const activeCode = active?.code ?? primaryLang;
+
   return (
-    <>
-      {targets.map((target) => (
-        <a key={target.code} className="lang-switch" href={target.href} hrefLang={target.code} lang={target.code} aria-label={LANG_ARIA[target.code] ?? `Switch to ${target.code}`}>
-          {target.label}
-        </a>
-      ))}
-    </>
+    <details
+      ref={ref}
+      className="lang-menu"
+      open={open}
+      onClick={(event) => event.stopPropagation()}
+    >
+      <summary
+        aria-label={LANG_ARIA[activeCode] ?? `Language: ${activeCode}`}
+        aria-expanded={open}
+        onClick={(event) => {
+          event.preventDefault();
+          setOpen((value) => !value);
+        }}
+      >
+        {LANG_SHORT[activeCode] ?? activeCode.toUpperCase()}
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" style={{ marginLeft: 5 }}>
+          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <ul>
+        {entries.map((entry) => (
+          <li key={entry.code}>
+            <a
+              href={entry.href}
+              hrefLang={entry.code}
+              lang={entry.code}
+              aria-current={entry.current ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {entry.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
 
@@ -107,10 +148,10 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
               {item.label}
             </a>
           ))}
+          <LangMenu config={config} pathname={pathname} />
         </nav>
         <div className="bar-right">
           {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} /> : null}
-          <LangSwitch config={config} pathname={pathname} />
           <ThemeToggle t={t} />
           <button
             type="button"
@@ -163,16 +204,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             </nav>
           ))}
         </div>
-        {(config.locales?.length ?? 0) > 0 ? (
-          <p className="footer-langs">
-            <a href="/" hrefLang="en" lang="en">English</a>
-            {(config.locales ?? []).map((entry) => (
-              <a key={entry.code} href={`/${entry.code}/`} hrefLang={entry.code} lang={entry.code}>
-                {entry.label}
-              </a>
-            ))}
-          </p>
-        ) : null}
         {note ? <p className="footer-note">{note}</p> : null}
       </div>
     </footer>
