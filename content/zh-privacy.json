@@ -1,0 +1,40 @@
+{
+  "title": "隐私政策 — GTA 6 Port Radar",
+  "description": "GTA 6 Port Radar 隐私政策：数据处理惯例、承诺，以及如何联系运营者。",
+  "h1": "隐私政策",
+  "heroText": "本页载明 GTA 6 Port Radar 的隐私政策。相关惯例仅在本页更新后才会变更。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-categories",
+      "title": "数据类别",
+      "body": "本站不主动收集个人数据；浏览本站无需账号，也无需任何可识别身份的信息。"
+    },
+    {
+      "id": "contact-form-messages",
+      "title": "联系表单留言",
+      "body": "通过联系表单发送的留言仅包含你所写的内容以及你为接收回复而留下的联系方式。留言仅由本站所有者阅读，仅用于回复你，绝不分享、出售或用于营销。存储系统还会随每条留言保存一个单向的限流密钥——不含姓名、不含 IP 地址——该留言与该密钥均可应请求删除，或在 90 天后自动删除。"
+    },
+    {
+      "id": "rights-contact",
+      "title": "权利与联系",
+      "body": "你可以查询与你相关的数据、要求更正，或要求删除。请发邮件至 hello@gta6portradar.app 或使用联系表单；运营者会在合理时间内答复。"
+    },
+    {
+      "id": "cookies",
+      "title": "Cookie",
+      "body": "本站通过 Google Tag Manager 容器（GTM-PN7RQLMJ）加载 Google Analytics 以统计流量。Google Analytics 会设置 _ga、_ga_* 等第一方 Cookie，用于统计访问次数并区分访客。这些 Cookie 是本站使用的唯一非必要 Cookie，且没有同意横幅对其进行拦截。如果你不希望被统计，可以通过浏览器设置屏蔽 Google Analytics，或安装 Google 官方的退出插件。本站不运行 Shipsite 统计，也不加载任何其他分析脚本。"
+    },
+    {
+      "id": "non-affiliation",
+      "title": "无隶属关系",
+      "body": "本站是独立的非官方参考网站，与其所描述的任何产品或商标持有者不存在隶属、赞助或背书关系。所有商标均归其各自所有者所有。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "隐私政策",
+    "dateModified": "2026-11-29"
+  }
+}

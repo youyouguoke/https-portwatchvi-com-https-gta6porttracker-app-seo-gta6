@@ -1,0 +1,18 @@
+{
+  "title": "GTA 6 移植版 GPU 数据库：按显卡归档的测试记录 | GTA 6 Port Radar",
+  "description": "每一份已发布的 GTA 6 PC 移植测试中被点名的 GPU，附每个数字背后的项目、场景与证据等级。是记录，不是排名——条件各不相同。",
+  "h1": "GPU 数据库",
+  "heroText": "出现在已发布移植测试记录中的显卡。这里的数字是一台机器在一个场景中的记录——永远不是跨项目排名。",
+  "ctas": [
+    {
+      "label": "返回看板",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [],
+  "generatedFrom": "generated:tracker-detail",
+  "tracker": {
+    "kind": "gpu-index"
+  }
+}

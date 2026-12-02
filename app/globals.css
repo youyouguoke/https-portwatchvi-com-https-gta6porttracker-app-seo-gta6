@@ -358,7 +358,8 @@ figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-
 .footer-langs a:hover { color: var(--text); border-color: var(--control-edge); }
 html[lang="en"] .footer-langs a[hreflang="en"],
 html[lang="es"] .footer-langs a[hreflang="es"],
-html[lang="ru"] .footer-langs a[hreflang="ru"] { color: var(--accent); border-color: var(--accent); }
+html[lang="ru"] .footer-langs a[hreflang="ru"],
+html[lang="zh"] .footer-langs a[hreflang="zh"] { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 900px) {
   .footer { margin-top: 48px; }
 }

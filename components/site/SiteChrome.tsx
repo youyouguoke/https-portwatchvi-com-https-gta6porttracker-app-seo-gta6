@@ -37,6 +37,7 @@ const LANG_ARIA: Record<string, string> = {
   en: "Switch to English",
   es: "Cambiar a Español",
   ru: "Переключить на русский",
+  zh: "切换到中文",
 };
 
 function LangSwitch({ config, pathname }: { config: SiteConfig; pathname: string }) {
