@@ -208,6 +208,14 @@ html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
 .feedback-line p { margin: 0; }
 .feedback-detail { color: var(--text-quiet); font-size: 14px; margin-top: 4px; }
 .validation-line { color: var(--danger); font-size: 14px; margin: 6px 2px 0; }
+.board-progress { margin-top: 16px; }
+.progress-label { display: block; margin: 0 0 6px; font-size: 13px; color: var(--text-quiet); }
+.progress-track { height: 6px; border-radius: 999px; background: var(--surface-raised); overflow: hidden; }
+.progress-fill { height: 100%; width: 34%; border-radius: 999px; background: var(--accent); animation: board-sweep 900ms ease-in-out infinite; }
+@keyframes board-sweep { from { transform: translateX(-110%); } to { transform: translateX(320%); } }
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { animation: none; width: 100%; opacity: 0.55; }
+}
 
 .toolcard .board tr.detail-row > td { background: var(--surface-raised); }
 .detail-panel { animation: rise 220ms ease both; min-width: 0; }
@@ -237,6 +245,7 @@ html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
 
 .quiet-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 10px; color: var(--text); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; }
 .quiet-link:hover { color: var(--accent-text); }
+.toolrow .quiet-link { min-height: 44px; }
 .detail-title { font-size: 14px; margin: 0 0 4px; }
 .faq-item { margin-top: 16px; }
 .faq-item h3 { font-size: 17px; }
@@ -416,7 +425,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .quiet-link { cursor: pointer; }
 .capability-actions { display: flex; flex-wrap: wrap; margin-top: 12px; }
 .capability-actions .btn-primary { min-width: 200px; }
-.search-note { width: 100%; margin: 6px 0 0; font-size: 13px; color: var(--text-quiet); text-align: center; }
+.search-note { width: 100%; margin: 6px 0 0; font-size: 13px; color: var(--text-quiet); text-align: left; }
 @media (max-width: 520px) { .capability-actions .btn-primary { width: 100%; } .theme-label { display: none; } }
 @media (max-width: 360px) { .brand .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 /* The answer detail (lede + one-line Q/A + what the community has built)

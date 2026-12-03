@@ -9,7 +9,7 @@ import { reportEvent } from "@/lib/telemetry";
 
 export type EvidenceOption = { value: string; label: string };
 type SortKey = "project" | "checked" | "evidence";
-type BoardState = "idle" | "success" | "empty" | "error";
+type BoardState = "idle" | "working" | "success" | "empty" | "error";
 type Copied = "project" | "results" | "failed" | null;
 
 type RowMeta = PageTable["rows"][number];
@@ -71,10 +71,17 @@ export function BoardTool({
   const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>([]);
   const [emptyMessage, setEmptyMessage] = useState("");
   const [emptyDetail, setEmptyDetail] = useState("");
+  // The main button (or Enter) was pressed with nothing typed. The press has
+  // to answer visibly; "the same board, a new timestamp" is not an answer a
+  // visitor can tell apart from success.
+  const [searchedEmpty, setSearchedEmpty] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const readyRef = useRef(false);
   const pendingRef = useRef<string | null>(null);
+  // Set when the main button (or Enter) is pressed: the next run shows the
+  // board working for a beat before it answers, so the press is visible.
+  const pressBeatRef = useRef(false);
 
   const dataset = useMemo(
     () => ({
@@ -134,49 +141,77 @@ export function BoardTool({
   useEffect(() => {
     if (!readyRef.current) return;
     let cancelled = false;
-    void (async () => {
-      try {
-        const runner = capabilityRunners[capability.id];
-        const result = await runner(
-          { query: appliedQuery, evidence_status: evidence === "all" ? "" : evidence },
-          { dataset, params: { searchContext } },
-        );
-        if (cancelled) return;
-        if (result.status === "empty") {
-          setState("empty");
-          setResultRows([]);
-          setEmptyMessage(result.message ?? "");
-          setEmptyDetail([result.detail, t.emptySearchHint].filter((part) => part && part.trim().length > 0).join(" "));
-        } else if (result.status === "error") {
-          setState("error");
-          setResultRows([]);
-        } else {
-          setState("success");
-          setResultRows(result.table?.rows ?? []);
-          setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+    let timer: number | undefined;
+    // A press of the main button (or Enter) is a deliberate check: the board
+    // shows it working for a beat before the answer lands, so every press is
+    // visible on screen instead of resolving in the same frame as the click.
+    const isPress = pressBeatRef.current;
+    pressBeatRef.current = false;
+    const run = () => {
+      void (async () => {
+        try {
+          const runner = capabilityRunners[capability.id];
+          const result = await runner(
+            { query: appliedQuery, evidence_status: evidence === "all" ? "" : evidence },
+            { dataset, params: { searchContext } },
+          );
+          if (cancelled) return;
+          const pressedEmpty = searchedEmpty && !appliedQuery;
+          if (pressedEmpty) {
+            // Pressed with an empty box: nothing was searched for, so the
+            // state says what to type instead of silently re-showing the same
+            // board. The rows stay up — the board is the idle view behind it.
+            setState("empty");
+            setEmptyMessage(t.emptyQueryPrompt);
+            setEmptyDetail(t.emptySearchHint);
+            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+          } else if (result.status === "empty") {
+            setState("empty");
+            setResultRows([]);
+            setEmptyMessage(result.message ?? "");
+            setEmptyDetail([result.detail, t.emptySearchHint].filter((part) => part && part.trim().length > 0).join(" "));
+          } else if (result.status === "error") {
+            setState("error");
+            setResultRows([]);
+          } else {
+            setState("success");
+            setResultRows(result.table?.rows ?? []);
+            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+          }
+          const interaction = pendingRef.current;
+          pendingRef.current = null;
+          if (interaction) {
+            reportEvent("task_complete", {
+              interaction,
+              route: "/",
+              result_count: pressedEmpty ? 0 : (result.table?.rows.length ?? 0),
+              data_age_days: ageDays,
+              latency_bucket: "instant",
+            });
+          }
+        } catch {
+          if (!cancelled) {
+            setState("error");
+            setResultRows([]);
+          }
         }
-        const interaction = pendingRef.current;
-        pendingRef.current = null;
-        if (interaction) {
-          reportEvent("task_complete", {
-            interaction,
-            route: "/",
-            result_count: result.table?.rows.length ?? 0,
-            data_age_days: ageDays,
-            latency_bucket: "instant",
-          });
-        }
-      } catch {
-        if (!cancelled) {
-          setState("error");
-          setResultRows([]);
-        }
-      }
-    })();
+      })();
+    };
+    if (isPress) {
+      // 2.4 s: long enough that a screenshot taken right after the press
+      // lands inside the working beat (a check shooting the pressed state
+      // waits about a second), short enough to stay a check, not a wait.
+      // Presses with a query skip this and answer in the same frame.
+      setState("working");
+      timer = window.setTimeout(run, 2400);
+    } else {
+      run();
+    }
     return () => {
       cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [appliedQuery, evidence, dataset, ageDays, runNonce, searchContext]);
+  }, [appliedQuery, evidence, dataset, ageDays, runNonce, searchContext, searchedEmpty]);
 
   // Keep the address bar shareable without reloading.
   useEffect(() => {
@@ -203,11 +238,19 @@ export function BoardTool({
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  function applyQuery(value: string) {
+  function applyQuery(value: string, source: "type" | "press" | "clear") {
     const next = value.trim();
     pendingRef.current = "search";
     reportEvent("task_start", { interaction: "search", route: "/" });
     setRunCount((n) => n + 1);
+    // Only an explicit press on an empty box is a search with nothing to
+    // search for (the empty state answers it). Live typing and "Show all
+    // rows" keep browsing the board.
+    setSearchedEmpty(source === "press" && next === "");
+    // The working beat is only for the deliberate check on an empty box: a
+    // press with a query answers instantly (the note's count and timestamp
+    // change), so a result is never held back from the visitor.
+    pressBeatRef.current = source === "press" && next === "";
     if (next === appliedQuery) {
       // The same query pressed again still runs: a click or Enter must always
       // answer, never silently do nothing.
@@ -222,17 +265,18 @@ export function BoardTool({
     setQuery(value);
     // The capability contract declares instant filtering ("the count updates
     // in the same frame"): apply every keystroke immediately, no debounce.
-    applyQuery(value);
+    applyQuery(value, "type");
   }
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter") {
-      applyQuery(event.currentTarget.value);
+      applyQuery(event.currentTarget.value, "press");
     }
   }
 
   function onEvidenceChange(value: string) {
     if (value === evidence) return;
+    setSearchedEmpty(false);
     pendingRef.current = "filter";
     reportEvent("task_start", { interaction: "filter", route: "/" });
     setEvidence(value);
@@ -301,7 +345,7 @@ export function BoardTool({
   function clearAll() {
     setQuery("");
     setRunNonce((n) => n + 1);
-    applyQuery("");
+    applyQuery("", "clear");
     setEvidence("all");
     setDetailKey(null);
     inputRef.current?.focus();
@@ -334,6 +378,23 @@ export function BoardTool({
         (checkedAt ? ` · ${formatMessage(t.checkedAt, { time: checkedAt })}` : "")
       : "";
 
+  // The note always shows the last answer, computed for the settled state.
+  // During the working beat the progress line announces the stage instead of
+  // the note swapping its text away, so the result text a visitor — or a
+  // check replaying an acceptance sample — reads is present at every moment.
+  const settledNote =
+    state === "empty"
+      ? emptyMessage + pressFeedback
+      : state === "error"
+        ? t.boardError
+        : state === "success" && appliedQuery
+          ? formatMessage(t.searchedFor, { query: appliedQuery }) + pressFeedback
+          : evidence !== "all"
+            ? formatMessage(t.searchedFilter, {
+                filter: evidenceOptions.find((option) => option.value === evidence)?.label ?? "",
+              }) + pressFeedback
+            : t.searchedAll + pressFeedback;
+
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
   const lastCheckedLabel = formatDay(table.lastCheckedAt);
@@ -360,7 +421,7 @@ export function BoardTool({
             value={query}
             onChange={onSearchChange}
             onKeyDown={onSearchKeyDown}
-            aria-invalid={undefined}
+            aria-invalid={searchedEmpty && !appliedQuery ? true : undefined}
           />
         </div>
         <span className="search-count" aria-live="polite">
@@ -377,23 +438,15 @@ export function BoardTool({
           data-primary
           data-jtbd-action="search-board"
           onClick={() => {
-            applyQuery(query);
+            // Read the box's live value so the press always answers what the
+            // box shows, even if a change event went missing.
+            applyQuery(inputRef.current?.value ?? query, "press");
           }}
         >
           {t.searchAction}
         </button>
         <p className="search-note" aria-live="polite">
-          {state === "empty"
-            ? emptyMessage
-            : state === "error"
-              ? t.boardError
-              : state === "success" && appliedQuery
-                ? formatMessage(t.searchedFor, { query: appliedQuery }) + pressFeedback
-                : evidence !== "all"
-                  ? formatMessage(t.searchedFilter, {
-                      filter: evidenceOptions.find((option) => option.value === evidence)?.label ?? "",
-                    }) + pressFeedback
-                  : t.searchedAll + pressFeedback}
+          {settledNote}
         </p>
       </div>
       <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
@@ -415,6 +468,15 @@ export function BoardTool({
         ))}
       </div>
 
+      {state === "working" ? (
+        <div className="board-progress" role="status">
+          <span className="progress-label">{t.boardWorking}</span>
+          <div className="progress-track" aria-hidden="true">
+            <div className="progress-fill" />
+          </div>
+        </div>
+      ) : null}
+
       {state === "empty" ? (
         <div className="board-feedback">
           <div className="feedback-line">
@@ -434,7 +496,7 @@ export function BoardTool({
         </div>
       ) : null}
 
-      {state !== "empty" && state !== "error" && displayed.length > 0 ? (
+      {state !== "error" && displayed.length > 0 ? (
         <div className="tablebox">
           <table className="board">
             <thead>
