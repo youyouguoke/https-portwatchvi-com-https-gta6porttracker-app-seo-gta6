@@ -3,21 +3,21 @@
 import { useEffect } from "react";
 import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
 
-type GtagWindow = Window & {
-  dataLayer: unknown[];
-  gtag: (...args: unknown[]) => void;
-};
-
 type ClarityWindow = Window & {
   clarity: ((...args: unknown[]) => void) & { q?: unknown[] };
 };
 
 /**
- * The owner's connected analytics tags, in one place: GA4 (gtag.js),
- * Microsoft Clarity, Cloudflare Web Analytics and Plausible, each loaded
- * only when its key exists in lib/site-config.json analyticsTags — which
- * Shipsite keeps current from the owner's settings, so a new measurement id
- * never needs a code change and no id is ever written here. Production
+ * The owner's connected analytics tags, in one place: Microsoft Clarity,
+ * Cloudflare Web Analytics and Plausible, each loaded only when its key
+ * exists in lib/site-config.json analyticsTags — which Shipsite keeps
+ * current from the owner's settings, so a new key never needs a code change
+ * and no id is ever written here. GA4 does not load here any more: its
+ * gtag.js loader and dataLayer bootstrap are stamped into the built HTML by
+ * scripts/stamp-owner-analytics.mjs (owner request orq_rqgnpe91ev,
+ * 2026-12-03), on production builds only, reading the same analyticsTags.ga4
+ * — one instance per page, verifiable in the served HTML.
+ * Production
  * builds only: a preview (NEXT_PUBLIC_BUILD_ENV anything but "production")
  * loads none of them. Renders nothing: this is the one component of the
  * root layout the tags load from, appended to <head> at run time because
@@ -37,18 +37,6 @@ export function AnalyticsTags() {
       for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value);
       document.head.appendChild(script);
     };
-
-    // GA4 — the gtag.js bootstrap as ordinary code, then the loader.
-    if (tags.ga4) {
-      const w = window as unknown as GtagWindow;
-      w.dataLayer = w.dataLayer || [];
-      w.gtag = function gtag() {
-        w.dataLayer.push(arguments);
-      };
-      w.gtag("js", new Date());
-      w.gtag("config", tags.ga4);
-      appendTag(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
-    }
 
     // Microsoft Clarity.
     if (tags.clarity) {

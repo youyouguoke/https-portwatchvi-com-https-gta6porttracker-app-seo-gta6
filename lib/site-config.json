@@ -1178,6 +1178,7 @@
   "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
   "attribution": false,
   "analyticsTags": {
+    "ga4": "G-3Z59DLZ3YD",
     "cloudflare": "472a974322d24799967126ed99cfa785",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

@@ -201,9 +201,11 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** The owner's connected analytics tags, kept current by Shipsite from the
    *  owner's settings; no id is written anywhere else. Each vendor loads only
-   *  when its key is here, on the production build only — see
-   *  components/site/AnalyticsTags.tsx; scripts/csp-script-hosts.mjs admits
-   *  the hosts. */
+   *  when its key is here, on the production build only — GA4's gtag.js
+   *  loader + dataLayer bootstrap are stamped into the built HTML by
+   *  scripts/stamp-owner-analytics.mjs (orq_rqgnpe91ev); Clarity, Cloudflare
+   *  and Plausible load from components/site/AnalyticsTags.tsx;
+   *  scripts/csp-script-hosts.mjs admits the hosts. */
   analyticsTags?: {
     ga4?: string;
     clarity?: string;

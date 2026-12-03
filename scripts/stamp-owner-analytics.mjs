@@ -19,12 +19,18 @@
 //     supplied verbatim by the owner together with its data-layer bootstrap
 //     (principle P25: a tag-manager snippet in the head and its data-layer
 //     bootstrap), also on PRODUCTION BUILDS ONLY — analytics never loads on
-//     a preview, so QA traffic never reaches the owner's GA4 property.
-// The owner's connected analytics (GA4, Clarity, Cloudflare, Plausible) do
-// NOT go through this script: their ids live only in lib/site-config.json
-// analyticsTags and load on production builds from the root layout's
-// components/site/AnalyticsTags.tsx, so a new measurement id never needs a
-// code change.
+//     a preview, so QA traffic never reaches the owner's GA4 property;
+//   - the owner's GA4 measurement code (orq_rqgnpe91ev, 2026-12-03): the
+//     gtag.js async loader plus the standard window.dataLayer/gtag
+//     bootstrap, before </head> on PRODUCTION BUILDS ONLY. The id is read
+//     from lib/site-config.json analyticsTags.ga4 at postbuild time — the
+//     id still lives only in the config, so a new measurement id never
+//     needs a code change here — and a production build without one stamps
+//     no GA4 and says so loudly (the config key is the analytics off-switch).
+// The owner's remaining connected analytics (Clarity, Cloudflare Web
+// Analytics, Plausible) do NOT go through this script: their ids live only
+// in lib/site-config.json analyticsTags and load on production builds from
+// the root layout's components/site/AnalyticsTags.tsx.
 // generate-csp-manifest.mjs runs after this step and hashes every inline
 // script it finds per route, so the served CSP admits the stamped pre-paint.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -47,6 +53,33 @@ const AD_SOCIAL_BAR_TAG =
 const GTM_DATA_LAYER_TAG = "<script>window.dataLayer = window.dataLayer || [];</script>";
 const GTM_LOADER_TAG = '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PN7RQLMJ"></script>';
 
+// The owner's GA4 measurement code (orq_rqgnpe91ev): Google's standard gtag.js
+// snippet — the async loader first, then the dataLayer/gtag bootstrap tagged
+// with the measurement id. The id is read from lib/site-config.json
+// analyticsTags.ga4, never written here; the strict pattern keeps an
+// arbitrary config string out of script context, and a production build
+// without a valid id stamps no GA4 (logged below — the config key is the
+// analytics off-switch).
+const GA4_ID_PATTERN = /^G-[A-Za-z0-9_-]{4,20}$/;
+
+function ga4Tags(id) {
+  return {
+    loader: `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`,
+    bootstrap:
+      `<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${id}');</script>`,
+  };
+}
+
+let ga4Id = null;
+try {
+  const raw = JSON.parse(readFileSync("lib/site-config.json", "utf8"));
+  const id = raw && raw.analyticsTags && raw.analyticsTags.ga4;
+  if (typeof id === "string" && GA4_ID_PATTERN.test(id)) ga4Id = id;
+} catch {
+  // A config that cannot be read leaves ga4Id null; the log below says so.
+}
+const GA4 = ga4Id ? ga4Tags(ga4Id) : null;
+
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
@@ -61,12 +94,18 @@ function walk(dir, out = []) {
 // so the env this postbuild step sees is exactly which environment these
 // bytes serve.
 const productionOnly = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
+if (productionOnly && !GA4) {
+  console.error(
+    "stamp-owner-analytics: production build has no valid ga4 id in lib/site-config.json analyticsTags — stamping no GA4 (analytics off?)",
+  );
+}
 
 const files = walk("dist");
 const failures = [];
 let themeStamped = 0;
 let gtmStamped = 0;
 let adsStamped = 0;
+let ga4Stamped = 0;
 for (const file of files) {
   const before = readFileSync(file, "utf8");
   let html = before;
@@ -94,11 +133,15 @@ for (const file of files) {
       html = html.replace("</body>", `${AD_NATIVE_BANNER_TAG}${AD_SOCIAL_BAR_TAG}</body>`);
     }
     adsStamped += 1;
+    if (GA4 && !html.includes(GA4.loader)) {
+      html = html.replace("</head>", `${GA4.loader}${GA4.bootstrap}</head>`);
+      ga4Stamped += 1;
+    }
   }
   if (html !== before) writeFileSync(file, html);
 }
 console.log(
-  `stamp-owner-analytics: ${files.length} html files, theme pre-paint on ${themeStamped}, GTM on ${gtmStamped}, ads on ${adsStamped}${productionOnly ? "" : " (preview build: GTM + ads skipped, production only)"}`,
+  `stamp-owner-analytics: ${files.length} html files, theme pre-paint on ${themeStamped}, GTM on ${gtmStamped}, ads on ${adsStamped}, GA4 on ${ga4Stamped}${productionOnly ? "" : " (preview build: GTM + ads + GA4 skipped, production only)"}`,
 );
 for (const failure of failures) console.error(`stamp-owner-analytics: ${failure}`);
 if (failures.length) process.exit(1);
