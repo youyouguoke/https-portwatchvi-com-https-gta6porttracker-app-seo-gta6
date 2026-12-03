@@ -10,9 +10,8 @@ import { mdInline, Prose } from "./Prose";
  * — multi-paragraph section bodies through Prose, the copy's own [links]
  * through mdInline — the six FAQs, and the ways back to the board, the
  * projects list and the method behind them. */
-export default function IsItSafePage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function IsItSafePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -26,7 +25,7 @@ export default function IsItSafePage({ route, content, config, locale }: NativeR
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

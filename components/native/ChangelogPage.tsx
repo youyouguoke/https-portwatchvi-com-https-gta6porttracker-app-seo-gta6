@@ -3,15 +3,12 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
-import ChangeEventLog from "./ChangeEventLog";
-import { changes, projects } from "@/lib/tracker-data";
 
 /** /changelog/ — the approved copy of content/changelog.json, rendered in the
  * same reading column as /methodology/: dated h1, lede, the two calls to
  * action, the log sections and entries, the FAQ, the way back to the board. */
-export default function ChangelogPage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function ChangelogPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -25,7 +22,7 @@ export default function ChangelogPage({ route, content, config, locale }: Native
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
                   </time>
                 </p>
               ) : null}
@@ -43,10 +40,6 @@ export default function ChangelogPage({ route, content, config, locale }: Native
                 ) : null}
               </div>
             </div>
-            <ChangeEventLog locale={locale}
-              events={[...changes].sort((a, b) => b.event_date.localeCompare(a.event_date))}
-              projects={projects.map((p) => ({ id: p.id, slug: p.slug, name: p.name }))}
-            />
             <div className="legal-body">
               {content.sections.map((section) => (
                 <section id={section.id} key={section.id}>

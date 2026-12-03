@@ -48,19 +48,15 @@ export function BoardTool({
   capability,
   evidenceOptions,
   contextText,
-  language,
 }: {
   table: PageTable;
   t: UiStrings;
   capability: { id: string; operation: string };
   evidenceOptions: EvidenceOption[];
-  /** Page language for date formatting (locale code; English default). */
-  language?: string;
   /** The section's own words (title, intro, cards): searchable, because a
    * query made of them is about the whole board, not about no rows. */
   contextText?: string;
 }) {
-  const fd = (value?: string) => formatDay(value, language);
   const [query, setQuery] = useState("");
   const [runCount, setRunCount] = useState(0);
   const [checkedAt, setCheckedAt] = useState("");
@@ -77,7 +73,6 @@ export function BoardTool({
   const [emptyDetail, setEmptyDetail] = useState("");
 
   const inputRef = useRef<HTMLInputElement>(null);
-  const debounceRef = useRef<number | undefined>(undefined);
   const readyRef = useRef(false);
   const pendingRef = useRef<string | null>(null);
 
@@ -225,13 +220,13 @@ export function BoardTool({
   function onSearchChange(event: ChangeEvent<HTMLInputElement>) {
     const value = event.target.value;
     setQuery(value);
-    window.clearTimeout(debounceRef.current);
-    debounceRef.current = window.setTimeout(() => applyQuery(value), 350);
+    // The capability contract declares instant filtering ("the count updates
+    // in the same frame"): apply every keystroke immediately, no debounce.
+    applyQuery(value);
   }
 
   function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === "Enter") {
-      window.clearTimeout(debounceRef.current);
       applyQuery(event.currentTarget.value);
     }
   }
@@ -341,7 +336,7 @@ export function BoardTool({
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
-  const lastCheckedLabel = fd(table.lastCheckedAt);
+  const lastCheckedLabel = formatDay(table.lastCheckedAt);
 
   return (
     <div
@@ -382,7 +377,6 @@ export function BoardTool({
           data-primary
           data-jtbd-action="search-board"
           onClick={() => {
-            window.clearTimeout(debounceRef.current);
             applyQuery(query);
           }}
         >
@@ -402,18 +396,22 @@ export function BoardTool({
                   : t.searchedAll + pressFeedback}
         </p>
       </div>
-      <div className="chiprow" role="group" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
+      <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
         {evidenceOptions.map((option) => (
-          <button
+          <label
             key={option.value}
-            type="button"
-            className="chip"
+            className={`chip${evidence === option.value ? " is-selected" : ""}`}
             data-value={option.value}
-            aria-pressed={evidence === option.value}
-            onClick={() => onEvidenceChange(option.value)}
           >
+            <input
+              type="radio"
+              name="evidence"
+              value={option.value}
+              checked={evidence === option.value}
+              onChange={() => onEvidenceChange(option.value)}
+            />
             {option.label}
-          </button>
+          </label>
         ))}
       </div>
 
@@ -454,7 +452,6 @@ export function BoardTool({
                     {columns[4]}
                   </button>
                 </th>
-                <th scope="col">{t.srcOther}</th>
               </tr>
             </thead>
             <tbody>
@@ -477,7 +474,7 @@ export function BoardTool({
                         <span className="proj-sub">
                           {meta.observedAt ? (
                             <span>
-                              {t.checkedPrefixSmall} {fd(meta.observedAt)}
+                              {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
                               {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
                             </span>
                           ) : null}
@@ -497,20 +494,10 @@ export function BoardTool({
                       <td data-label={columns[4]}>
                         <span className={stampClass(row.cells[4])}>{row.cells[4]}</span>
                       </td>
-                      <td data-label={t.srcOther} className="src">
-                        <a
-                          href={meta.sourceUrl ?? "#"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => onSourceOpen(key, meta.sourceUrl ?? "")}
-                        >
-                          {t[sourceLabelKey(meta.sourceUrl ?? "")]}
-                        </a>
-                      </td>
                     </tr>
                     {detailKey === key ? (
                       <tr className="detail-row">
-                        <td colSpan={6} data-label=" ">
+                        <td colSpan={5} data-label=" ">
                           <div className="detail-panel-inner">
                             <p className="detail-title" role="region" aria-label={formatMessage(t.detailRegion, { name: row.cells[0] })}>
                               {row.cells[0]}
@@ -520,7 +507,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></dd></div>
-                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{fd(meta.observedAt)}</dd></div> : null}
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -569,7 +556,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></td></tr>
-                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{fd(meta.observedAt)}</td></tr> : null}
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>

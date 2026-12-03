@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeFooterGroups, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -256,21 +256,20 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       return entry ? ogLocaleFor(entry.code, entry.ogLocale) : ogLocaleFor(alt.hrefLang);
     })
     .filter((value) => value !== ogLocale))];
-  // Locale pages get the primary nav and footer projected into their
-  // language; nothing else about the composition contract changes per locale.
-  const renderConfig = locale
-    ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale), footerGroups: localeFooterGroups(locale), ...(locale.footerNote ? { footerNote: locale.footerNote } : {}) }
-    : config;
+  // Locale pages get the primary nav projected into their language; nothing
+  // else about the composition contract changes per locale.
+  const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // Ads, sign-in or checkout script, preview notice and skip link are not
   // stamped here (owner 2026-11-20): the site's own code adds each with the
   // owner's connected accounts (.shipsite/plan/owner-accounts.md), and QA
-  // measures the outcome. Analytics is the one exception: the owner's own
-  // Google Tag Manager container (orq_r1aa1fsu1h, verbatim as they supplied
-  // it) sits at the end of this <head> on every authored route — written by
-  // scripts/stamp-owner-analytics.mjs at build time, since authored JSX may
-  // not carry raw script tags — and Shipsite's own telemetry
+  // measures the outcome. Analytics: the owner's connected tags (GA4,
+  // Clarity, Cloudflare, Plausible — ids only in lib/site-config.json
+  // analyticsTags) load on the production build through the root layout's
+  // single components/site/AnalyticsTags.tsx component; the theme pre-paint
+  // and, on production builds only, the owner's Adsterra zones are stamped
+  // by scripts/stamp-owner-analytics.mjs. Shipsite's own telemetry
   // (lib/telemetry.ts) stays inert.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
@@ -420,25 +419,27 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe">{recipeStyles}</style>) : null}
-        {/* The owner's own analytics (orq_r1aa1fsu1h, 2026-11-29): their GTM
-            container GTM-PN7RQLMJ sits at the end of this <head> on every
-            authored route — verbatim as supplied, no noscript iframe and no
-            GTM parts beyond the two tags. Authored JSX may not carry raw
-            script tags (the platform's js_admission check refuses them), so
-            scripts/stamp-owner-analytics.mjs stamps those two tags into the
-            built HTML of every page at the end of </head> as a postbuild
-            step, and generate-csp-manifest.mjs runs after it and hashes the
-            stamped bootstrap per route so the served CSP admits it. This
-            comment marks that spot honestly: the owner's tags are the site's
-            only analytics. */}
+        {/* The owner's own analytics (2026-11-29 chat: GA measurement id
+            G-3Z59DLZ3YD, and the rest of their connected tags): they load on
+            the production build from lib/site-config.json analyticsTags
+            through components/site/AnalyticsTags.tsx — one component of the
+            root layout, appended to <head> at run time, ids never hardcoded.
+            Authored JSX may not carry raw script tags (the platform's
+            js_admission check refuses them), so the one tag this file cannot
+            carry as JSX — the theme pre-paint, and on production builds the
+            owner's Adsterra popunder beside it — is stamped into the built
+            HTML by scripts/stamp-owner-analytics.mjs as a postbuild step,
+            and generate-csp-manifest.mjs runs after it and hashes the
+            stamped pre-paint per route so the served CSP admits it. */}
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
-            notice, sign-in, checkout and ads are the site's own code (owner
-            2026-11-20); QA measures each outcome. Analytics is no longer in
-            that list: the owner's GTM container is stamped at the end of
-            this page's </head> by the build (scripts/stamp-owner-analytics.mjs). */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} locale={locale} /> : null}
+            notice, sign-in and checkout are the site's own code (owner
+            2026-11-20); QA measures each outcome. On production builds only,
+            the build stamps the owner's Adsterra zones before </body>
+            (scripts/stamp-owner-analytics.mjs); analytics load from the
+            config through the layout's AnalyticsTags component. */}
+        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
   );

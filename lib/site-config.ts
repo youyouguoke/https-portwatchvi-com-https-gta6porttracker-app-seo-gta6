@@ -48,8 +48,6 @@ export type SiteLocale = {
   code: string;
   label: string;
   ogLocale?: string;
-  /** The locale's own footer disclaimer; the primary note shows when absent. */
-  footerNote?: string;
   routes: LocaleRoute[];
 };
 
@@ -201,6 +199,17 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** The owner's connected analytics tags, kept current by Shipsite from the
+   *  owner's settings; no id is written anywhere else. Each vendor loads only
+   *  when its key is here, on the production build only — see
+   *  components/site/AnalyticsTags.tsx; scripts/csp-script-hosts.mjs admits
+   *  the hosts. */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src: string; domain: string };
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
@@ -430,14 +439,4 @@ export function localeNavGroups(locale: SiteLocale): { label: string; items: { l
 
 export function localeNavMore(locale: SiteLocale): { label: string; href: string }[] {
   return projectNav(locale, siteConfig.navMore ?? []);
-}
-
-/** The footer link groups projected into a locale: translated targets link
- * their translation under the locale's own label, untranslated targets keep
- * their primary href and label. Group titles stay the primary ones. */
-export function localeFooterGroups(locale: SiteLocale): { title: string; links: { label: string; href: string }[] }[] {
-  return (siteConfig.footerGroups ?? []).map((group) => ({
-    title: group.title,
-    links: projectNav(locale, group.links),
-  }));
 }

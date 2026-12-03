@@ -4,9 +4,8 @@ import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
 
-export default function TermsPage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function TermsPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const schemaDate = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (
@@ -19,7 +18,7 @@ export default function TermsPage({ route, content, config, locale }: NativeRout
               <h1 id="legal-h1">{content.h1}</h1>
               {schemaDate ? (
                 <p className="legal-updated">
-                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: fd(schemaDate) })}</time>
+                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate) })}</time>
                 </p>
               ) : null}
               <p className="legal-lede">{content.heroText}</p>

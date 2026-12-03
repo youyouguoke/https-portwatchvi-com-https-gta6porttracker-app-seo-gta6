@@ -1,13 +1,10 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { ns } from "@/lib/native-i18n";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
-import Dashboard from "./Dashboard";
-import { officialStatus, stats } from "@/lib/tracker-data";
 import { capabilityById } from "@/lib/capabilities";
 import { Prose, mdInline } from "./Prose";
 
@@ -18,10 +15,8 @@ type PlanEntry = { path?: string; alt?: string };
  * that explain the standings, exactly in the order the approved copy lists
  * them. The explanation sits under the tool so the first screen reads
  * headline → verdict → tool, and the tool's own loop stays on one screen. */
-export default function HomePage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
-  const hn = ns(locale).home;
+export default function HomePage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const answer = content.sections.find((section) => section.id === "answer") ?? content.sections[0];
   const board = content.sections.find((section) => section.id === "status-board" && section.table);
   const contract = capabilityById("board-search");
@@ -47,32 +42,16 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 </p>
               </div>
               <div className="stamp-meta">
-                <span className="stamp stamp-verified">{hn.verifiedStamp}</span>
+                <span className="stamp stamp-verified">Verified</span>
                 {lastChecked ? (
                   <span className="stamp-checked">
-                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: fd(lastChecked) })}</time>
+                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked) })}</time>
                   </span>
                 ) : null}
                 {dmcaRow?.sourceUrl ? (
                   <a href={dmcaRow.sourceUrl} target="_blank" rel="noopener noreferrer">{t.dmcaLinkLabel}</a>
                 ) : null}
               </div>
-              <dl className="status-split" style={{ display: "flex", flexWrap: "wrap", gap: "8px 28px", margin: "14px 0 0", padding: 0 }}>
-                <div>
-                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{hn.officialStatus}</dt>
-                  <dd style={{ margin: 0, fontWeight: 600 }}>
-                    {officialStatus.pc_announced ? hn.pcVersionAnnounced : hn.noPcVersionAnnounced}
-                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {formatMessage(hn.consoleSinceChecked, { date: `${fd(officialStatus.console_release_date)} · ${fd(officialStatus.last_checked)}` })}</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt style={{ fontSize: 13, color: "var(--text-quiet)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{hn.communityProgress}</dt>
-                  <dd style={{ margin: 0, fontWeight: 600 }}>
-                    {hn.furthestConfirmed}
-                    <span style={{ color: "var(--text-quiet)", fontWeight: 400 }}> · {stats.trackedProjects} {hn.projectsTracked} · {stats.playableProjects} {hn.playable}</span>
-                  </dd>
-                </div>
-              </dl>
             </div>
           </section>
 
@@ -82,7 +61,6 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 <h2>{board.title}</h2>
               </div>
               <BoardTool
-                language={locale?.code ?? config.language}
                 contextText={[
                   // The page's promise about this board — its h1, lede, title
                   // and description — plus the board section's own words. A
@@ -115,8 +93,6 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 </Collapse>
             </section>
           ) : null}
-
-          <Dashboard locale={locale} />
 
           <section className="answer-detail" aria-label={answer.title}>
             <div className="answer-grid">

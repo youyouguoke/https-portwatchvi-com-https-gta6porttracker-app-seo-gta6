@@ -7,11 +7,8 @@ const THEME_KEY = "gta6pr-theme";
 
 /** Manual dark/light display preference (T13/P9). The theme is display-only:
  * it never enters analytics or any stored profile beyond this browser. The
- * pre-paint stamp has already set data-theme (dark is this site's identity,
- * so only a stored "light" flips it); this control flips it live.
- *
- * UI: a segmented pill showing both modes at once — the active side sits on
- * the accent thumb, so the current state reads without hovering. */
+ * header's pre-paint script has already set data-theme (dark is this site's
+ * identity, so only a stored "light" flips it); this control flips it live. */
 export function ThemeToggle({ t }: { t: UiStrings }) {
   const [light, setLight] = useState(false);
 
@@ -33,21 +30,14 @@ export function ThemeToggle({ t }: { t: UiStrings }) {
   return (
     <button
       type="button"
-      className="theme-switch"
-      role="switch"
-      aria-checked={light}
+      className="theme-btn"
+      aria-pressed={light}
       aria-label={label}
       title={label}
       onClick={() => apply(!light)}
     >
-      <span className="theme-switch-thumb" data-pos={light ? "right" : "left"} aria-hidden="true" />
-      <span className="theme-switch-opt" data-active={!light} aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="theme-switch-opt" data-active={light} aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
+      {light ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <circle cx="12" cy="12" r="4.5" fill="currentColor" />
           <g stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
             <line x1="12" y1="2.5" x2="12" y2="5" />
@@ -60,7 +50,12 @@ export function ThemeToggle({ t }: { t: UiStrings }) {
             <line x1="17" y1="7" x2="18.7" y2="5.3" />
           </g>
         </svg>
-      </span>
+      ) : (
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="currentColor" />
+        </svg>
+      )}
+      <span className="theme-label">{label}</span>
     </button>
   );
 }

@@ -3,18 +3,14 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
-import ProjectDirectory from "./ProjectDirectory";
-import { dataAsOf, projects } from "@/lib/tracker-data";
-import projectsFile from "../../data/projects.json";
 
 /** /projects/ — "GTA 6 PC Port Projects: The Full Tracked List". The same
  * article family as /methodology/: one dated article in the site's reading
  * column, the approved copy rendered exactly as written through mdInline
  * (the copy carries [links](/paths/)), and the ways back to the board and to
  * the method behind it. */
-export default function ProjectsPage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function ProjectsPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -28,7 +24,7 @@ export default function ProjectsPage({ route, content, config, locale }: NativeR
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
                   </time>
                 </p>
               ) : null}
@@ -46,7 +42,6 @@ export default function ProjectsPage({ route, content, config, locale }: NativeR
                 ) : null}
               </div>
             </div>
-            <ProjectDirectory projects={projects} stageOrder={projectsFile.stageLadder} dataAsOf={dataAsOf} locale={locale} />
             <div className="legal-body">
               {content.sections.map((section) => (
                 <section id={section.id} key={section.id}>

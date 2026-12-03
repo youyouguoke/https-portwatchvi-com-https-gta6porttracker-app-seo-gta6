@@ -8,9 +8,8 @@ import { mdInline, Prose } from "./Prose";
  * reading column as /methodology/ and /changelog/: dated h1, lede, the two
  * calls to action, the sections (multi-paragraph bodies via Prose) and the
  * way back to the board, the method and the contact page. */
-export default function AboutPage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function AboutPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -24,7 +23,7 @@ export default function AboutPage({ route, content, config, locale }: NativeRout
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

@@ -7,9 +7,8 @@ import { mdInline } from "./Prose";
 /** /methodology/ — the approved copy of content/methodology.json, rendered
  * in the same reading column as the legal pages: dated h1, lede, the two
  * calls to action, the method sections, the FAQ, the way back to the board. */
-export default function MethodologyPage({ route, content, config, locale }: NativeRouteProps) {
-  const t = uiStringsFor(locale?.code ?? config.language);
-  const fd = (value?: string) => formatDay(value, locale?.code ?? config.language);
+export default function MethodologyPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
   const [primaryCta, secondaryCta] = content.ctas;
 
   return (
@@ -23,7 +22,7 @@ export default function MethodologyPage({ route, content, config, locale }: Nati
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: fd(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
                   </time>
                 </p>
               ) : null}

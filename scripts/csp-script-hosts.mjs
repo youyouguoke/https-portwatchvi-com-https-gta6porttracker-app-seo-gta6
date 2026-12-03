@@ -53,10 +53,14 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
   // Owner-configured Adsterra zone loaders (abscloud.org popunder,
-  // bauval.org social bar + native banner), stamped site-wide by
-  // stamp-owner-analytics.mjs since 2026-12-01.
+  // bauval.org social bar + native banner), stamped onto production builds
+  // by stamp-owner-analytics.mjs since 2026-12-01.
   "https://abscloud.org",
   "https://bauval.org",
+  // Cloudflare Web Analytics: the beacon script and its reporting host
+  // (the beacon's token comes from analyticsTags.cloudflare).
+  "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
 ]);
 
 /**
