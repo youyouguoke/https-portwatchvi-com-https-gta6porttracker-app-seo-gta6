@@ -17,16 +17,24 @@
   "sections": [
     {
       "id": "evidence-levels",
-      "title": "Two evidence levels, one question",
-      "body": "Every row carries exactly one of two labels, decided by a single question: can we open the evidence and re-check it ourselves? You can run that same test on any row, because the evidence behind it is reachable from the row itself.",
+      "title": "Four evidence levels, one scale",
+      "body": "Every row carries two marks. The level chip names the kind of source its claim rests on: official statement, verifiable repo, author claim or community rumor. The state stamp beside it — Verified, Reported, Unconfirmed or Expired — answers a single question: could we open that source and re-check it ourselves? You can run that same test on any row, because the evidence behind it is reachable from the row itself.",
       "items": [
         {
-          "title": "Verified",
-          "body": "Granted when the proof is something we can open and read directly: an official statement, or a public repository whose contents show the claim."
+          "title": "Official statement",
+          "body": "Said in an official record: Rockstar, Take-Two, or a platform's own log such as GitHub's DMCA processing. We quote what the record says and link the record itself."
         },
         {
-          "title": "Unconfirmed",
-          "body": "Covers the other two kinds of evidence — a project author's own claims and community reports. These are real statements by real people, and they are reported as claims: an author's word is never presented as a measured result. The label changes only when verifiable proof appears."
+          "title": "Verifiable repo",
+          "body": "The claim's proof sits in a public repository anyone can open: the code, the README figures, the commit dates. A number read from a repo is checked against the repo itself."
+        },
+        {
+          "title": "Author claim",
+          "body": "The project's own words — its README, post or demo. These are real statements by real people, and they are reported as claims: an author's word is never presented as a measured result."
+        },
+        {
+          "title": "Community rumor",
+          "body": "Third-party reports only — forum chatter, archived claims, nothing primary left to open. Rumors stay at the weakest state until verifiable proof appears."
         }
       ]
     },

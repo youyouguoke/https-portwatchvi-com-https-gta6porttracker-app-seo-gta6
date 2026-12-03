@@ -109,6 +109,7 @@
             ],
             "status": "working",
             "recordKey": "belobug-build",
+            "evidenceLevel": "author",
             "evidenceRefs": [
               "ev_050"
             ],
@@ -125,6 +126,7 @@
             ],
             "status": "working",
             "recordKey": "cgbj",
+            "evidenceLevel": "author",
             "evidenceRefs": [
               "ev_056"
             ],
@@ -141,6 +143,7 @@
             ],
             "status": "working",
             "recordKey": "avatarmanz",
+            "evidenceLevel": "repo",
             "evidenceRefs": [
               "ev_051"
             ],
@@ -157,6 +160,7 @@
             ],
             "status": "working",
             "recordKey": "victory-fork",
+            "evidenceLevel": "repo",
             "evidenceRefs": [
               "ev_050"
             ],
@@ -173,6 +177,7 @@
             ],
             "status": "working",
             "recordKey": "belobug-amd",
+            "evidenceLevel": "repo",
             "evidenceRefs": [
               "ev_051"
             ],
@@ -189,6 +194,7 @@
             ],
             "status": "working",
             "recordKey": "xcl",
+            "evidenceLevel": "repo",
             "evidenceRefs": [
               "ev_051",
               "ev_052"
@@ -206,6 +212,7 @@
             ],
             "status": "unconfirmed",
             "recordKey": "zettrox",
+            "evidenceLevel": "rumor",
             "evidenceRefs": [
               "ev_050",
               "ev_052"
@@ -223,6 +230,7 @@
             ],
             "status": "expired",
             "recordKey": "leonida",
+            "evidenceLevel": "official",
             "evidenceRefs": [
               "ev_050",
               "ev_060"
@@ -271,7 +279,7 @@
       "items": [
         {
           "title": "The evidence levels",
-          "body": "Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note. A statement on this page that carries no level beside it is context, not status."
+          "body": "Every row carries two marks: a level chip — official statement, verifiable repo, author claim or community rumor — saying what kind of source its claim rests on, and a state stamp — Verified, Reported, Unconfirmed or Expired — saying whether we could re-check it ourselves. Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note. A statement on this page that carries no level beside it is context, not status."
         }
       ]
     },

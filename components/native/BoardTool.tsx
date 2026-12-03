@@ -29,6 +29,35 @@ function stampClass(evidenceText: string): string {
   return "stamp stamp-expired";
 }
 
+const LEVEL_LABEL: Record<string, keyof UiStrings> = {
+  official: "levelOfficial",
+  repo: "levelRepo",
+  author: "levelAuthor",
+  rumor: "levelRumor",
+};
+
+const LEVEL_HINT: Record<string, keyof UiStrings> = {
+  official: "levelOfficialHint",
+  repo: "levelRepoHint",
+  author: "levelAuthorHint",
+  rumor: "levelRumorHint",
+};
+
+/** The four-level evidence chip: the kind of source a row's claim rests on —
+ * official statement / verifiable repo / author claim / community rumor.
+ * Distinct from the state stamp, which says what we could re-check. */
+function LevelChip({ level, t }: { level: string | undefined; t: UiStrings }) {
+  if (!level) return null;
+  const label = LEVEL_LABEL[level];
+  if (!label) return null;
+  const hint = LEVEL_HINT[level];
+  return (
+    <span className={`stamp level-stamp level-${level}`} title={hint ? t[hint] : undefined}>
+      {t[label]}
+    </span>
+  );
+}
+
 function sourceLabelKey(url: string): keyof UiStrings {
   const lower = url.toLowerCase();
   if (lower.includes("gta6pcporttracker.com")) return "srcTracker";
@@ -369,6 +398,15 @@ export function BoardTool({
     return sorted;
   }, [resultRows, metaByName, sort]);
 
+  // Compare selections that the current search or filter no longer shows are
+  // dropped, so no "In comparison" button can sit on screen without its
+  // side-by-side panel: the panel renders whenever two shown rows are
+  // selected, whatever else is open.
+  const shownKeys = useMemo(() => new Set(displayed.map((entry) => entry.meta.recordKey ?? entry.row.cells[0])), [displayed]);
+  useEffect(() => {
+    setCompareKeys((prev) => (prev.every((key) => shownKeys.has(key)) ? prev : prev.filter((key) => shownKeys.has(key))));
+  }, [shownKeys]);
+
   // Every press of the main button leaves a visible mark: the status note
   // carries the result count and the moment this check ran, so no press —
   // not even a repeated empty one — is invisible on screen.
@@ -553,8 +591,9 @@ export function BoardTool({
                       <td data-label={columns[1]}>{row.cells[1]}</td>
                       <td data-label={columns[2]}>{row.cells[2]}</td>
                       <td data-label={columns[3]} className="fps">{row.cells[3]}</td>
-                      <td data-label={columns[4]}>
-                        <span className={stampClass(row.cells[4])}>{row.cells[4]}</span>
+                      <td data-label={columns[4]} className="evid">
+                        <span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}
+                        <LevelChip level={meta.evidenceLevel} t={t} />
                       </td>
                     </tr>
                     {detailKey === key ? (
@@ -568,7 +607,7 @@ export function BoardTool({
                               <div><dt>{columns[1]}</dt><dd>{row.cells[1]}</dd></div>
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
-                              <div><dt>{columns[4]}</dt><dd><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></dd></div>
+                              <div><dt>{columns[4]}</dt><dd className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></dd></div>
                               {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
@@ -601,7 +640,14 @@ export function BoardTool({
         </div>
       ) : null}
 
-      {compareRows.length === 2 && detailKey === null ? (
+      {/* The panel renders as soon as two projects are selected — with or
+          without a detail row open. Compare must work in its natural flow
+          (open a project's fields, then hit Compare under another name): the
+          buttons flip to "In comparison" the moment a second row joins, so a
+          state where they say selected but no panel renders is a lie on
+          screen. Stale selections the current filter no longer shows are
+          pruned by the effect above, so this condition is exact. */}
+      {compareRows.length === 2 ? (
         <div className="compare-panel" role="region" aria-label={t.compareTitle}>
           <div className="compare-head">
             <h3>{t.compareTitle}</h3>
@@ -617,7 +663,7 @@ export function BoardTool({
                     <tr><td>{columns[1]}</td><td>{row.cells[1]}</td></tr>
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
-                    <tr><td>{columns[4]}</td><td><span className={stampClass(row.cells[4])}>{row.cells[4]}</span></td></tr>
+                    <tr><td>{columns[4]}</td><td className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></td></tr>
                     {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
@@ -639,6 +685,17 @@ export function BoardTool({
           </div>
         </div>
       ) : null}
+
+      <div className="level-legend">
+        <p className="legend-title">{t.levelLegendTitle}</p>
+        <p className="legend-intro">{t.levelLegendIntro}</p>
+        <ul className="legend-list">
+          <li><LevelChip level="official" t={t} /><span>{t.levelOfficialHint}</span></li>
+          <li><LevelChip level="repo" t={t} /><span>{t.levelRepoHint}</span></li>
+          <li><LevelChip level="author" t={t} /><span>{t.levelAuthorHint}</span></li>
+          <li><LevelChip level="rumor" t={t} /><span>{t.levelRumorHint}</span></li>
+        </ul>
+      </div>
     </div>
   );
 }

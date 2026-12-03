@@ -74,6 +74,20 @@ const primary = {
   srcDmca: "DMCA notice",
   srcOther: "Source",
 
+  // Evidence levels: the four-level source scheme every board row carries
+  // (the level chip says what kind of source the claim rests on; the state
+  // stamp beside it says what we could re-check).
+  levelLegendTitle: "Evidence levels",
+  levelLegendIntro: "Every row carries two marks: the state stamp says what we could re-check, and the level chip says what kind of source its claim rests on.",
+  levelOfficial: "Official statement",
+  levelRepo: "Verifiable repo",
+  levelAuthor: "Author claim",
+  levelRumor: "Community rumor",
+  levelOfficialHint: "Said in an official record: Rockstar, Take-Two or the platform's own log.",
+  levelRepoHint: "The claim's proof sits in a public repository anyone can open.",
+  levelAuthorHint: "The project's own words — its README, post or demo.",
+  levelRumorHint: "Third-party reports only; nothing primary is left to open.",
+
   // Contact form
   formHeading: "Send a message",
   topicLabel: "Topic",

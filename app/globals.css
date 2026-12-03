@@ -446,11 +446,11 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .toolcard .board thead { display: table-header-group; }
 .toolcard .board thead tr { display: table-row; }
 .toolcard .board thead th { display: table-cell; padding: 0 10px 3px; vertical-align: bottom; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1.5px solid var(--control-edge); }
-.toolcard .board th:nth-child(1) { width: 24%; }
+.toolcard .board th:nth-child(1) { width: 22%; }
 .toolcard .board th:nth-child(2) { width: 12%; }
 .toolcard .board th:nth-child(3) { width: 22%; }
 .toolcard .board th:nth-child(4) { width: 20%; }
-.toolcard .board th:nth-child(5) { width: 11%; }
+.toolcard .board th:nth-child(5) { width: 15%; }
 .toolcard .board th:nth-child(6) { width: 11%; }
 .toolcard .board tbody tr { display: table-row; }
 .toolcard .board tbody td { display: table-cell; padding: 4px 10px; font-size: 13.5px; line-height: 1.35; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
@@ -459,6 +459,62 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .toolcard .board tbody td:first-child .proj-name { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toolcard .board tbody td.fps { font-variant-numeric: tabular-nums; }
 .toolcard .board tr.detail-row > td { padding: 8px 12px 10px; background: var(--surface-raised); white-space: normal; overflow: visible; }
+
+/* ---- evidence level chips (official statement / verifiable repo / author
+   claim / community rumor). The level chip names the kind of source a claim
+   rests on; the state stamp (Verified/Reported/…) keeps its filled or
+   amber-outlined pill look, so the two marks never read as one system:
+   level chips are neutral-outlined, smaller, with a colored dot. */
+.stamp.level-stamp {
+  padding: 2px 9px 2px 22px;
+  font-size: 12px;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  position: relative;
+  white-space: nowrap;
+}
+.stamp.level-stamp::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: currentColor;
+}
+.level-stamp.level-official { color: #8fb4e8; }
+.level-stamp.level-repo { color: var(--accent); }
+.level-stamp.level-author { color: var(--warning); }
+.level-stamp.level-rumor { color: var(--text-quiet); }
+html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
+
+/* The evidence cell carries both marks; let them wrap between chips instead
+   of clipping, and keep each chip on one line. */
+.toolcard .board td.evid { white-space: normal; overflow: visible; text-overflow: clip; }
+.toolcard .board td.evid .stamp,
+.detail-panel-inner .evid .stamp,
+.compare-col .evid .stamp { white-space: nowrap; }
+.toolcard .board td.evid .stamp,
+.toolcard .board td.evid .level-stamp { margin: 2px 6px 2px 0; }
+.compare-col .evid { white-space: normal; }
+
+/* Legend under the board: what each level means. */
+.level-legend {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.level-legend .legend-title { margin: 0 0 4px; font-weight: 700; font-size: 15px; }
+.level-legend .legend-intro { margin: 0 0 10px; color: var(--text-quiet); font-size: 14px; }
+.level-legend .legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.level-legend .legend-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--text-quiet); }
+@media (max-width: 640px) {
+  .level-legend { padding: 12px; margin-top: 12px; }
+}
 @media (max-width: 640px) {
   .toolcard .board { display: block; }
   .toolcard .board thead { display: block; }
