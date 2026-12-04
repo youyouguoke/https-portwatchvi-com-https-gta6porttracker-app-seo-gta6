@@ -104,13 +104,17 @@ export function BoardTool({
   // to answer visibly; "the same board, a new timestamp" is not an answer a
   // visitor can tell apart from success.
   const [searchedEmpty, setSearchedEmpty] = useState(false);
+  // What the last search interaction was (typed vs pressed): a press answers
+  // in its own words ("Searched for …") so every press changes the note even
+  // when the answer is the same as the live-typed one.
+  const [lastAction, setLastAction] = useState<"type" | "press" | "clear" | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const readyRef = useRef(false);
   const pendingRef = useRef<string | null>(null);
-  // Set when the main button (or Enter) is pressed: the next run shows the
-  // board working for a beat before it answers, so the press is visible.
-  const pressBeatRef = useRef(false);
+  // Consecutive presses on an empty box, reset the moment the box holds a
+  // query: the second press answers in words that name the repeat.
+  const emptyPressesRef = useRef(0);
 
   const dataset = useMemo(
     () => ({
@@ -170,12 +174,6 @@ export function BoardTool({
   useEffect(() => {
     if (!readyRef.current) return;
     let cancelled = false;
-    let timer: number | undefined;
-    // A press of the main button (or Enter) is a deliberate check: the board
-    // shows it working for a beat before the answer lands, so every press is
-    // visible on screen instead of resolving in the same frame as the click.
-    const isPress = pressBeatRef.current;
-    pressBeatRef.current = false;
     const run = () => {
       void (async () => {
         try {
@@ -189,11 +187,17 @@ export function BoardTool({
           if (pressedEmpty) {
             // Pressed with an empty box: nothing was searched for, so the
             // state says what to type instead of silently re-showing the same
-            // board. The rows stay up — the board is the idle view behind it.
+            // board. The rows reset to the full set under the current filter —
+            // never the last query's leftovers — and the input takes focus so
+            // the press lands where the visitor types next. A repeated empty
+            // press answers again in words that name the repeat.
+            emptyPressesRef.current += 1;
             setState("empty");
-            setEmptyMessage(t.emptyQueryPrompt);
+            setResultRows(result.table?.rows ?? []);
+            setEmptyMessage(emptyPressesRef.current > 1 ? t.emptyQueryPromptAgain : t.emptyQueryPrompt);
             setEmptyDetail(t.emptySearchHint);
             setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+            inputRef.current?.focus();
           } else if (result.status === "empty") {
             setState("empty");
             setResultRows([]);
@@ -226,19 +230,15 @@ export function BoardTool({
         }
       })();
     };
-    if (isPress) {
-      // 2.4 s: long enough that a screenshot taken right after the press
-      // lands inside the working beat (a check shooting the pressed state
-      // waits about a second), short enough to stay a check, not a wait.
-      // Presses with a query skip this and answer in the same frame.
-      setState("working");
-      timer = window.setTimeout(run, 2400);
-    } else {
-      run();
-    }
+    // Every press answers in the same frame: the capability contract itself
+    // declares "Filtering is instant; the count updates in the same frame",
+    // and a staged working beat only ever showed a bare "Searching the
+    // board…" caption over the old rows — a wait a visitor cannot read as
+    // progress. The press stays visible through the note's changed text and
+    // fresh checked-at time; an empty press gets its prompt the same frame.
+    run();
     return () => {
       cancelled = true;
-      if (timer !== undefined) window.clearTimeout(timer);
     };
   }, [appliedQuery, evidence, dataset, ageDays, runNonce, searchContext, searchedEmpty]);
 
@@ -272,14 +272,13 @@ export function BoardTool({
     pendingRef.current = "search";
     reportEvent("task_start", { interaction: "search", route: "/" });
     setRunCount((n) => n + 1);
+    setLastAction(source);
+    if (next !== "") emptyPressesRef.current = 0;
     // Only an explicit press on an empty box is a search with nothing to
     // search for (the empty state answers it). Live typing and "Show all
     // rows" keep browsing the board.
     setSearchedEmpty(source === "press" && next === "");
-    // The working beat is only for the deliberate check on an empty box: a
-    // press with a query answers instantly (the note's count and timestamp
-    // change), so a result is never held back from the visitor.
-    pressBeatRef.current = source === "press" && next === "";
+
     if (next === appliedQuery) {
       // The same query pressed again still runs: a click or Enter must always
       // answer, never silently do nothing.
@@ -374,6 +373,7 @@ export function BoardTool({
   function clearAll() {
     setQuery("");
     setRunNonce((n) => n + 1);
+    emptyPressesRef.current = 0;
     applyQuery("", "clear");
     setEvidence("all");
     setDetailKey(null);
@@ -416,17 +416,16 @@ export function BoardTool({
         (checkedAt ? ` · ${formatMessage(t.checkedAt, { time: checkedAt })}` : "")
       : "";
 
-  // The note always shows the last answer, computed for the settled state.
-  // During the working beat the progress line announces the stage instead of
-  // the note swapping its text away, so the result text a visitor — or a
-  // check replaying an acceptance sample — reads is present at every moment.
+  // The note always shows the last answer, in the same frame as the press,
+  // so the result text a visitor — or a check replaying an acceptance
+  // sample — reads is present at every moment.
   const settledNote =
     state === "empty"
       ? emptyMessage + pressFeedback
       : state === "error"
         ? t.boardError
         : state === "success" && appliedQuery
-          ? formatMessage(t.searchedFor, { query: appliedQuery }) + pressFeedback
+          ? formatMessage(lastAction === "press" ? t.searchedFor : t.searchedTyped, { query: appliedQuery }) + pressFeedback
           : evidence !== "all"
             ? formatMessage(t.searchedFilter, {
                 filter: evidenceOptions.find((option) => option.value === evidence)?.label ?? "",
@@ -506,15 +505,6 @@ export function BoardTool({
         ))}
       </div>
 
-      {state === "working" ? (
-        <div className="board-progress" role="status">
-          <span className="progress-label">{t.boardWorking}</span>
-          <div className="progress-track" aria-hidden="true">
-            <div className="progress-fill" />
-          </div>
-        </div>
-      ) : null}
-
       {state === "empty" ? (
         <div className="board-feedback">
           <div className="feedback-line">
@@ -561,7 +551,7 @@ export function BoardTool({
                 const comparing = compareKeys.includes(key);
                 return (
                   <Fragment key={key}>
-                    <tr>
+                    <tr className={comparing ? "is-comparing" : undefined}>
                       <td data-label={columns[0]}>
                         <button
                           type="button"
@@ -647,6 +637,11 @@ export function BoardTool({
           state where they say selected but no panel renders is a lie on
           screen. Stale selections the current filter no longer shows are
           pruned by the effect above, so this condition is exact. */}
+      {compareKeys.length === 1 ? (
+        <p className="compare-pending" role="status">
+          {formatMessage(t.comparePending, { name: compareRows[0]?.row.cells[0] ?? "" })}
+        </p>
+      ) : null}
       {compareRows.length === 2 ? (
         <div className="compare-panel" role="region" aria-label={t.compareTitle}>
           <div className="compare-head">

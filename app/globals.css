@@ -199,7 +199,10 @@ th[aria-sort="descending"] .th-sort::after { transform: rotate(45deg); opacity: 
 .proj-compare { background: none; border: none; padding: 2px 6px; color: var(--accent-text, var(--accent)); font: inherit; font-size: 11.5px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 22px; border-radius: 6px; }
 .proj-compare:hover { color: #6ee7ac; }
 html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
-.proj-compare[aria-pressed="true"] { color: var(--warning); text-decoration: none; font-weight: 700; }
+.proj-compare[aria-pressed="true"] { color: var(--warning); text-decoration: none; font-weight: 700; background: color-mix(in srgb, var(--warning) 16%, transparent); padding: 2px 8px; }
+.board tbody tr.is-comparing > td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.board tbody tr.is-comparing > td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.compare-pending { margin-top: 10px; background: var(--surface-raised, rgba(255, 255, 255, 0.04)); border-left: 3px solid var(--accent); border-radius: var(--radius, 10px); padding: 10px 12px; font-size: 13.5px; }
 .stale-badge { color: var(--warning); font-weight: 700; }
 .fps { font-variant-numeric: tabular-nums; }
 
@@ -418,6 +421,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .searchfield input::placeholder { color: var(--text-quiet); }
 .searchfield input:hover { border-color: var(--control-edge-hover); }
 .searchfield input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.searchfield input[aria-invalid="true"] { border-color: var(--warning); }
 .search-count { font-size: 14px; color: var(--text-quiet); white-space: nowrap; }
 .toolcard .board td { padding-block: 6px; }
 .board td:nth-child(5) { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
