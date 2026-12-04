@@ -19,7 +19,7 @@
     "speed": "1–2 s/frame in the intro scene",
     "last-seen": "24 Nov 2026"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/Marvisak/VIctory"
   },
   {
    "name": "victory-fork",
@@ -37,7 +37,7 @@
     "speed": "7.5–8.5 fps at the first boat mission (i7-14700KF, RTX 4070, 26 Nov README)",
     "last-seen": "26 Nov 2026"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/fxceless/victory-fork"
   },
   {
    "name": "XCL",
@@ -54,7 +54,7 @@
     "speed": "5–10 fps in-world in those tests",
     "last-seen": "25 Nov 2026"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/xcl-dev/xcl"
   },
   {
    "name": "Leonida Continued",
@@ -67,7 +67,7 @@
     "status": "In development, does not boot",
     "license": "GPLv3 or later"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Xbox2Windows",
@@ -83,7 +83,7 @@
     "only-release": "A small GPU check tool, not a game build",
     "tests": "Public tests build their own inputs and run without a game installation"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/R0Y00/Xbox2Windows"
   },
   {
    "name": "Xbox Emulator",
@@ -97,7 +97,7 @@
     "license": "MIT or Apache 2.0",
     "status": "Research stage"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/omonkeyz/xbox-emulator"
   },
   {
    "name": "Leonida",
@@ -112,7 +112,7 @@
     "speed": "Not published",
     "last-seen": "24 Nov 2026"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
   },
   {
    "name": "Belobug build",
@@ -128,7 +128,7 @@
     "code": "Private build / public AMD repository",
     "furthest-confirmed-point": "Plays through missions in an open world that looks close to retail"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md"
   },
   {
    "name": "ZETTROX",
@@ -142,7 +142,7 @@
     "code": "Open source (repository no longer available)",
     "furthest-confirmed-point": "Lucia's prologue into Jason's first mission with no crash so far"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html"
   },
   {
    "name": "CGBJ",
@@ -157,7 +157,7 @@
     "code": "Private, per PortWatch",
     "furthest-confirmed-point": "PortWatch reports controller input and NPC interaction during a black-screen run"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game"
   },
   {
    "name": "omonkey",
@@ -172,7 +172,7 @@
     "code": "Private",
     "furthest-confirmed-point": "Opening prison scene with shaders starting to load"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-24-omonkey-shaders-prison"
   },
   {
    "name": "VIctory-7900XTX",
@@ -186,7 +186,7 @@
     "code": "Public repository",
     "furthest-confirmed-point": "Standing and walking on a city street with ray tracing enabled"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://github.com/avatarmanz/VIctory-7900XTX"
   },
   {
    "name": "VIctory Marvisak/VIctory (11,380+ stars)",
@@ -196,7 +196,7 @@
     "gta-6-state": "30 fps menus + first mission intro drawn (streets, buildings, vehicles & characters at 1-2 s/frame; unlit)",
     "licence": "GPLv3 or later"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/Marvisak/VIctory"
   },
   {
    "name": "fxceless/victory-fork Community VIctory fork (2,000+ stars)",
@@ -206,7 +206,7 @@
     "gta-6-state": "Lit opening cutscene + prologue gameplay at 2-4 fps (240-350 ms; HUD & pad work; shadows black)",
     "licence": "GPLv3 or later"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/fxceless/victory-fork"
   },
   {
    "name": "XCL xcl-dev/xcl, ex-ivall/xcl (7,830+ stars)",
@@ -216,7 +216,7 @@
     "gta-6-state": "Starts in ~4 s at 30 fps through menus & settings (~15 GB commit); minimap mesh PSOs block world",
     "licence": "GPL-2.0-only"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/xcl-dev/xcl"
   },
   {
    "name": "Leonida Continued ubiquitarianism/leonida (1,870+ stars) & Reforge",
@@ -226,7 +226,7 @@
     "gta-6-state": "All 26,503 shaders translated, 382,781 models export, game does not boot",
     "licence": "GPLv3 or later"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Xbox2Windows R0Y00/Xbox2Windows (1,850+ stars)",
@@ -236,7 +236,7 @@
     "gta-6-state": "Test programs run. The project says full-game startup is unverified",
     "licence": "See repository"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/R0Y00/Xbox2Windows"
   },
   {
    "name": "Xbox Emulator omonkeyz/xbox-emulator",
@@ -246,7 +246,7 @@
     "gta-6-state": "Listed as not run. Shader package examined",
     "licence": "MIT or Apache 2.0"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/omonkeyz/xbox-emulator"
   },
   {
    "name": "Official PC version Rockstar Games",
@@ -256,7 +256,7 @@
     "gta-6-state": "Not announced",
     "licence": "Commercial"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://www.rockstargames.com/newswire/article/39akk424a9oo53"
   },
   {
    "name": "Who makes it",
@@ -264,7 +264,7 @@
     "official-pc-version": "Rockstar Games",
     "leonida": "Volunteers on GitHub"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "State on November 27, 2026",
@@ -272,7 +272,7 @@
     "official-pc-version": "Not announced",
     "leonida": "In development, does not boot"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "How you would get it",
@@ -280,7 +280,7 @@
     "official-pc-version": "Buy it from a store when it exists",
     "leonida": "Build it yourself from source and your own console copy"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Price",
@@ -288,7 +288,7 @@
     "official-pc-version": "Unknown",
     "leonida": "Free, but you must own the game"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Graphics",
@@ -296,7 +296,7 @@
     "official-pc-version": "Unknown",
     "leonida": "Vulkan, with the console's shaders translated"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Online play",
@@ -304,7 +304,7 @@
     "official-pc-version": "Unknown",
     "leonida": "Nothing stated. The README mentions an offline stand-in for one of the console's service libraries"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Support and updates",
@@ -312,7 +312,7 @@
     "official-pc-version": "From the publisher",
     "leonida": "None promised"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Best for",
@@ -320,7 +320,7 @@
     "official-pc-version": "Anyone who wants to play",
     "leonida": "People who want to follow or help the engineering"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "When the work happens",
@@ -328,7 +328,7 @@
     "static-recompilation": "Ahead of time, during a build",
     "emulation": "While the game runs"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "What you end up with",
@@ -336,7 +336,7 @@
     "static-recompilation": "A native program for your PC",
     "emulation": "The original game inside an emulator"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Why it suits this console",
@@ -344,7 +344,7 @@
     "static-recompilation": "The console's processor is the same family as a PC's",
     "emulation": "Useful when one runtime should cover many games"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Main difficulty",
@@ -352,7 +352,7 @@
     "static-recompilation": "Replacing the console's system software and graphics layer",
     "emulation": "The same, plus speed"
    },
-   "sourceUrl": "https://leonidapc.wiki/gta-6-pc-port/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Leonida (original)",
@@ -362,7 +362,7 @@
     "speed": "Not published",
     "last-seen": "24 Nov 2026"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
   },
   {
    "name": "Leonida (continuation)",
@@ -372,7 +372,7 @@
     "speed": "Not published",
     "last-seen": "26 Nov 2026"
    },
-   "sourceUrl": "https://gta6pcporttracker.com/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "victory-fork fxceless (Hyphen)",
@@ -381,7 +381,7 @@
     "frame-rate-reported": "With ray tracing on (1080p): about 11 fps at 5,000–9,000 draws, about 8 at 9,000–12,000",
     "tested-on": "RTX 4070, 32 GB RAM"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/fxceless/victory-fork"
   },
   {
    "name": "avatarmanz (VIctory 7900XTX) avatarmanz",
@@ -390,7 +390,7 @@
     "frame-rate-reported": "9–10 fps ray tracing on, 16–25 fps off",
     "tested-on": "i9-12900K + RX 7900 XTX, 64 GB RAM"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/avatarmanz/VIctory-7900XTX"
   },
   {
    "name": "Belobug (VIctory AMD) Belobug",
@@ -399,7 +399,7 @@
     "frame-rate-reported": "13–22 fps indoors, 6–10 fps in busy streets",
     "tested-on": "i9-12900K + RX 7900 XTX, 64 GB RAM"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md"
   },
   {
    "name": "AnyXboxX LooperSalty",
@@ -408,7 +408,7 @@
     "frame-rate-reported": "~24 fps median in the world at Full HD (30 fps cap up to ~4,000 draws), ~20 in 4K",
     "tested-on": "i7-13700KF + RTX 4070 SUPER"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/LooperSalty/AnyXboxX"
   },
   {
    "name": "VItoriaBr uiliannn",
@@ -417,7 +417,7 @@
     "frame-rate-reported": "4–6 fps in the world; 22 fps best experimental measurement",
     "tested-on": "RTX 5060 Ti 16 GB"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/uiliannn/VItoriaBr"
   },
   {
    "name": "VIctory Marvisak",
@@ -426,7 +426,7 @@
     "frame-rate-reported": "About 1 fps in the world, 30 fps menus",
     "tested-on": "RX 6700 XT 12 GB"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/Marvisak/VIctory"
   },
   {
    "name": "XCL xcl-dev (ivall)",
@@ -435,7 +435,7 @@
     "frame-rate-reported": "~5 fps in the world (NVIDIA branch)",
     "tested-on": "RTX 5090"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/xcl-dev/xcl"
   },
   {
    "name": "PercyScarlett rpatty-dev",
@@ -444,7 +444,7 @@
     "frame-rate-reported": "About 2–3 fps (Series S profile)",
     "tested-on": "RTX 2060 SUPER 8 GB"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/rpatty-dev/PercyScarlett"
   },
   {
    "name": "Leonida Continued ubiquitarianism",
@@ -453,7 +453,7 @@
     "frame-rate-reported": "No world frame yet",
     "tested-on": "Windows and Linux/Proton"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/ubiquitarianism/leonida"
   },
   {
    "name": "Five Star Recomp ThatRecompDev",
@@ -462,7 +462,7 @@
     "frame-rate-reported": "30 fps in the opening cutscene's 2D parts",
     "tested-on": "Not stated"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/ThatRecompDev/Five-Star-Recomp"
   },
   {
    "name": "TuxBox brcly",
@@ -471,7 +471,7 @@
     "frame-rate-reported": "Not stated",
     "tested-on": "RTX 4070 Ti SUPER, Linux"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/brcly/TuxBox"
   },
   {
    "name": "Xbox2Windows R0Y00",
@@ -480,7 +480,7 @@
     "frame-rate-reported": "Not measured in game",
     "tested-on": "RTX 4060 Laptop"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/R0Y00/Xbox2Windows"
   },
   {
    "name": "xbox-emulator (TomBox) omonkeyz",
@@ -489,7 +489,7 @@
     "frame-rate-reported": "GTA VI not run",
     "tested-on": "—"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/omonkeyz/xbox-emulator"
   },
   {
    "name": "Leonida (original) ItsNotRexed",
@@ -498,7 +498,7 @@
     "frame-rate-reported": "Disabled after a DMCA notice dated Nov 24, 2026",
     "tested-on": "—"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
   },
   {
    "name": "CGBJ-VIctory JordanFromIT",
@@ -507,7 +507,7 @@
     "frame-rate-reported": "Repository no longer available (last README: about 3.7 fps)",
     "tested-on": "RX 7900 XTX, Linux (stock Proton)"
    },
-   "sourceUrl": "https://gtapcport.org/"
+   "sourceUrl": "https://github.com/codec-d/cool_fox"
   },
   {
    "name": "Belobug (AMD build) Author footage shows missions playing on an all-AMD machine, at single-digit frames. No repository w",
@@ -517,7 +517,7 @@
     "code": "Not public",
     "last-active": "Nov 25"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-25-belobug-way-ahead.html"
   },
   {
    "name": "omonkey build Demonstrated on a live stream rather than a repository. Claimed around 5 fps in the opening prison sequenc",
@@ -527,7 +527,7 @@
     "code": "Not public",
     "last-active": "Nov 24"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-24-omonkey-shaders-prison"
   },
   {
    "name": "CGBJ Closed group, publishes screenshots and short clips. No code, no way to verify the stage beyond what they show.",
@@ -537,7 +537,7 @@
     "code": "Not public",
     "last-active": "Nov 24"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game"
   },
   {
    "name": "ZETTROX (ztrx) Public notes describe the prologue running through to the Gone Fishing mission on a single RTX 3050. We h",
@@ -547,7 +547,7 @@
     "code": "Open",
     "last-active": "Nov 25"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html"
   },
   {
    "name": "XCL Xbox Series compatibility layer in Rust, GPL-2.0. Created 20 Nov; 8,157 stars, 1,104 forks, 1,494 open issues. Reach",
@@ -557,7 +557,7 @@
     "code": "Open",
     "last-active": "Nov 25"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://github.com/xcl-dev/xcl"
   },
   {
    "name": "VIctory Rust, GPL-3.0. Created 23 Nov; 12,199 stars, 1,826 forks, 1,584 open issues. Boots the retail build to the title",
@@ -567,7 +567,7 @@
     "code": "Open",
     "last-active": "Nov 25"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://github.com/Marvisak/VIctory"
   },
   {
    "name": "TuxBox Linux and Proton route rather than Windows. Reported first frame at 4K landing on the character-select prompt.",
@@ -577,7 +577,7 @@
     "code": "Open",
     "last-active": "Nov 25"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://github.com/brcly/TuxBox"
   },
   {
    "name": "PercyScarlett Smaller project whose notes stop at getting the executable to run under its own loader.",
@@ -587,7 +587,7 @@
     "code": "Open",
     "last-active": "Nov 24"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://github.com/rpatty-dev/PercyScarlett"
   },
   {
    "name": "GTA6-BootTest A test harness more than a port: its job is proving the build starts at all. Useful when a new executable",
@@ -597,7 +597,7 @@
     "code": "Open",
     "last-active": "Nov 24"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://gta6port.app/"
   },
   {
    "name": "Leonida The project that started the wave: 33,000-plus stars in three days, then a copyright notice. The repository retu",
@@ -607,7 +607,7 @@
     "code": "Delisted",
     "last-active": "Nov 24"
    },
-   "sourceUrl": "https://portwatch.live/"
+   "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
   }
  ]
 }

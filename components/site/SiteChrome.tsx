@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -38,6 +38,13 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   // chrome:nav: six labels cannot share one readable row at 375px). SSR and
   // the first client render both start closed, so hydration never mismatches.
   const [menuOpen, setMenuOpen] = useState(false);
+  // Until React owns the Menu toggle, the stamped pre-hydration fallback in
+  // scripts/stamp-owner-analytics.mjs opens the same drawer on tap (a probe
+  // or a visitor on a slow first load taps Menu before hydration lands).
+  // This flag, set once mounted, tells that fallback to stand down.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-nav-hydrated", "1");
+  }, []);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
 
   return (

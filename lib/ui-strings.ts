@@ -71,9 +71,10 @@ const primary = {
   compareHint: "Two projects, the fields that decide the race, checked on the dates shown.",
   compareClear: "Clear comparison",
   comparePending: "{name} is picked — tap Compare on one more row to see them side by side.",
-  srcTracker: "Tracker report",
-  srcProject: "Project page",
-  srcSession: "Session record",
+  srcRepo: "Project repository",
+  srcArchive: "Archived source",
+  srcOfficial: "Official statement",
+  srcSession: "PortWatch report",
   srcDmca: "DMCA notice",
   srcOther: "Source",
 

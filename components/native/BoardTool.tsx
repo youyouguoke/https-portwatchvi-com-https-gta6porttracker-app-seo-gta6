@@ -60,10 +60,11 @@ function LevelChip({ level, t }: { level: string | undefined; t: UiStrings }) {
 
 function sourceLabelKey(url: string): keyof UiStrings {
   const lower = url.toLowerCase();
-  if (lower.includes("gta6pcporttracker.com")) return "srcTracker";
-  if (lower.includes("gtapcport.org")) return "srcProject";
-  if (lower.includes("gta6port.app")) return "srcSession";
   if (lower.includes("github.com") && lower.includes("dmca")) return "srcDmca";
+  if (lower.includes("rockstargames.com")) return "srcOfficial";
+  if (lower.includes("simplysafe.cc") || lower.includes("web.archive.org")) return "srcArchive";
+  if (lower.includes("github.com")) return "srcRepo";
+  if (lower.includes("gta6port.app") || lower.includes("portwatch-vi.xyz")) return "srcSession";
   return "srcOther";
 }
 
