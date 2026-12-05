@@ -1374,10 +1374,6 @@
     "scriptUrl": "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e"
   },
   "analyticsTags": {
-    "cloudflare": "472a974322d24799967126ed99cfa785",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "gta6portradar.app"
-    }
+    "cloudflare": "472a974322d24799967126ed99cfa785"
   }
 }

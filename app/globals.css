@@ -422,7 +422,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .searchfield input:hover { border-color: var(--control-edge-hover); }
 .searchfield input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .searchfield input[aria-invalid="true"] { border-color: var(--warning); }
-.search-count { font-size: 14px; color: var(--text-quiet); white-space: nowrap; }
+.search-count { font-size: 14px; color: var(--text-quiet); min-width: 0; overflow-wrap: anywhere; }
 .toolcard .board td { padding-block: 6px; }
 .board td:nth-child(5) { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .th-sort { text-decoration: underline dotted; text-decoration-color: var(--control-edge); text-underline-offset: 3px; }
