@@ -184,6 +184,28 @@ async function rateLimited(env, table, timeColumn, visitor, windowMinutes, limit
   }
 }
 
+// A transient D1 error used to throw out of the contact handler: the Worker
+// died with an edge error and the visitor's message was gone, no row anywhere.
+// The insert is now retried once after a short backoff; only a second failure
+// returns false, which the contact route answers as a clean 503 the form
+// shows as its failure state (never a silent "sent").
+export async function insertWithRetry(env, sql, params) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await env.DB.prepare(sql).bind(...params).run();
+      return true;
+    } catch (error) {
+      if (attempt === 0) {
+        console.warn(`contact-insert-retry: ${error?.message ?? error}`);
+        await new Promise((resolve) => setTimeout(resolve, 400));
+      } else {
+        console.error(`contact-insert-failed: ${error?.message ?? error}`);
+      }
+    }
+  }
+  return false;
+}
+
 async function pruneOld(env) {
   if (!env.DB) return;
   try {
@@ -235,10 +257,15 @@ async function handleApi(request, env, ctx) {
       return apiResponse({ error: "rate_limited" }, 429, env);
     }
     const id = requestId("msg");
-    await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, visitor, created_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, path, JSON.stringify({ topic, message, email }), visitor, new Date().toISOString())
-      .run();
+    const stored = await insertWithRetry(
+      env,
+      "INSERT INTO shipsite_contact_messages (id, path, payload, visitor, created_at) VALUES (?, ?, ?, ?, ?)",
+      [id, path, JSON.stringify({ topic, message, email }), visitor, new Date().toISOString()],
+    );
+    // Only a stored row answers ok: a message the owner's inbox never
+    // received must never read as sent (QA's re-check of ver_d787466f-d06
+    // lost one contact message to a single D1 error and found no row).
+    if (!stored) return apiResponse({ error: "storage_unavailable" }, 503, env);
     if (ctx && ctx.waitUntil) ctx.waitUntil(pruneOld(env));
     return apiResponse({ ok: true, id }, 200, env);
   }
