@@ -58,6 +58,25 @@
       ]
     },
     {
+      "id": "port-work",
+      "title": "Was die Port-Arbeit umfasst",
+      "body": "Ein GTA-6-PC-Port ist kein einzelner Durchbruch. Jedes seiner Teile schreitet auf eigenem Kalender voran, und ein Build kann eine Welt lange rendern, bevor er ein Spiel spielt. Das sind diese Teile.",
+      "items": [
+        {
+          "title": "Die Systemaufrufe",
+          "body": "Das Spiel erwartet Xbox-Systemdienste: Dateien, Saves, Eingabe, Audio. Der PC-Versuch implementiert genügend davon nach, dass das Spiel glaubt, noch auf einer Konsole zu sein. Fehlende Aufrufe lassen den Build an bestimmten Stellen abstürzen — so bekommt jeder Meilenstein seinen Namen."
+        },
+        {
+          "title": "Die Grafik-API",
+          "body": "Die Xbox nutzt eine eigene Variante von Direct3D 12. Port-Projekte bilden sie auf PC-Direct3D 12 oder Vulkan ab. Ein falsches Mapping zeigt sich zuerst als Artefakte oder schwarze Bildschirme, bevor es als niedrige Bildraten sichtbar wird."
+        },
+        {
+          "title": "Kein Emulator, kein Crack",
+          "body": "Die Projekte auf diesem Board rekompilieren oder übersetzen den Code des Xbox-Builds, damit Windows ihn ausführen kann. Rekompilierung schreibt den Maschinencode des Spiels für PC-Prozessoren neu; eine Kompatibilitätsschicht implementiert die Systemaufrufe nach, die das Spiel erwartet; Shader-Übersetzung wandelt seine 26.503 GPU-Programme aus AMD-RDNA2-Code in Formen um, die PC-Grafikkarten akzeptieren. Das sind Ingenieursleistungen, keine Piraterie-Werkzeuge, und diese Seite verlinkt keinerlei Spieldateien."
+        }
+      ]
+    },
+    {
       "id": "private-builds",
       "title": "Private Builds werden gezählt, nicht gelistet",
       "body": "Manche bekannten Builds bleiben privat. Wenn niemand außerhalb des Projekts sie öffnen kann, lässt sich nichts daran prüfen, einstufen oder datieren — also bekommen sie keinen Eintrag. Gezählt werden sie trotzdem: Eine ehrliche Zählung der Landschaft umfasst, was existiert, und Ehrlichkeit endet dort, wo die Verifizierung beginnt. Private Builds stehen in den Tracking-Summen und in keiner Liste — dieselbe Regel, die sie auch vom Live-Board fernhält.",

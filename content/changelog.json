@@ -21,6 +21,10 @@
       "body": "The log reads newest-first, so the top entry answers the two questions a returning visitor brings: what changed at the most recent check, and the date that check ran. Today's entry sits below, exactly as the log renders it — nothing reformatted for this page.",
       "items": [
         {
+          "title": "25–26 November: first in-game results",
+          "body": "A private build loads shaders in the opening prison scene at roughly 5 fps. victory-fork plays past the first boat mission. An observed session, reported by PortWatch, put CGBJ's private build at a speed no public build approaches, with sound."
+        },
+        {
           "title": "24 November 2026 — Take-Two DMCA notice",
           "body": "What changed: the rows for the projects covered by the notice came off the board, recorded as removals rather than deleted. Checked: 24 November 2026, during that day's check. Source: Take-Two's DMCA notice, linked on the log entry — the reason is readable straight from the party that sent it."
         }

@@ -58,6 +58,25 @@
       ]
     },
     {
+      "id": "port-work",
+      "title": "What the port work involves",
+      "body": "A GTA 6 PC port is not one breakthrough. Each of its pieces advances on its own calendar, and a build can render a world long before it plays a game. Here is what those pieces are.",
+      "items": [
+        {
+          "title": "The system calls",
+          "body": "The game expects Xbox system services: files, saves, input, audio. The PC effort reimplements enough of them that the game believes it is still on a console. Missing calls crash the build in specific places, which is how each milestone gets named."
+        },
+        {
+          "title": "The graphics API",
+          "body": "The Xbox uses its own flavour of Direct3D 12. Port projects map it onto PC Direct3D 12 or Vulkan. Getting the mapping wrong shows up as artefacts or black screens before it shows up as slow frame rates."
+        },
+        {
+          "title": "Not an emulator, not a crack",
+          "body": "The projects on this board recompile or translate the Xbox build's code so Windows can run it. Recompilation rewrites the game's machine code for PC processors; a compatibility layer reimplements the system calls the game expects; shader translation converts its 26,503 GPU programs from AMD RDNA2 code into forms PC graphics cards accept. These are engineering efforts, not piracy tools, and this site links to none of the game files."
+        }
+      ]
+    },
+    {
       "id": "private-builds",
       "title": "Private builds are counted, not listed",
       "body": "Some known builds stay private. If nobody outside the project can open it, nothing about it can be checked, graded or dated — so it earns no entry. It is still counted: an honest count of the landscape includes what exists, and honesty stops where verification starts. Private builds sit in the tracking totals and in no list — the same rule that keeps them off the live board.",

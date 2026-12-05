@@ -21,6 +21,10 @@
       "body": "Das Protokoll wird von neu nach alt gelesen, also beantwortet der oberste Eintrag die zwei Fragen eines wiederkehrenden Besuchers: Was hat sich bei der letzten Prüfung geändert, und an welchem Datum lief diese Prüfung. Der heutige Eintrag steht unten, genau so, wie das Protokoll ihn rendert — für diese Seite ist nichts umformatiert.",
       "items": [
         {
+          "title": "25.–26. November: erste In-Game-Ergebnisse",
+          "body": "Ein privater Build lädt Shader in der Eröffnungsszene im Gefängnis bei ungefähr 5 fps. victory-fork spielt über die erste Bootsmission hinaus. Eine beobachtete Session, berichtet von PortWatch, brachte CGBJs privaten Build auf ein Tempo, an das kein öffentlicher Build heranreicht — mit Ton."
+        },
+        {
           "title": "24 November 2026 — DMCA-Mitteilung von Take-Two",
           "body": "Was sich geändert hat: Die Zeilen der Projekte, die von der Mitteilung betroffen waren, sind vom Board geflogen und wurden als Entfernungen erfasst statt gelöscht. Geprüft: 24 November 2026, im Rahmen der Prüfung dieses Tages. Quelle: Take-Twos DMCA-Mitteilung, im Protokolleintrag verlinkt — der Grund ist direkt bei der Partei nachlesbar, die sie verschickt hat."
         }

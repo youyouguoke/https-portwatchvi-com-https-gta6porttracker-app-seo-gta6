@@ -58,6 +58,25 @@
       ]
     },
     {
+      "id": "port-work",
+      "title": "En qué consiste el trabajo del port",
+      "body": "Un port de GTA 6 para PC no es un solo avance. Cada una de sus piezas avanza a su propio ritmo, y una build puede renderizar un mundo mucho antes de jugar un juego. Estas son esas piezas.",
+      "items": [
+        {
+          "title": "Las llamadas al sistema",
+          "body": "El juego espera los servicios del sistema de Xbox: archivos, partidas guardadas, entrada, audio. El esfuerzo del port los reimplementa lo suficiente como para que el juego crea que sigue en una consola. Las llamadas que faltan rompen la build en puntos concretos, que es como se nombra cada hito."
+        },
+        {
+          "title": "La API gráfica",
+          "body": "La Xbox usa su propia variante de Direct3D 12. Los proyectos del port la mapean a Direct3D 12 de PC o a Vulkan. Un mapeo incorrecto se nota en artefactos o pantallas negras antes de notarse en los FPS."
+        },
+        {
+          "title": "Ni emulador ni crack",
+          "body": "Los proyectos de este tablero recompilan o traducen el código de la build de Xbox para que Windows pueda correrlo. La recompilación reescribe el código máquina del juego para procesadores de PC; una capa de compatibilidad reimplementa las llamadas al sistema que el juego espera; la traducción de shaders convierte sus 26.503 programas de GPU de código AMD RDNA2 a formas que las tarjetas gráficas de PC aceptan. Son esfuerzos de ingeniería, no herramientas de piratería, y este sitio no enlaza a ningún archivo del juego."
+        }
+      ]
+    },
+    {
       "id": "private-builds",
       "title": "Las builds privadas se cuentan, no se listan",
       "body": "Algunas builds conocidas se mantienen privadas. Si nadie fuera del proyecto puede abrirla, nada de ella se puede comprobar, calificar ni fechar — así que no gana una entrada. Aun así se cuenta: un recuento honesto del panorama incluye lo que existe, y la honestidad termina donde empieza la verificación. Las builds privadas están en los totales de rastreo y en ninguna lista — la misma regla que las mantiene fuera del tablero en vivo.",

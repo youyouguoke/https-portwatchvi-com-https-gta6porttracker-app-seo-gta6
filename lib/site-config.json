@@ -1489,8 +1489,8 @@
       "subject": "A dim room at night: a single monitor glowing in the dark over a desk and keyboard, seen from behind the chair — the visitor's moment of checking the board",
       "purpose": "",
       "alt": "A dark room at night with a single computer monitor glowing over a desk",
-      "source": "https://images.pexels.com/photos/17486595/pexels-photo-17486595.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-sits-by-computer-in-dark-room-17486595/",
+      "source": "Pexels photo 17486595",
+      "sourcePage": null,
       "license": "pexels-license",
       "attribution": "Phil Desforges via Pexels",
       "kind": "decorative",
@@ -1508,8 +1508,8 @@
       "subject": "A graphics card and motherboard close-up on a workbench — the hardware the port race runs on",
       "purpose": "",
       "alt": "A graphics card and circuit board close-up on a workbench",
-      "source": "https://images.pexels.com/photos/6385893/pexels-photo-6385893.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-red-circuit-board-in-close-up-shot-6385893/",
+      "source": "Pexels photo 6385893",
+      "sourcePage": null,
       "license": "pexels-license",
       "attribution": "Armando Are via Pexels",
       "kind": "decorative",
@@ -1528,8 +1528,8 @@
       "subject": "A livestream setup at night: a monitor showing gameplay beside a second screen — the recorded sessions that turn claims into verified numbers",
       "purpose": "",
       "alt": "A night desk with two monitors, one showing a game session",
-      "source": "https://images.pexels.com/photos/7720712/pexels-photo-7720712.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/computer-setup-in-dark-room-7720712/",
+      "source": "Pexels photo 7720712",
+      "sourcePage": null,
       "license": "pexels-license",
       "attribution": "Ro han via Pexels",
       "kind": "decorative",
@@ -1548,8 +1548,8 @@
       "subject": "A city skyline at night with lit windows — the open world the port race is trying to reach",
       "purpose": "",
       "alt": "A city skyline at night with many lit windows",
-      "source": "https://images.pexels.com/photos/35566813/pexels-photo-35566813.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/nighttime-cityscape-of-illuminated-office-buildings-35566813/",
+      "source": "Pexels photo 35566813",
+      "sourcePage": null,
       "license": "pexels-license",
       "attribution": "Constanze Marie via Pexels",
       "kind": "decorative",
@@ -1847,10 +1847,6 @@
     "scriptUrl": "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e"
   },
   "analyticsTags": {
-    "cloudflare": "472a974322d24799967126ed99cfa785",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "gta6portradar.app"
-    }
+    "cloudflare": "472a974322d24799967126ed99cfa785"
   }
 }

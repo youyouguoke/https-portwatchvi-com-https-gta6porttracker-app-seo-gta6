@@ -21,6 +21,10 @@
       "body": "El registro se lee de lo más reciente a lo más antiguo, así que la entrada de arriba responde las dos preguntas de quien vuelve a visitar: qué cambió en la revisión más reciente y en qué fecha se hizo esa revisión. La entrada de hoy está abajo, exactamente como el registro la presenta — nada reformateado para esta página.",
       "items": [
         {
+          "title": "25–26 de noviembre: primeros resultados dentro del juego",
+          "body": "Una build privada carga shaders en la escena inicial de la prisión a unos 5 FPS. victory-fork juega más allá de la primera misión del barco. Una sesión observada, reportada por PortWatch, puso la build privada de CGBJ a una velocidad que ninguna build pública se acerca, y con sonido."
+        },
+        {
           "title": "24 November 2026 — Notificación DMCA de Take-Two",
           "body": "Qué cambió: las filas de los proyectos cubiertos por la notificación salieron del tablero, registradas como retiradas en lugar de eliminadas. Revisado: 24 November 2026, durante la revisión de ese día. Fuente: la notificación DMCA de Take-Two, enlazada en la entrada del registro — la razón se puede leer directamente de la parte que la envió."
         }
