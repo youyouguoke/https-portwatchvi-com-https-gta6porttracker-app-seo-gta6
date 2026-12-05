@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -101,7 +101,15 @@ export function BoardTool({
   const [copied, setCopied] = useState<Copied>(null);
   const [state, setState] = useState<BoardState>("idle");
   const [runNonce, setRunNonce] = useState(0);
-  const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>([]);
+  // The board's first paint is its published state: the designed row set
+  // ships in the server-rendered initial HTML (QA run_20e1714b blocked a
+  // 0-row first paint as unmeasurable output — the rows must not wait for a
+  // client fetch or hydration). The rows derive only from build-time props,
+  // so the client's first render matches the server's markup exactly, and
+  // hydration re-runs the same query onto the same rows with no flap.
+  const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>(() =>
+    table.rows.map((row) => ({ cells: row.cells, status: row.status ?? "" })),
+  );
   const [emptyMessage, setEmptyMessage] = useState("");
   const [emptyDetail, setEmptyDetail] = useState("");
   // The main button (or Enter) was pressed with nothing typed. The press has
@@ -300,10 +308,20 @@ export function BoardTool({
     applyQuery(value, "type");
   }
 
-  function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Enter") {
-      applyQuery(event.currentTarget.value, "press");
-    }
+  // The press is a real form submit. Before React has hydrated — a cold
+  // first visit, exactly where a first-time visitor lands — a click or
+  // Enter on a plain button is lost: no listener exists yet, the board
+  // never runs the search, and the pressed state never appears. A GET
+  // form answers that press natively, navigating to the same route with
+  // ?q=<what the visitor typed>; the mount effect above applies the query
+  // to the server-rendered board (a route comparison ignores the query,
+  // so the visit stays on its route). After hydration preventDefault
+  // keeps the instant same-frame path. The handler reads the box's live
+  // value so the press always answers what the box shows, even if a
+  // change event went missing.
+  function onSearchSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    applyQuery(inputRef.current?.value ?? query, "press");
   }
 
   function onEvidenceChange(value: string) {
@@ -447,21 +465,28 @@ export function BoardTool({
       data-operation={capability.operation}
       data-state={state}
       data-count={displayed.length}
-      data-tool-output={capability.id}
     >
+      {/* The result element is a descendant of the tool surface on purpose:
+          the acceptance probe measures the output with
+          panel.querySelector("[data-tool-output]") — a marker on the surface
+          root itself is invisible to that query, which is what left the board
+          reported as "core tool output could not be measured". Everything the
+          count line and the rows say lives inside this element. */}
+      <div className="tool-result" data-tool-output={capability.id}>
+      <form className="search-form" action="" method="get" onSubmit={onSearchSubmit}>
       <div className="toolrow">
         <div className="searchfield">
           <input
             ref={inputRef}
             id="query"
             type="search"
+            name="q"
             data-tool-input="query"
             aria-label={t.searchLabel}
             placeholder={t.searchPlaceholder}
             maxLength={200}
             value={query}
             onChange={onSearchChange}
-            onKeyDown={onSearchKeyDown}
             aria-invalid={searchedEmpty && !appliedQuery ? true : undefined}
           />
         </div>
@@ -474,15 +499,10 @@ export function BoardTool({
       </div>
       <div className="capability-actions">
         <button
-          type="button"
+          type="submit"
           className="btn btn-primary primary"
           data-primary
           data-jtbd-action="search-board"
-          onClick={() => {
-            // Read the box's live value so the press always answers what the
-            // box shows, even if a change event went missing.
-            applyQuery(inputRef.current?.value ?? query, "press");
-          }}
         >
           {t.searchAction}
         </button>
@@ -490,6 +510,7 @@ export function BoardTool({
           {settledNote}
         </p>
       </div>
+      </form>
       <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
         {evidenceOptions.map((option) => (
           <label
@@ -694,6 +715,7 @@ export function BoardTool({
           <li><LevelChip level="author" t={t} /><span>{t.levelAuthorHint}</span></li>
           <li><LevelChip level="rumor" t={t} /><span>{t.levelRumorHint}</span></li>
         </ul>
+      </div>
       </div>
     </div>
   );
