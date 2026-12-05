@@ -55,7 +55,7 @@ html[data-theme="light"] .btn-primary:active { background: color-mix(in srgb, va
 /* ---- base ---- */
 
 html { scroll-padding-top: 84px; }
-body { background: var(--background); color: var(--text); font-family: "Public Sans", system-ui, sans-serif; font-size: 17px; line-height: 1.6; margin: 0; }
+body { background: var(--background); color: var(--text); font-family: "Public Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-size: 17px; line-height: 1.6; margin: 0; }
 img { max-width: 100%; height: auto; }
 p { margin: 0 0 16px; }
 p:last-child { margin-bottom: 0; }
@@ -607,3 +607,14 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
   .chiprow { margin-top: 12px; }
   .tablebox { margin-top: 12px; }
 }
+
+.lang-menu { position: relative; }
+.lang-menu summary { list-style: none; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--text-quiet); padding: 6px 4px; cursor: pointer; user-select: none; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover { color: var(--text); }
+.lang-menu summary svg { transition: transform 150ms ease; }
+.lang-menu[open] summary svg { transform: rotate(180deg); }
+.lang-menu ul { position: absolute; top: calc(100% + 6px); right: 0; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); min-width: 140px; z-index: 60; }
+.lang-menu ul a { display: block; padding: 8px 12px; border-radius: 8px; font-size: 14.5px; color: var(--text); text-decoration: none; white-space: nowrap; }
+.lang-menu ul a:hover { background: var(--surface-raised); }
+.lang-menu ul a[aria-current="true"] { color: var(--accent); font-weight: 700; }

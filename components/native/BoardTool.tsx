@@ -78,6 +78,7 @@ export function BoardTool({
   capability,
   evidenceOptions,
   contextText,
+  locale = "en-GB",
 }: {
   table: PageTable;
   t: UiStrings;
@@ -86,6 +87,8 @@ export function BoardTool({
   /** The section's own words (title, intro, cards): searchable, because a
    * query made of them is about the whole board, not about no rows. */
   contextText?: string;
+  /** BCP-47 locale used for the board's date and time stamps. */
+  locale?: string;
 }) {
   const [query, setQuery] = useState("");
   const [runCount, setRunCount] = useState(0);
@@ -197,7 +200,7 @@ export function BoardTool({
             setResultRows(result.table?.rows ?? []);
             setEmptyMessage(emptyPressesRef.current > 1 ? t.emptyQueryPromptAgain : t.emptyQueryPrompt);
             setEmptyDetail(t.emptySearchHint);
-            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+            setCheckedAt(new Date().toLocaleTimeString(locale, { hour12: false }));
             inputRef.current?.focus();
           } else if (result.status === "empty") {
             setState("empty");
@@ -210,7 +213,7 @@ export function BoardTool({
           } else {
             setState("success");
             setResultRows(result.table?.rows ?? []);
-            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+            setCheckedAt(new Date().toLocaleTimeString(locale, { hour12: false }));
           }
           const interaction = pendingRef.current;
           pendingRef.current = null;
@@ -435,7 +438,7 @@ export function BoardTool({
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
-  const lastCheckedLabel = formatDay(table.lastCheckedAt);
+  const lastCheckedLabel = formatDay(table.lastCheckedAt, locale);
 
   return (
     <div
@@ -565,7 +568,7 @@ export function BoardTool({
                         <span className="proj-sub">
                           {meta.observedAt ? (
                             <span>
-                              {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
+                              {t.checkedPrefixSmall} {formatDay(meta.observedAt, locale)}
                               {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
                             </span>
                           ) : null}
@@ -599,7 +602,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></dd></div>
-                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt, locale)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -660,7 +663,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></td></tr>
-                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt, locale)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>

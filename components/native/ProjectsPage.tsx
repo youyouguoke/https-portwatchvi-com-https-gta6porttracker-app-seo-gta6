@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { formatDay } from "@/lib/format";
+import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
 
@@ -24,7 +24,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified, localeTag(route.path)) })}
                   </time>
                 </p>
               ) : null}

@@ -1,7 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
-import { formatDay } from "@/lib/format";
+import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
@@ -21,7 +21,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const board = content.sections.find((section) => section.id === "status-board" && section.table);
   const contract = capabilityById("board-search");
   const evidenceInput = contract?.inputs.find((input) => input.id === "evidence");
-  const evidenceOptions: EvidenceOption[] = evidenceInput?.options ?? [{ value: "all", label: "All rows" }];
+  const optionLabels: Record<string, string> = { all: t.optionAllRows, working: t.optionActive, expired: t.optionExpired, unconfirmed: t.optionUnconfirmed };
+  const evidenceOptions: EvidenceOption[] = (evidenceInput?.options ?? [{ value: "all", label: t.optionAllRows }]).map((option) => ({ ...option, label: optionLabels[option.value] ?? option.label }));
   const dmcaRow = answer.table?.rows.find((row) => (row.sourceUrl ?? "").includes("dmca"));
   const lastChecked = board?.table?.lastCheckedAt;
 
@@ -42,10 +43,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </p>
               </div>
               <div className="stamp-meta">
-                <span className="stamp stamp-verified">Verified</span>
+                <span className="stamp stamp-verified">{t.stampVerified}</span>
                 {lastChecked ? (
                   <span className="stamp-checked">
-                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked) })}</time>
+                    <time dateTime={lastChecked}>{formatMessage(t.lastUpdated, { date: formatDay(lastChecked, localeTag(route.path)) })}</time>
                   </span>
                 ) : null}
                 {dmcaRow?.sourceUrl ? (
@@ -61,6 +62,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <h2>{board.title}</h2>
               </div>
               <BoardTool
+                locale={localeTag(route.path)}
                 contextText={[
                   // The page's promise about this board — its h1, lede, title
                   // and description — plus the board section's own words. A

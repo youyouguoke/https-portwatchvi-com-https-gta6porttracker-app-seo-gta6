@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor, splitLocalePath } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -9,7 +9,7 @@ import { shareCard } from "../lib/share-card";
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
-import { nativeRoutes } from "./native/registry";
+import { nativeRoutes, type NativeRouteProps } from "./native/registry";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -258,7 +258,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter((value) => value !== ogLocale))];
   // Locale pages get the primary nav projected into their language; nothing
   // else about the composition contract changes per locale.
-  const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
+  const renderConfig = locale ? { ...config, language: locale.code, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // Ads, sign-in or checkout script, preview notice and skip link are not
@@ -272,7 +272,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // by scripts/stamp-owner-analytics.mjs. Shipsite's own telemetry
   // (lib/telemetry.ts) stays inert.
   const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
-  if (route.coverageMode !== "redirect" && !NativeInterior) {
+  let localeNative: import("react").ComponentType<NativeRouteProps> | undefined;
+  if (!NativeInterior && locale) {
+    const basePath = splitLocalePath(normalizeRoutePath(route.path)).basePath;
+    localeNative = nativeRoutes[basePath] ?? nativeRoutes[basePath === "/" ? "/" : `${basePath}/`];
+  }
+  const Native = NativeInterior ?? localeNative;
+  if (route.coverageMode !== "redirect" && !Native) {
     throw new Error(`native_route_missing:${route.path}`);
   }
   // No platform "Sources" strip under the page. It listed every link in the
@@ -439,7 +445,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             the build stamps the owner's Adsterra zones before </body>
             (scripts/stamp-owner-analytics.mjs); analytics load from the
             config through the layout's AnalyticsTags component. */}
-        {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {Native ? <Native route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
   );

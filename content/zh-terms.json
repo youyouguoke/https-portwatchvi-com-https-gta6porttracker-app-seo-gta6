@@ -1,0 +1,40 @@
+{
+  "title": "使用条款 | GTA 6 Port Radar",
+  "description": "使用 GTA 6 Port Radar 时适用的条款：这个追踪站是什么、不是什么，以及其信息可以如何使用。",
+  "h1": "使用条款",
+  "heroText": "使用 GTA 6 Port Radar 即表示你同意本页所列条款。条款之所以简短，是因为本站所做的事情很少需要规制。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "本站是什么",
+      "body": "GTA 6 Port Radar 是由其所有者独立运营的网站。它追踪试图通过兼容性层在 Windows PC 上运行 Grand Theft Auto VI 的社区项目，并报道各项目的进度、可玩速度、有报道的帧率和 GitHub star 数。本站与 Rockstar Games 或 Take-Two Interactive 没有任何隶属、背书或关联关系。GTA 和 Grand Theft Auto 是其各自所有者的商标；本站仅以指示性方式使用该名称。"
+    },
+    {
+      "id": "accuracy",
+      "title": "信息的准确性与性质",
+      "body": "进度分数、帧率和里程碑报告来自项目 README、公开直播和社区报告，并注明相应日期。它们是第三方估计，并非本站的实测结果；今天达到新阶段的版本明天就可能被下架。请将看板视为快照，而非保证。"
+    },
+    {
+      "id": "acceptable-use",
+      "title": "可接受的使用",
+      "body": "你可以在注明出处的前提下阅读、链接和引用看板内容。你不得以会降低其他访客访问体验的频率使用自动化工具抓取本站，也不得利用本站寻求或分享游戏文件、构建下载或绕过访问控制的说明。"
+    },
+    {
+      "id": "liability",
+      "title": "不作保证",
+      "body": "本站按现状提供，不作任何形式的保证。对于基于看板作出的任何决定，所有者不承担责任，包括基于对一个尚未公布的可玩 PC 版的预期而作出的硬件购买决定。"
+    },
+    {
+      "id": "changes-to-terms",
+      "title": "条款变更",
+      "body": "随着本站发展，这些条款可能会更新；当前有效的版本始终以本页所载为准。有关这些条款的问题请发送至 hello@gta6portradar.app。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "使用条款",
+    "dateModified": "2026-11-29"
+  }
+}

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { ThemeToggle } from "./ThemeToggle";
 import { FreshnessStrip } from "./FreshnessStrip";
+import { localeTag } from "@/lib/format";
 import { PageView } from "./PageView";
 
 /** Shared chrome. The header keeps one short row of links close to the brand
@@ -29,6 +30,85 @@ export type SiteHeaderProps = {
 /** Trailing-slash-insensitive path compare: routes are "/contact/", the
  * router's pathname may arrive as "/contact". */
 const normalize = (path: string) => (path.replace(/\/+$/, "") || "/");
+
+const LANG_ARIA: Record<string, string> = {
+  en: "Switch to English",
+  zh: "切换到中文",
+  de: "Auf Deutsch wechseln",
+};
+const LANG_SHORT: Record<string, string> = { en: "EN", zh: "中文", de: "DE" };
+
+function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }) {
+  const locales = config.locales ?? [];
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [open]);
+  if (!locales.length) return null;
+
+  const segments = (pathname || "/").split("/").filter(Boolean);
+  const active = locales.find((entry) => entry.code === segments[0]) ?? null;
+  const base = normalize(active ? `/${segments.slice(1).join("/")}` : pathname || "/");
+  const primaryLang = config.language || "en";
+
+  const entries: { code: string; label: string; href: string; current: boolean }[] = [
+    { code: primaryLang, label: "English", href: base === "/" ? "/" : `${base}/`, current: !active },
+    ...locales.map((entry) => {
+      const twin = entry.routes.find((route) => normalize(route.path) === base);
+      return {
+        code: entry.code,
+        label: entry.label,
+        href: twin ? `/${entry.code}${base === "/" ? "/" : `${base}/`}` : `/${entry.code}/`,
+        current: active?.code === entry.code,
+      };
+    }),
+  ];
+  const activeCode = active?.code ?? primaryLang;
+
+  return (
+    <details
+      ref={ref}
+      className="lang-menu"
+      open={open}
+      onClick={(event) => event.stopPropagation()}
+    >
+      <summary
+        aria-label={LANG_ARIA[activeCode] ?? `Language: ${activeCode}`}
+        aria-expanded={open}
+        onClick={(event) => {
+          event.preventDefault();
+          setOpen((value) => !value);
+        }}
+      >
+        {LANG_SHORT[activeCode] ?? activeCode.toUpperCase()}
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" style={{ marginLeft: 5 }}>
+          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <ul>
+        {entries.map((entry) => (
+          <li key={entry.code}>
+            <a
+              href={entry.href}
+              hrefLang={entry.code}
+              lang={entry.code}
+              aria-current={entry.current ? "true" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {entry.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeaderProps) {
   // aria-current comes from the router's own pathname, so no page has to pass
@@ -74,7 +154,8 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
           ))}
         </nav>
         <div className="bar-right">
-          {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} /> : null}
+          {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} locale={localeTag(pathname)} /> : null}
+          <LangMenu config={config} pathname={pathname} />
           <ThemeToggle t={t} />
           <button
             type="button"

@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { formatDay } from "@/lib/format";
+import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
 
@@ -18,7 +18,7 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
               <h1 id="legal-h1">{content.h1}</h1>
               {schemaDate ? (
                 <p className="legal-updated">
-                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate) })}</time>
+                  <time dateTime={schemaDate}>{formatMessage(t.lastUpdated, { date: formatDay(schemaDate, localeTag(route.path)) })}</time>
                 </p>
               ) : null}
               <p className="legal-lede">{content.heroText}</p>
