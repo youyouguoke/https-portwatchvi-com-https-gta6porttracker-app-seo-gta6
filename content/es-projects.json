@@ -1,0 +1,124 @@
+{
+  "title": "Proyectos del port de GTA 6 para PC: todos los proyectos rastreados y su estado",
+  "description": "Todos los proyectos públicos del port de GTA 6 para PC con su estado actual, su progreso confirmado más lejano, su nivel de evidencia y la fecha en que se vieron por última vez — incluidos los proyectos retirados.",
+  "h1": "Proyectos del port de GTA 6 para PC: la lista completa rastreada",
+  "heroText": "Una entrada para cada proyecto público del port de GTA 6 para PC que la revisión diaria rastrea, cada una en exactamente uno de cuatro estados — activo, expirado o retirado, o sin confirmar — para que puedas ir directo a la que viniste a buscar. Cada entrada muestra lo suficiente para juzgarla al instante: punto confirmado más lejano, FPS reportados con el hardware en el que corrieron, nivel de evidencia, fecha en que se vio por última vez. Y nada de lo que le pasa a un proyecto se borra en silencio — las eliminaciones se registran, no se ocultan.",
+  "ctas": [
+    {
+      "label": "Abrir el tablero en vivo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Reportar un proyecto faltante o incorrecto",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-tracked-list",
+      "title": "Una entrada por proyecto, cuatro estados posibles",
+      "body": "Esta página tiene una entrada para cada proyecto público del port de GTA 6 para PC — nada fusionado en un resumen, nada descartado — y cada entrada está en exactamente uno de cuatro estados. Ve primero a tu grupo: si un proyecto del que has oído no está aquí, la sección de builds privadas más abajo explica a dónde fue. Las entradas solo cambian de estado cuando la revisión diaria confirma el cambio.",
+      "items": [
+        {
+          "title": "Activo",
+          "body": "Hay evidencia pública de trabajo actual: el repositorio del proyecto o su autor está activo públicamente, y su punto confirmado más lejano describe algo que todavía puedes ir a comprobar hoy."
+        },
+        {
+          "title": "Expirado o retirado",
+          "body": "El rastro público se apagó, o el repositorio fue eliminado tras una retirada. La entrada permanece — estos proyectos son parte del registro, no se borran de él; la sección de excluidos más abajo cubre lo que conlleva una entrada por retirada."
+        },
+        {
+          "title": "Sin confirmar",
+          "body": "El proyecto mismo sigue siendo una afirmación — un nombre o un anuncio que circula públicamente — y no algo que podamos abrir y verificar. Tiene una entrada porque es público, y la etiqueta solo cambia cuando cambia la prueba."
+        }
+      ]
+    },
+    {
+      "id": "what-every-entry-shows",
+      "title": "Lo que muestra cada entrada",
+      "body": "Cuatro campos, en cada entrada, para que puedas decidir sin abrir nada más. Juntos responden las cuatro preguntas que importan: ¿hasta dónde ha llegado de forma verificable?, ¿el rendimiento reportado es relevante para una máquina como la mía?, ¿qué tan sólida es la prueba?, y ¿qué tan fresco es todo eso? Cuando un campo no se puede llenar con evidencia pública, la entrada lo registra en lugar de adivinar.",
+      "items": [
+        {
+          "title": "Punto confirmado más lejano",
+          "body": "El escalón más lejano de la escala de progreso compartida que la evidencia pública del proyecto realmente respalda — la misma escala contra la que se califica cada fila del tablero, así que \"más avanzado\" significa lo mismo en cada entrada."
+        },
+        {
+          "title": "FPS reportados y hardware",
+          "body": "Un FPS nunca aparece solo: se muestra junto con el hardware en el que se reportó, porque el mismo número describe máquinas distintas de forma distinta. Una cifra acotada describe el equipo del que salió — no el tuyo."
+        },
+        {
+          "title": "Nivel de evidencia",
+          "body": "Calificado en la escala de cuatro niveles definida en la [página de metodología](/methodology/) — desde evidencia que podemos abrir y revisar nosotros mismos, como declaraciones oficiales y repositorios públicos, hasta autoreportes de autores y reportes de la comunidad, que se tratan como afirmaciones. Esa etiqueta indica cuánto se puede confiar en la entrada antes de leer sus fuentes."
+        },
+        {
+          "title": "Fecha en que se vio por última vez",
+          "body": "La fecha de la revisión diaria que confirmó la entrada por última vez — frescura llevada en la fila en lugar de implícita."
+        }
+      ]
+    },
+    {
+      "id": "private-builds",
+      "title": "Las builds privadas se cuentan, no se listan",
+      "body": "Algunas builds conocidas se mantienen privadas. Si nadie fuera del proyecto puede abrirla, nada de ella se puede comprobar, calificar ni fechar — así que no gana una entrada. Aun así se cuenta: un recuento honesto del panorama incluye lo que existe, y la honestidad termina donde empieza la verificación. Las builds privadas están en los totales de rastreo y en ninguna lista — la misma regla que las mantiene fuera del tablero en vivo.",
+      "items": [
+        {
+          "title": "Por qué nuestro recuento público no coincidirá con la instantánea de PortWatch",
+          "body": "La instantánea de PortWatch lista 16 proyectos en un punto en el tiempo. El recuento público de esta página es la salida actual de la revisión diaria, y solo admite proyectos con una fuente pública y enlazable. Distinto momento, distinta regla — así que los dos números no van a coincidir, y ninguno está mal. Juzga cualquiera de las listas por si puedes seguir sus entradas hasta la evidencia."
+        }
+      ]
+    },
+    {
+      "id": "delisted",
+      "title": "Excluidos: proyectos eliminados tras un aviso DMCA de Take-Two",
+      "body": "Algunos proyectos listados han recibido un aviso DMCA de Take-Two, y esas entradas pasan al grupo de excluidos en lugar de desaparecer. Borrarlas ocultaría la eliminación; conservarlas mantiene la historia comprobable. Cada entrada excluida lleva una fuente pública fechada de su aviso, para que leas la retirada tú mismo en lugar de fiarte de nuestra palabra.",
+      "items": [
+        {
+          "title": "Qué muestra una entrada excluida",
+          "body": "La fuente pública fechada del aviso, y el último estado confirmado del proyecto antes de que su rastro público fuera eliminado. Una retirada no deja mucho que verificar — la entrada registra exactamente lo que dejó, ni más ni menos."
+        }
+      ]
+    },
+    {
+      "id": "how-the-list-has-changed",
+      "title": "Cómo ha cambiado el panorama desde que empezó el rastreo",
+      "body": "La lista no es una instantánea congelada — se revisa todos los días, y el panorama que describe se ha movido desde que el tablero empezó a rastrear. Cada cambio está fechado con el mismo estándar que cualquier fila: la fecha en que la revisión diaria lo confirmó.",
+      "items": [
+        {
+          "title": "La versión corta",
+          "body": "Desde que el tablero empezó a rastrear, la lista ha crecido hasta abarcar los cuatro estados, no solo los activos — y cada adición, promoción y eliminación desde entonces está fechada en el registro de cambios que la revisión diaria mantiene."
+        },
+        {
+          "title": "Cómo leer el registro de cambios",
+          "body": "Cada línea nombra el proyecto, el cambio — estado, grado de progreso, nivel de evidencia o eliminación — y la fecha en que la revisión diaria lo confirmó, mostrada en tu hora local. Esa fecha es deliberada: la historia de la propia lista debería ser tan auditable como cualquier fila de ella. El [registro de cambios](/changelog/) es donde se guarda cada línea fechada, la más reciente primero."
+        }
+      ]
+    },
+    {
+      "id": "report-a-project",
+      "title": "¿Falta un proyecto? ¿Viste algo mal?",
+      "body": "La lista solo está tan completa como sus fuentes, así que los vacíos y los errores se tratan como parte de la revisión, no como una excepción. Si falta un proyecto público, un estado está desactualizado o un campo se lee mal, [repórtalo en la página de contacto](/contact/) — la misma puerta que usan jugadores y autores de proyectos. Los reportes se revisan el mismo día, y una corrección que se sostiene se publica con un registro fechado, para que la corrección también quede en el registro."
+    },
+    {
+      "id": "related-pages",
+      "title": "Páginas relacionadas",
+      "body": "Si la siguiente pregunta es si descargar uno de estos ports es seguro, [¿Es seguro el port de GTA 6 para PC? Lo que muestra la evidencia](/is-it-safe/) reúne en un solo lugar la evidencia sobre descargas falsas y malware. Si es hardware — qué corre realmente una máquina dada — [¿Tu PC puede correr un port de GTA 6?](/can-i-run-it/) explica qué pueden y qué no pueden responder las cifras del tablero, por máquina y por escena, sobre tu PC."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Alguna entrada aquí enlaza a una descarga?",
+      "answer": "No. Las entradas enlazan a evidencia pública — declaraciones oficiales, repositorios públicos, reportes fechados — para que cada afirmación se pueda verificar en su fuente. La lista nunca aloja ni enlaza archivos del juego, ejecutables, espejos ni enlaces magnet; su trabajo es verificar afirmaciones sobre el port, no distribuir nada. Trata cualquier archivo ofrecido como una \"descarga de GTA 6 para PC\" como el tipo de afirmación que esta página existe para comprobar, no para hacer clic."
+    },
+    {
+      "question": "¿En qué se diferencia esta lista del tablero en vivo?",
+      "answer": "El tablero muestra las filas con las que puedes actuar hoy. Esta página es la lista completa rastreada: también conserva las entradas que el tablero deja fuera — proyectos expirados y repositorios eliminados tras retiradas — para que nada de lo que le pasó al panorama desaparezca del registro. Misma revisión diaria, misma calificación de evidencia; la lista es simplemente la más amplia de las dos vistas."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Proyectos del port de GTA 6 para PC",
+    "dateModified": "2026-11-28"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "title": "¿Es seguro el port de GTA 6 para PC? | GTA 6 Port Radar",
+  "description": "Rockstar no ha anunciado una versión de GTA 6 para PC. Mira por qué los builds no oficiales conllevan riesgo, qué señala el aviso DMCA de Take-Two y cómo evaluar la evidencia.",
+  "h1": "¿Es seguro el port de GTA 6 para PC? Lo que muestra la evidencia",
+  "heroText": "La respuesta corta es la misma hoy que desde el lanzamiento en consolas: Rockstar no ha anunciado una versión oficial de GTA 6 para PC, así que cada 'port de GTA 6 para PC' que circula es no oficial — y ninguna página de descarga puede prometer eliminar ese riesgo en ninguna dirección. El riesgo hay que evaluarlo a partir de la evidencia pública: quién está detrás de un proyecto, qué puede abrir y verificar un externo, y qué muestra el registro fechado. Ese juicio es una habilidad que se puede aprender, y esta página te la enseña, con ejemplos prácticos del tablero.",
+  "ctas": [
+    {
+      "label": "Abrir el tablero en vivo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ver los proyectos rastreados",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-risk-means",
+      "title": "Qué significa el riesgo para un build no oficial",
+      "body": "El riesgo, aquí, no es una sensación ni un rumor. Proviene de tres brechas concretas entre un lanzamiento oficial y uno no oficial: brechas que existen sin importar cuán sinceros sean los autores de un proyecto.",
+      "items": [
+        {
+          "title": "Sin la firma de Rockstar",
+          "body": "El software oficial es construido, firmado y distribuido por la empresa responsable de él. Un build no oficial no es nada de eso: nadie fuera del proyecto puede confirmar quién compiló los archivos ni qué más contienen. La responsabilidad es el mecanismo de seguridad, y está ausente por definición."
+        },
+        {
+          "title": "Orígenes desconocidos",
+          "body": "Los archivos detrás de una 'descarga' suelen haber pasado por mirrors, resubidas y reempaquetados que nadie audita. Una vez que un build sale de su fuente original, su historial no se puede reconstruir — así que el archivo que se ofrece no es necesariamente el archivo cuya reputación pudiste haber leído."
+        },
+        {
+          "title": "Por qué los antivirus los marcan",
+          "body": "El software de seguridad marca de inmediato los archivos sin firmar provenientes de fuentes no verificadas. Esa es la herramienta funcionando como fue diseñada, no un veredicto sobre ningún proyecto en particular: la marca te dice que nadie puede garantizar el archivo, que es la misma conclusión a la que llega la evidencia pública de todos modos."
+        }
+      ]
+    },
+    {
+      "id": "dmca-notice",
+      "title": "La señal pública y fechada: el aviso DMCA de Take-Two",
+      "body": "El 24 de noviembre de 2026, Take-Two — la empresa matriz de Rockstar — emitió un aviso DMCA contra proyectos de ports no oficiales de GTA 6. Un aviso DMCA es una exigencia formal de retirada por derechos de autor: el instrumento que un titular de derechos usa para que material sea eliminado de la distribución pública. Sea lo que sea lo demás que sea, es público y está fechado, lo que lo convierte en la señal más clara del registro sobre dónde está la posición legal en torno a estos proyectos.\n\nSeñala que hay acciones legales, y predice cosas prácticas: los archivos y repositorios de los proyectos desaparecen sin aviso, así que un enlace que funcionaba la semana pasada puede haber desaparecido hoy. Lo que no hace es hablar sobre tu seguridad como jugador: es una declaración sobre derechos de distribución, no sobre si algún build funciona limpio. La posición legal y la seguridad del archivo son preguntas distintas, y el aviso solo responde la primera."
+    },
+    {
+      "id": "judge-the-evidence",
+      "title": "Cómo evaluar un proyecto a partir de la evidencia pública",
+      "body": "No tienes que fiarte de la palabra de nadie sobre la condición de un proyecto — ni de la nuestra. La confiabilidad se puede leer a partir de tres cosas que cualquiera puede verificar desde fuera. ¿Las fuentes son visibles: puedes abrir la evidencia tú mismo? ¿Los reportes están fechados: la vigencia lleva una fecha, o la frase 'recién publicado' hace el trabajo de una fecha? ¿Hay un historial: las afirmaciones públicas anteriores del proyecto se han sostenido? Tres preguntas de sí o no, y gran parte de la niebla alrededor de un proyecto se disipa.\n\nEs la misma disciplina que el tablero aplica a cada fila. Aplica las tres verificaciones a cualquier entrada del [tablero de proyectos rastreados](/projects/) — cada fila muestra su nivel de evidencia y su fecha de verificación juntos — y lee [cómo se asignan los niveles de evidencia](/methodology/) antes de dar peso a cualquier cosa calificada como afirmación.",
+      "items": [
+        {
+          "title": "Una fila que puedes reverificar",
+          "body": "Toma un proyecto donde cada afirmación se resuelve en algo abierto: un repositorio público con historial de commits, actualizaciones con fechas, un entorno de pruebas identificado, limitaciones declaradas en las propias palabras del proyecto. Cualquiera puede abrir cada enlace y reverificar la fila — por eso los comunicados oficiales y los repositorios abiertos se califican en lo más alto de la escala de evidencia: la evidencia se verifica a sí misma."
+        },
+        {
+          "title": "Una afirmación que sigue siendo afirmación",
+          "body": "Ahora toma un hito de 'totalmente jugable, misiones incluidas' que circula como captura de pantalla o publicación de foro: sin fuente enlazable, sin fecha, un autor cuyas afirmaciones anteriores no se pueden auditar. Por muy detallado que suene, se califica en lo más bajo de la escala. Los autorreportes y los reportes de la comunidad se reportan como afirmaciones en el tablero, y siguen siendo afirmaciones hasta que algo abierto y verificable los respalde."
+        },
+        {
+          "title": "Dónde vive el veredicto",
+          "body": "El tablero no te pide que confíes en sus veredictos; te muestra el razonamiento. El nivel de evidencia, la fecha de verificación y un enlace a la fuente están en la propia fila, así que la respuesta a '¿cuánto debo creer esto?' está a un clic de la fila, no en una nota al pie."
+        }
+      ]
+    },
+    {
+      "id": "what-this-page-will-never-do",
+      "title": "Lo que esta página nunca hará",
+      "body": "Sin rodeos: esta página no contiene enlaces de descarga, ni pasos de instalación, ni consejos de 'cómo ejecutarlo' — para ningún proyecto, en ningún nivel de evidencia. GTA 6 Port Radar documenta el riesgo a partir de fuentes públicas; nunca aloja ni enlaza archivos del juego, ejecutables, imágenes de disco ni enlaces magnet. Una página sobre seguridad que te entregara aquello contra lo que advierte se desharía a sí misma en un clic.\n\nLo que el sitio sí te lleva a ver es la evidencia: qué se afirma, qué se puede verificar y qué nivel lleva esa afirmación. El paso siguiente — ejecutar software no verificado — es precisamente el que esta página existe para ayudarte a pensar, no para darlo."
+    },
+    {
+      "id": "safe-path-today",
+      "title": "El camino seguro hoy",
+      "body": "La única versión de GTA 6 para PC sin riesgo que evaluar es la que Rockstar publique por sí misma. Hasta que se anuncie, no hay nada oficial que instalar — esperar no es perdérselo; es el veredicto. Y cuando llegue el anuncio, será inconfundible: un comunicado de la propia Rockstar, enlazable y fechado, el único tipo de evidencia que no necesita interpretación. Hasta ese día, [la página de la fecha de lanzamiento para PC](/pc-release-date/) mantiene el registro oficial — cada declaración fechada hasta ahora — a un clic de distancia.\n\nPara eso estará el tablero ese día: la misma revisión diaria que hoy registra la escena no oficial cargará el estado oficial de PC el día en que sea verificable, con el anuncio enlazado y fechado — para que te enteres desde la fuente y no desde una página de descarga que finge serlo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Mi antivirus marcó un archivo de un port de GTA 6. ¿Debo agregar una excepción?",
+      "answer": "No. No podemos inspeccionar, exonerar ni comparar ninguna descarga — el tablero rastrea proyectos a partir de fuentes públicas, nunca archivos — y no vamos a aconsejar a nadie que se salte una advertencia de seguridad. Una marca puede ser exceso de precaución o acertar por completo; la evidencia pública no puede decidir cuál, y esa imposibilidad es parte del riesgo que esta página documenta."
+    },
+    {
+      "question": "¿Cómo suelen funcionar las estafas de 'descarga de GTA 6 para PC'?",
+      "answer": "El patrón común es la suplantación: un sitio o video se presenta como el port oficial para PC y monetiza la brecha. Las formas típicas son un pago o una 'clave beta' por software que sería gratis si fuera real, encuestas y registros de cuentas que cosechan datos personales, e instaladores cuya carga real es malware sin relación."
+    },
+    {
+      "question": "¿El aviso DMCA de Take-Two significa que viene una versión para PC?",
+      "answer": "No — y tampoco significa que la escena no oficial haya terminado. Una retirada es una acción legal contra material público específico, no una declaración sobre los planes de lanzamiento de Rockstar en ninguna dirección. Léelo como exactamente lo que es: la posición legal en el registro, no una hoja de ruta."
+    },
+    {
+      "question": "¿Cómo reconocería un anuncio oficial de verdad cuando llegue?",
+      "answer": "Por su fuente, no por su apariencia. Un anuncio real se origina en los canales propios de Rockstar y luego se reporta en todas partes; cualquier cosa que aparezca primero en una página de descarga, un servidor de Discord o una cuenta de 'filtraciones' no es un anuncio, sin importar cómo se vea. En el tablero, el estado oficial solo se atribuye a un comunicado de la propia Rockstar — nunca a reportes de segunda mano de uno."
+    },
+    {
+      "question": "¿Los videos de 'prueba de gameplay' cuentan como evidencia?",
+      "answer": "Como autorreporte del autor, sí; como prueba, no. El material en video es el tipo de afirmación más fácil de escenificar o editar, y un video no se puede reverificar como se puede reverificar un repositorio abierto. El tablero trata el video como la palabra de cualquier otro autor: vale registrarlo, nunca es un resultado medido."
+    },
+    {
+      "question": "Si un proyecto es trabajo genuino de aficionados, ¿eso no lo hace seguro?",
+      "answer": "Lo hace bienintencionado, que es una cosa distinta. El riesgo proviene de lo que un externo no puede verificar: quién compiló los archivos y el camino que siguieron para llegar a ti. Las buenas intenciones no cambian ninguno de esos dos hechos, y por eso respetar un proyecto y ejecutarlo son decisiones separadas."
+    }
+  ]
+}

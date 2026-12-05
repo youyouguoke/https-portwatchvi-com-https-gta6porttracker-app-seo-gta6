@@ -151,6 +151,14 @@ export function BoardTool({
 
   const ageDays = useMemo(() => (table.lastCheckedAt ? Math.max(0, daysBetween(table.lastCheckedAt, new Date().toISOString())) : 0), [table.lastCheckedAt]);
 
+  // The status line's "checked at" stamp quotes the dataset's own
+  // verification moment, never the render time: the daily board check runs
+  // at 13:05 UTC — FreshnessStrip's CHECK_TIME_UTC, the same stamp the
+  // header prints ("Checked 27 Nov 2026 · 13:05 UTC"). Keep the two in
+  // step if the check time ever moves; a Date.now() stamp would tell
+  // visitors the board was re-verified today when it was not.
+  const datasetCheckedAt = table.lastCheckedAt ? "13:05 UTC" : "";
+
   // Shareable URLs: ?q= &evidence= &project= restore the visitor's exact view.
   // ?query= is accepted as an alias of ?q= so a URL built from the
   // capability's own input id opens the same filtered board.
@@ -208,7 +216,7 @@ export function BoardTool({
             setResultRows(result.table?.rows ?? []);
             setEmptyMessage(emptyPressesRef.current > 1 ? t.emptyQueryPromptAgain : t.emptyQueryPrompt);
             setEmptyDetail(t.emptySearchHint);
-            setCheckedAt(new Date().toLocaleTimeString(locale, { hour12: false }));
+            setCheckedAt(datasetCheckedAt);
             inputRef.current?.focus();
           } else if (result.status === "empty") {
             setState("empty");
@@ -221,7 +229,7 @@ export function BoardTool({
           } else {
             setState("success");
             setResultRows(result.table?.rows ?? []);
-            setCheckedAt(new Date().toLocaleTimeString(locale, { hour12: false }));
+            setCheckedAt(datasetCheckedAt);
           }
           const interaction = pendingRef.current;
           pendingRef.current = null;
@@ -472,13 +480,13 @@ export function BoardTool({
           root itself is invisible to that query, which is what left the board
           reported as "core tool output could not be measured". Everything the
           count line and the rows say lives inside this element. */}
-      <div className="tool-result" data-tool-output={capability.id}>
+      <div className="tool-result" data-tool-output={capability.id} data-state={state}>
       <form className="search-form" action="" method="get" onSubmit={onSearchSubmit}>
       <div className="toolrow">
         <div className="searchfield">
           <input
             ref={inputRef}
-            id="query"
+            id="proj-query"
             type="search"
             name="q"
             data-tool-input="query"
@@ -531,7 +539,7 @@ export function BoardTool({
       </div>
 
       {state === "empty" ? (
-        <div className="board-feedback">
+        <div className="board-feedback" data-board-empty="true">
           <div className="feedback-line">
             <p>{emptyMessage}</p>
             {emptyDetail ? <p className="feedback-detail">{emptyDetail}</p> : null}
@@ -576,7 +584,7 @@ export function BoardTool({
                 const comparing = compareKeys.includes(key);
                 return (
                   <Fragment key={key}>
-                    <tr className={comparing ? "is-comparing" : undefined}>
+                    <tr data-board-row="" data-project={key} className={comparing ? "is-comparing" : undefined}>
                       <td data-label={columns[0]}>
                         <button
                           type="button"
