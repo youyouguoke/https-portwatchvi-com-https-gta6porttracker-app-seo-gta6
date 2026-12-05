@@ -11,26 +11,71 @@
       "label": "中文",
       "ogLocale": "zh_CN",
       "footerNote": "独立追踪网站，与 Rockstar Games 和 Take-Two Interactive 无任何关联。我们只追踪进度，不提供任何下载。",
-  "footerGroups": [
-    { "title": "追踪榜", "links": [
-      { "label": "今日榜单", "href": "/" },
-      { "label": "项目", "href": "/projects/" },
-      { "label": "你的电脑能跑吗？", "href": "/can-i-run-it/" },
-      { "label": "PC 发售时间", "href": "/pc-release-date/" }
-    ] },
-    { "title": "信任", "links": [
-      { "label": "核查方法", "href": "/methodology/" },
-      { "label": "更新日志", "href": "/changelog/" },
-      { "label": "关于", "href": "/about/" },
-      { "label": "GTA 6 PC 移植版安全吗？", "href": "/is-it-safe/" }
-    ] },
-    { "title": "法律", "links": [
-      { "label": "联系我们", "href": "/contact/" },
-      { "label": "hello@gta6portradar.app", "href": "mailto:hello@gta6portradar.app" },
-      { "label": "隐私政策", "href": "/privacy/" },
-      { "label": "使用条款", "href": "/terms/" }
-    ] }
-  ],
+      "footerGroups": [
+        {
+          "title": "追踪榜",
+          "links": [
+            {
+              "label": "今日榜单",
+              "href": "/"
+            },
+            {
+              "label": "项目",
+              "href": "/projects/"
+            },
+            {
+              "label": "你的电脑能跑吗？",
+              "href": "/can-i-run-it/"
+            },
+            {
+              "label": "PC 发售时间",
+              "href": "/pc-release-date/"
+            }
+          ]
+        },
+        {
+          "title": "信任",
+          "links": [
+            {
+              "label": "核查方法",
+              "href": "/methodology/"
+            },
+            {
+              "label": "更新日志",
+              "href": "/changelog/"
+            },
+            {
+              "label": "关于",
+              "href": "/about/"
+            },
+            {
+              "label": "GTA 6 PC 移植版安全吗？",
+              "href": "/is-it-safe/"
+            }
+          ]
+        },
+        {
+          "title": "法律",
+          "links": [
+            {
+              "label": "联系我们",
+              "href": "/contact/"
+            },
+            {
+              "label": "hello@gta6portradar.app",
+              "href": "mailto:hello@gta6portradar.app"
+            },
+            {
+              "label": "隐私政策",
+              "href": "/privacy/"
+            },
+            {
+              "label": "使用条款",
+              "href": "/terms/"
+            }
+          ]
+        }
+      ],
       "routes": [
         {
           "path": "/",
@@ -127,26 +172,71 @@
       "label": "Deutsch",
       "ogLocale": "de_DE",
       "footerNote": "Unabhängige Tracking-Website. Keine Verbindung zu Rockstar Games oder Take-Two Interactive. Wir verfolgen den Fortschritt; Downloads gibt es hier nicht.",
-  "footerGroups": [
-    { "title": "Tracker", "links": [
-      { "label": "Heutiges Board", "href": "/" },
-      { "label": "Projekte", "href": "/projects/" },
-      { "label": "Schafft dein PC einen GTA-6-Port?", "href": "/can-i-run-it/" },
-      { "label": "PC-Release-Termin", "href": "/pc-release-date/" }
-    ] },
-    { "title": "Vertrauen", "links": [
-      { "label": "Methodik", "href": "/methodology/" },
-      { "label": "Änderungsprotokoll", "href": "/changelog/" },
-      { "label": "Über uns", "href": "/about/" },
-      { "label": "Ist der GTA-6-PC-Port sicher?", "href": "/is-it-safe/" }
-    ] },
-    { "title": "Rechtliches", "links": [
-      { "label": "Kontakt", "href": "/contact/" },
-      { "label": "hello@gta6portradar.app", "href": "mailto:hello@gta6portradar.app" },
-      { "label": "Datenschutz", "href": "/privacy/" },
-      { "label": "Nutzungsbedingungen", "href": "/terms/" }
-    ] }
-  ],
+      "footerGroups": [
+        {
+          "title": "Tracker",
+          "links": [
+            {
+              "label": "Heutiges Board",
+              "href": "/"
+            },
+            {
+              "label": "Projekte",
+              "href": "/projects/"
+            },
+            {
+              "label": "Schafft dein PC einen GTA-6-Port?",
+              "href": "/can-i-run-it/"
+            },
+            {
+              "label": "PC-Release-Termin",
+              "href": "/pc-release-date/"
+            }
+          ]
+        },
+        {
+          "title": "Vertrauen",
+          "links": [
+            {
+              "label": "Methodik",
+              "href": "/methodology/"
+            },
+            {
+              "label": "Änderungsprotokoll",
+              "href": "/changelog/"
+            },
+            {
+              "label": "Über uns",
+              "href": "/about/"
+            },
+            {
+              "label": "Ist der GTA-6-PC-Port sicher?",
+              "href": "/is-it-safe/"
+            }
+          ]
+        },
+        {
+          "title": "Rechtliches",
+          "links": [
+            {
+              "label": "Kontakt",
+              "href": "/contact/"
+            },
+            {
+              "label": "hello@gta6portradar.app",
+              "href": "mailto:hello@gta6portradar.app"
+            },
+            {
+              "label": "Datenschutz",
+              "href": "/privacy/"
+            },
+            {
+              "label": "Nutzungsbedingungen",
+              "href": "/terms/"
+            }
+          ]
+        }
+      ],
       "routes": [
         {
           "path": "/",
@@ -1414,6 +1504,10 @@
     "scriptUrl": "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e"
   },
   "analyticsTags": {
-    "cloudflare": "472a974322d24799967126ed99cfa785"
+    "cloudflare": "472a974322d24799967126ed99cfa785",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta6portradar.app"
+    }
   }
 }

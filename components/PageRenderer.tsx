@@ -258,7 +258,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter((value) => value !== ogLocale))];
   // Locale pages get the primary nav projected into their language; nothing
   // else about the composition contract changes per locale.
-  const renderConfig = locale ? { ...config, language: locale.code, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale), footerGroups: localeFooterGroups(locale), footerNote: localeFooterNote(locale) } : config;
+  const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale), footerGroups: localeFooterGroups(locale), footerNote: localeFooterNote(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // Ads, sign-in or checkout script, preview notice and skip link are not

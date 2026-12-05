@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -36,20 +36,9 @@ const LANG_ARIA: Record<string, string> = {
   zh: "切换到中文",
   de: "Auf Deutsch wechseln",
 };
-const LANG_SHORT: Record<string, string> = { en: "EN", zh: "中文", de: "DE" };
 
 function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }) {
   const locales = config.locales ?? [];
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const close = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
-  }, [open]);
   if (!locales.length) return null;
 
   const segments = (pathname || "/").split("/").filter(Boolean);
@@ -71,42 +60,27 @@ function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }
   ];
   const activeCode = active?.code ?? primaryLang;
 
+  // Always-visible links: a closed dropdown leaves the SSR body holding only
+  // the current language's name, so a visitor on /zh/ sees 「中文」 with no way
+  // back to English (QA owner-request replay, orq_rfcox381kk). Every language
+  // is a real link in the body; the current one is marked, not offered.
   return (
-    <details
-      ref={ref}
-      className="lang-menu"
-      open={open}
-      onClick={(event) => event.stopPropagation()}
-    >
-      <summary
-        aria-label={LANG_ARIA[activeCode] ?? `Language: ${activeCode}`}
-        aria-expanded={open}
-        onClick={(event) => {
-          event.preventDefault();
-          setOpen((value) => !value);
-        }}
-      >
-        {LANG_SHORT[activeCode] ?? activeCode.toUpperCase()}
-        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true" style={{ marginLeft: 5 }}>
-          <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </summary>
-      <ul>
-        {entries.map((entry) => (
-          <li key={entry.code}>
-            <a
-              href={entry.href}
-              hrefLang={entry.code}
-              lang={entry.code}
-              aria-current={entry.current ? "true" : undefined}
-              onClick={() => setOpen(false)}
-            >
+    <nav className="lang-menu" aria-label={LANG_ARIA[activeCode] ?? `Language: ${activeCode}`}>
+      {entries.map((entry, index) => (
+        <span key={entry.code} className="lang-entry">
+          {index > 0 ? <span className="lang-sep" aria-hidden="true">·</span> : null}
+          {entry.current ? (
+            <span aria-current="true" lang={entry.code}>
+              {entry.label}
+            </span>
+          ) : (
+            <a href={entry.href} hrefLang={entry.code} lang={entry.code}>
               {entry.label}
             </a>
-          </li>
-        ))}
-      </ul>
-    </details>
+          )}
+        </span>
+      ))}
+    </nav>
   );
 }
 
