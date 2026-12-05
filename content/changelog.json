@@ -1,8 +1,8 @@
 {
   "title": "GTA 6 PC Port News & Changelog | GTA 6 Port Radar",
-  "description": "A dated record of every change to the GTA 6 PC port board: projects added, rows expired or taken down, status changes and corrections, each with source.",
-  "h1": "GTA 6 PC Port Changelog",
-  "heroText": "The board tells you what is true now; this page is the dated record of how it got that way. Every change to the board — a project added, a row expired or taken down, a status moved, a correction published — becomes a dated entry with its public source attached. The first entry below is the latest check, shown exactly as the log renders it.",
+  "description": "The latest GTA 6 PC port news as a dated record: projects added, rows expired or taken down, status moves and corrections, each with its public source.",
+  "h1": "GTA 6 PC Port News & Changelog",
+  "heroText": "The board tells you what is true now; this page is where the latest GTA 6 PC port news lands — the dated record of how it got that way. Every confirmed change — a project added, a row expired or taken down, a status moved, a correction published — becomes a news entry with its public source attached. The first entry below is the latest check, shown exactly as the log renders it.",
   "ctas": [
     {
       "label": "Open the live board",
@@ -64,12 +64,16 @@
   ],
   "faq": [
     {
-      "question": "Is the date on an entry the moment the change happened?",
-      "answer": "It is the date of the check that confirmed it. The check runs once a day, so a change is dated on the day a person verified it — which can be later than the minute it actually happened. That gap is deliberate: the log would rather be honest about its granularity than claim real-time coverage it does not have."
+      "answer": "It is the date of the check that confirmed it. The check runs once a day, so a change is dated on the day a person verified it — which can be later than the minute it actually happened. That gap is deliberate: the log would rather be honest about its granularity than claim real-time coverage it does not have.",
+      "question": "Is the date on an entry the moment the change happened?"
     },
     {
-      "question": "What happens to an entry when its source link goes dead?",
-      "answer": "The entry stays. The log links public sources rather than rehosting them, so a notice or a post can disappear from the web while the entry remains — the dated record that the change happened, with the source that backed it named. A dead link under a date is itself a finding, and the date is what keeps the record usable either way."
+      "answer": "The entry stays. The log links public sources rather than rehosting them, so a notice or a post can disappear from the web while the entry remains — the dated record that the change happened, with the source that backed it named. A dead link under a date is itself a finding, and the date is what keeps the record usable either way.",
+      "question": "What happens to an entry when its source link goes dead?"
+    },
+    {
+      "answer": "Here, as the newest entry at the top of the log. A report only becomes news on this site once the day's check has confirmed it against a public source — until that check runs, it stays off the record as an unconfirmed claim. For the state behind the news, the board on the homepage shows every project's current status with its own check date.",
+      "question": "Where does the latest GTA 6 PC port news show up first?"
     }
   ]
 }
