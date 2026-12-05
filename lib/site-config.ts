@@ -49,6 +49,10 @@ export type SiteLocale = {
   label: string;
   ogLocale?: string;
   routes: LocaleRoute[];
+  /** Localized footer group titles; link labels and hrefs are projected
+   * through the locale's routes like the nav is. */
+  footerGroups?: { title: string; links: { label: string; href: string }[] }[];
+  footerNote?: string | null;
 };
 
 export type VisualSystem = {
@@ -441,4 +445,15 @@ export function localeNavGroups(locale: SiteLocale): { label: string; items: { l
 
 export function localeNavMore(locale: SiteLocale): { label: string; href: string }[] {
   return projectNav(locale, siteConfig.navMore ?? []);
+}
+
+/** The locale's footer groups: its own titles when it gives them (else the
+ * primary ones), every link projected into the locale like the nav. */
+export function localeFooterGroups(locale: SiteLocale): NonNullable<SiteConfig["footerGroups"]> {
+  const source = locale.footerGroups ?? siteConfig.footerGroups ?? [];
+  return source.map((group) => ({ title: group.title, links: projectNav(locale, group.links) }));
+}
+
+export function localeFooterNote(locale: SiteLocale): string | null | undefined {
+  return locale.footerNote !== undefined ? locale.footerNote : siteConfig.footerNote;
 }
