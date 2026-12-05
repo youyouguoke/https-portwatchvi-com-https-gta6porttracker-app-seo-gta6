@@ -11,7 +11,7 @@
     },
     {
       "label": "Prüfen, ob dein PC es ausführt",
-      "href": "/can-i-run-it/"
+      "href": "/de/can-i-run-it/"
     }
   ],
   "sections": [
@@ -47,7 +47,7 @@
     {
       "id": "announcement-day",
       "title": "Was sich an dem Tag ändert, an dem eine Ankündigung landet",
-      "body": "An dem Tag, an dem Rockstar selbst eine PC-Version nennt — eine datierte Stellungnahme auf den eigenen Kanälen — kippt diese Seite in einem Zug, und das Board ebenso. Die datierte Liste oben bekommt einen dritten Eintrag, zurückgeführt auf die Ankündigung und niemals auf einen Bericht darüber; die Antwort ganz oben hört auf, 'nicht angekündigt' zu sein, und wird das Datum, mit seiner Quelle einen Klick entfernt. Auf dem Live-Statusboard rückt die offizielle Statuszeile mit dem Link und Datum der Ankündigung nach oben, und die inoffiziellen Projekte darunter werden gegen eine neue Baseline neu eingeordnet: Eine offizielle PC-Version ändert, wofür ein inoffizieller Port überhaupt da ist.\n\nDie praktischen Fragen ändern sich ebenfalls. Ab diesem Tag gesellt sich zum 'Wann?' ein 'Läuft es auf meiner Maschine?' — und diese Antwort kann nur aus offiziellen Systemanforderungen kommen, die es noch nicht gibt. Der Build-Check der Seite unter [/can-i-run-it/](/can-i-run-it/) ist genau für diesen Moment gebaut: Er macht aus offiziellen Specs eine Antwort für deine konkrete Hardware an dem Tag ihrer Veröffentlichung, und er wartet auf eine offizielle Quelle statt einer gerüchteten — wie alles andere hier."
+      "body": "An dem Tag, an dem Rockstar selbst eine PC-Version nennt — eine datierte Stellungnahme auf den eigenen Kanälen — kippt diese Seite in einem Zug, und das Board ebenso. Die datierte Liste oben bekommt einen dritten Eintrag, zurückgeführt auf die Ankündigung und niemals auf einen Bericht darüber; die Antwort ganz oben hört auf, 'nicht angekündigt' zu sein, und wird das Datum, mit seiner Quelle einen Klick entfernt. Auf dem Live-Statusboard rückt die offizielle Statuszeile mit dem Link und Datum der Ankündigung nach oben, und die inoffiziellen Projekte darunter werden gegen eine neue Baseline neu eingeordnet: Eine offizielle PC-Version ändert, wofür ein inoffizieller Port überhaupt da ist.\n\nDie praktischen Fragen ändern sich ebenfalls. Ab diesem Tag gesellt sich zum 'Wann?' ein 'Läuft es auf meiner Maschine?' — und diese Antwort kann nur aus offiziellen Systemanforderungen kommen, die es noch nicht gibt. Der Build-Check der Seite unter [/can-i-run-it/](/de/can-i-run-it/) ist genau für diesen Moment gebaut: Er macht aus offiziellen Specs eine Antwort für deine konkrete Hardware an dem Tag ihrer Veröffentlichung, und er wartet auf eine offizielle Quelle statt einer gerüchteten — wie alles andere hier."
     },
     {
       "id": "official-vs-unofficial",
