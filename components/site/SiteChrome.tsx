@@ -9,10 +9,12 @@ import { FreshnessStrip } from "./FreshnessStrip";
 import { localeTag } from "@/lib/format";
 import { PageView } from "./PageView";
 
-/** Shared chrome. The header keeps one short row of links close to the brand
- * (the comp's arrangement), the freshness stamp on the tracker, the theme
- * control on the far right; the footer carries the trust groups and the
- * non-affiliation smallprint. */
+/** Shared chrome. Desktop: brand + freshness on row one, the nav full-width
+ * on row two — links, then the language dropdown and the theme pill right
+ * after the About item (owner orq_r16ksawgw4: light mode after the language
+ * switcher). Under 1200px the nav folds behind a Menu toggle, same in-drawer
+ * order. The footer carries the trust groups and the non-affiliation
+ * smallprint. */
 
 // The theme pre-paint used to render as an inline <script> at the top of
 // <header> (sets data-theme="light" from localStorage before first paint).
@@ -96,9 +98,12 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   // aria-current comes from the router's own pathname, so no page has to pass
   // its path down for the header to mark the current link.
   const pathname = usePathname() ?? currentPath ?? "";
-  // The phone header folds the nav labels behind a Menu toggle (QA
-  // chrome:nav: six labels cannot share one readable row at 375px). SSR and
-  // the first client render both start closed, so hydration never mismatches.
+  // Under 1200px the header folds the nav labels, the language dropdown and
+  // the theme pill behind a Menu toggle: the seven labels plus the two
+  // utility pills measure ~1050px, more than a 1024–1199 window can give
+  // them. The stylesheet's <=1199 block owns the folded layout.
+  // SSR and the first client render both start closed, so hydration never
+  // mismatches.
   const [menuOpen, setMenuOpen] = useState(false);
   // Until React owns the Menu toggle, the stamped pre-hydration fallback in
   // scripts/stamp-owner-analytics.mjs opens the same drawer on tap (a probe
@@ -109,9 +114,12 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
   }, []);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
   // orq_r1dxp62e1u: the language dropdown lives in the primary nav,
-  // immediately after the About item; every locale's projected nav keeps the
-  // same About position, so the dropdown follows it into each language's
-  // header. A nav without About still gets the dropdown at its end.
+  // immediately after the About item, and the theme pill follows it
+  // (orq_r16ksawgw4) inside one .bar-utils cluster that wraps as a unit —
+  // the Russian labels run ~130px longer, and a lone wrapped theme pill
+  // would strand on a second row. Every locale's projected nav keeps the
+  // same About position, so the cluster follows it into each language's
+  // header. A nav without About still gets it at its end.
   const aboutIndex = navItems.findIndex((item) => normalize(item.href) === "/about");
 
   return (
@@ -134,12 +142,13 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
           aria-label={t.primaryNav}
           onClick={(event) => {
             // A tap anywhere in the folded nav closes the drawer — except on
-            // the language dropdown's own summary: closing the drawer there
-            // would swallow the <details> toggle and strand the list inside
-            // the folded nav. Tapping a language entry still closes it (the
-            // link navigates).
+            // the language dropdown's own summary (closing there would swallow
+            // the <details> toggle and strand the list inside the folded nav)
+            // and the theme pill (a display flip should not shut the drawer the
+            // visitor just opened). Tapping a language entry still closes it
+            // (the link navigates).
             const el = event.target as Element | null;
-            if (el?.closest?.(".lang-drop summary")) return;
+            if (el?.closest?.(".lang-drop summary") || el?.closest?.(".theme-btn")) return;
             setMenuOpen(false);
           }}
         >
@@ -151,14 +160,26 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
               >
                 {item.label}
               </a>
-              {index === aboutIndex ? <LangMenu config={config} pathname={pathname} /> : null}
+              {index === aboutIndex ? (
+                // The cluster element keeps the two utility pills on one line
+                // beside the links and lets them wrap as a unit when a
+                // locale's labels run long.
+                <span className="bar-utils">
+                  <LangMenu config={config} pathname={pathname} />
+                  <ThemeToggle t={t} />
+                </span>
+              ) : null}
             </Fragment>
           ))}
-          {aboutIndex === -1 ? <LangMenu config={config} pathname={pathname} /> : null}
+          {aboutIndex === -1 ? (
+            <span className="bar-utils">
+              <LangMenu config={config} pathname={pathname} />
+              <ThemeToggle t={t} />
+            </span>
+          ) : null}
         </nav>
         <div className="bar-right">
           {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} locale={localeTag(pathname)} /> : null}
-          <ThemeToggle t={t} />
           <button
             type="button"
             className="menu-btn"

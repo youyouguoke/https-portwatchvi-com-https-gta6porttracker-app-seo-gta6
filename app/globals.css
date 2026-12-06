@@ -73,7 +73,7 @@ html[data-theme="light"] .btn-primary:active { background: color-mix(in srgb, va
 
 /* ---- base ---- */
 
-html { scroll-padding-top: 84px; color-scheme: dark; }
+html { scroll-padding-top: 124px; color-scheme: dark; } /* two-row desktop header ≈114px; phones drop to 72px in the drawer block */
 body { background: var(--background); color: var(--text); font-family: "Public Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; font-size: 17px; line-height: 1.6; margin: 0; }
 img { max-width: 100%; height: auto; }
 p { margin: 0 0 16px; }
@@ -90,10 +90,23 @@ p:last-child { margin-bottom: 0; }
 .bar-inner { display: flex; align-items: center; gap: 12px; padding-block: 10px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; padding: 4px 2px; }
 .brand img { width: 30px; height: 30px; display: block; }
-.bar nav { display: flex; gap: 4px; align-items: center; }
-.bar nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+/* Desktop: the nav is its own full-width row under the brand row — the seven
+   labels plus the two utility pills measure ~1050px, more than remains beside
+   the brand on any screen (the container caps at 1200px), so a fixed two-row
+   header keeps the same arrangement in every locale. It wraps, never
+   overflows, if a translation runs long. */
+/* NOTE: `.bar nav` would also match the nested nav.lang-menu (a <nav> inside
+   the header), so the row-level rules use `.bar-inner > nav` — the primary
+   nav only. `.bar nav a` etc. may stay loose: the dropdown list styles come
+   later in the sheet and win. */
+.bar-inner > nav { order: 3; width: 100%; display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; }
+.bar nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 13px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
 .bar nav a:hover { background: var(--surface-raised); }
 .bar nav a[aria-current="page"] { background: var(--surface-raised); color: var(--accent-text, var(--accent)); }
+/* The language and theme pills cluster apart from the flat nav links and
+   wrap as one unit, so the theme pill never strands alone on a second row
+   when a locale's labels run long (Russian measures ~130px wider). */
+.bar-utils { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; flex: none; }
 .bar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .bar .freshness { display: inline-flex; align-items: center; background: var(--surface-raised); border-radius: 999px; padding: 6px 8px 6px 14px; }
@@ -102,23 +115,50 @@ p:last-child { margin-bottom: 0; }
 .fresh-toggle:hover { color: #6ee7ac; }
 html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 
-.theme-btn { font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1.5px solid transparent; border-radius: 999px; padding: 8px 14px; min-height: 36px; cursor: pointer; transition: color 150ms ease, background-color 150ms ease; }
-.theme-btn:hover { color: var(--accent-text, var(--accent)); }
-.theme-btn:active { background: var(--surface); }
+/* Utility pill (owner orq_rq5xdn3slw): the language trigger and the theme
+   button share one recipe — the site's chip control language (raised fill,
+   real edge, full round) at the nav links' 44px height, so the header's
+   controls read as one family beside the flat nav links. */
+.theme-btn { font: inherit; font-size: 15px; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1.5px solid var(--control-edge); border-radius: 999px; padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.theme-btn:hover { color: var(--accent-text, var(--accent)); border-color: var(--control-edge-hover); }
+.theme-btn:active { background: var(--surface); border-color: var(--control-edge-hover); }
 .theme-btn svg { width: 16px; height: 16px; flex: none; }
 .theme-btn .theme-label { white-space: nowrap; }
 /* Phone-only: the six primary labels cannot share one readable row, so the
    nav lives behind this toggle. Hidden on every wider viewport. */
-.menu-btn { display: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1.5px solid transparent; border-radius: 999px; padding: 8px 12px; min-height: 36px; cursor: pointer; align-items: center; gap: 6px; transition: color 150ms ease, background-color 150ms ease; }
-.menu-btn:hover { color: var(--accent-text, var(--accent)); }
-.menu-btn:active { background: var(--surface); }
+.menu-btn { display: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--text); background: var(--surface-raised); border: 1.5px solid var(--control-edge); border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; align-items: center; gap: 8px; transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.menu-btn:hover { color: var(--accent-text, var(--accent)); border-color: var(--control-edge-hover); }
+.menu-btn:active { background: var(--surface); border-color: var(--control-edge-hover); }
 .menu-btn svg { width: 16px; height: 16px; flex: none; }
 .menu-btn .menu-label { white-space: nowrap; }
 
-@media (max-width: 900px) {
-  .bar nav { order: 2; margin-left: 4px; }
-  .bar-right { order: 3; margin-left: auto; width: auto; flex-wrap: nowrap; }
+/* Under 1200px the header folds to one row (brand + Menu) and the nav —
+   links, language dropdown, theme pill in that order (owner orq_r16ksawgw4) —
+   opens as a full-width drawer behind the toggle: the seven labels plus the
+   two pills need ~1050px, which a 1024–1199 window cannot give them. Freshness
+   keeps to desktop; the checked date also sits in the answer stamp. */
+@media (max-width: 1199px) {
+  html { scroll-padding-top: 72px; }
+  .bar-right { width: auto; flex-wrap: nowrap; }
   .bar .freshness { display: none; }
+  .menu-btn { display: inline-flex; }
+  .bar-inner > nav { display: none; flex-direction: column; align-items: stretch; padding-block: 2px 6px; }
+  .bar.nav-open .bar-inner > nav { display: flex; }
+  .bar nav a { display: flex; align-items: center; padding: 12px 10px; min-height: 44px; white-space: nowrap; }
+  /* In the drawer the cluster stacks: the language dropdown becomes a
+     full-width row and its list opens inline under the trigger — no floating
+     panel inside the folded nav — and the icon-only theme pill sits on its
+     own left-aligned row under it (owner orq_r16ksawgw4: theme after
+     language). */
+  .bar-utils { margin-left: 0; display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 2px; }
+  .lang-menu, .lang-drop { width: 100%; }
+  .lang-drop summary { display: flex; width: 100%; padding: 12px 10px; white-space: nowrap; }
+  .lang-chev { margin-left: auto; }
+  .lang-drop-list { position: static; min-width: 0; width: 100%; padding: 2px 0 4px; border: none; box-shadow: none; background: transparent; }
+  .lang-drop-list a { padding: 10px 10px 10px 24px; }
+  /* Icon-only theme pill inside the drawer (the aria-label and title carry
+     the name); left-aligned by the cluster's own flex-start. */
+  .theme-btn .theme-label { display: none; }
 }
 
 /* ---- answer (home first screen) ---- */
@@ -375,15 +415,9 @@ figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-
 /* Links inside running copy are underlined — distinguishable without colour. */
 p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* Short header rows on narrow phones so the first screen reaches the tool. */
+/* Narrow phones: the content grids restack. (The header's phone sizes live
+   in the <=430 header block below and the <=1199 drawer block above.) */
 @media (max-width: 430px) {
-  .bar-inner { padding-block: 8px; gap: 8px; }
-  .brand { font-size: 15px; gap: 8px; }
-  .brand img { width: 26px; height: 26px; }
-  .bar nav a { padding: 8px 9px; font-size: 14px; min-height: 40px; }
-  .freshness { font-size: 13px; padding: 4px 10px; min-height: 32px; }
-  .fresh-toggle { font-size: 13px; }
-  .theme-btn { font-size: 13px; padding: 6px 12px; min-height: 32px; }
   .detail-grid { grid-template-columns: 1fr; }
   .contact-grid, .answer-grid, .media-grid, .contact-prose, .contact-cards { grid-template-columns: minmax(0, 1fr); }
 }
@@ -408,33 +442,25 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .answer-body { max-width: 72ch; }
 .proseblock p { max-width: 72ch; }
 
-/* Phone: the header is one short row; the checked date sits in the answer stamp. */
+/* Phone: the header is one short row (brand + Menu; the drawer rules in the
+   <=1199 block carry the nav); the checked date sits in the answer stamp. */
 @media (max-width: 430px) {
   .bar-inner { flex-wrap: wrap; gap: 0 6px; padding-block: 8px; }
-  .brand { font-size: 13px; gap: 6px; white-space: nowrap; margin-right: auto; }
+  /* One auto margin (bar-right's) places the Menu toggle at the right edge;
+     a second one here would center it instead. On phones the logo stands for
+     the name — the link keeps its aria-label and the page h1 names the site
+     right below. */
+  .brand { font-size: 13px; gap: 6px; white-space: nowrap; }
   .brand img { width: 24px; height: 24px; }
-  /* Six nav labels (Tracker, Projects, Is it safe?, Can I Run It, PC release
-     date, Contact) cannot share one readable row at 375px, so the primary
-     nav lives behind the Menu toggle beside the theme button (QA
-     chrome:nav). On phones the logo stands for the name — the link keeps its
-     aria-label and the page h1 names the site right below. Opening the
-     toggle stacks the links full-width, each a 44px target. */
   .brand .brand-name { display: none; }
-  .bar-right { width: auto; margin-left: 0; order: 2; }
-  .bar .freshness { display: none; }
-  .theme-btn { padding: 8px 8px; font-size: 13px; }
-  .menu-btn { display: inline-flex; }
-  .bar nav { order: 3; width: 100%; margin-left: 0; display: none; flex-direction: column; align-items: stretch; padding-block: 2px 6px; }
-  .bar.nav-open nav { display: flex; }
-  .bar nav a { display: flex; align-items: center; padding: 12px 10px; font-size: 15px; min-height: 44px; white-space: nowrap; }
 }
 
 /* Narrowest phones: give the header back some of the container's side
    padding so the brand row (logo, theme toggle, Menu) stays one row. */
 @media (max-width: 380px) {
   .bar .container { padding-inline: 10px; }
-  .theme-btn { padding: 8px 6px; }
-  .menu-btn { padding: 8px 8px; }
+  .theme-btn { padding: 8px 12px; }
+  .menu-btn { padding: 8px 12px; }
 }
 .searchfield input { appearance: none; background: var(--surface-raised); color: var(--text); border: 1.5px solid var(--control-edge); border-radius: var(--radius); font: inherit; font-size: 16px; padding: 12px 16px; min-height: 48px; width: 100%; }
 .searchfield input::placeholder { color: var(--text-quiet); }
@@ -449,7 +475,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 .capability-actions { display: flex; flex-wrap: wrap; margin-top: 12px; }
 .capability-actions .btn-primary { min-width: 200px; }
 .search-note { width: 100%; margin: 6px 0 0; font-size: 13px; color: var(--text-quiet); text-align: left; }
-@media (max-width: 520px) { .capability-actions .btn-primary { width: 100%; } .theme-label { display: none; } }
+@media (max-width: 520px) { .capability-actions .btn-primary { width: 100%; } } /* theme label hides <=1199 in the drawer block */
 @media (max-width: 360px) { .brand .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 /* The answer detail (lede + one-line Q/A + what the community has built)
    sits under the tool, where it explains what the board just showed; the
@@ -628,29 +654,33 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 }
 
 /* Language dropdown (orq_r1dxp62e1u): a zero-JS <details> inside the primary
-   nav, right after About. The closed trigger reads like the nav link beside
-   it and names the current language; the list keeps every language's link in
-   the DOM while closed, with the current one marked. */
+   nav, right after About. The closed trigger is the utility pill — the same
+   recipe as the theme button (owner orq_rq5xdn3slw) — and names the current
+   language; the list keeps every language's link in the DOM while closed,
+   with the current one marked. */
 .lang-menu { display: inline-flex; align-items: center; }
 .lang-drop { position: relative; }
 .lang-drop summary {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--text);
   font-weight: 600;
   font-size: 15px;
-  padding: 10px 14px;
-  border-radius: 8px;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--control-edge);
+  border-radius: 999px;
+  padding: 8px 14px;
   min-height: 44px;
   cursor: pointer;
   list-style: none;
   user-select: none;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 .lang-drop summary::-webkit-details-marker { display: none; }
-.lang-drop summary:hover { background: var(--surface-raised); }
+.lang-drop summary:hover { color: var(--accent-text, var(--accent)); border-color: var(--control-edge-hover); }
 .lang-drop summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lang-drop[open] summary { background: var(--surface-raised); }
+.lang-drop[open] summary { color: var(--accent-text, var(--accent)); border-color: var(--control-edge-hover); }
 .lang-chev { width: 12px; height: 12px; flex: none; transition: transform 160ms ease; }
 .lang-drop[open] .lang-chev { transform: rotate(180deg); }
 .lang-drop-list {
@@ -692,21 +722,5 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
   margin-left: auto;
 }
 
-/* Phone drawer: the dropdown is a full-width row after About and its list
-   opens inline under the trigger — no floating panel inside the folded nav. */
-@media (max-width: 430px) {
-  .lang-menu,
-  .lang-drop { width: 100%; }
-  .lang-drop summary { display: flex; width: 100%; padding: 12px 10px; white-space: nowrap; }
-  .lang-chev { margin-left: auto; }
-  .lang-drop-list {
-    position: static;
-    min-width: 0;
-    width: 100%;
-    padding: 2px 0 4px;
-    border: none;
-    box-shadow: none;
-    background: transparent;
-  }
-  .lang-drop-list a { padding: 10px 10px 10px 24px; }
-}
+/* The drawer arrangement of this dropdown (full-width row, inline list under
+   the trigger) is part of the <=1199 header block near the top of the sheet. */
