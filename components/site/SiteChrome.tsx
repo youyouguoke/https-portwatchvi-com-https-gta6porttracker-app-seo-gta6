@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -35,6 +35,8 @@ const LANG_ARIA: Record<string, string> = {
   en: "Switch to English",
   zh: "切换到中文",
   de: "Auf Deutsch wechseln",
+  es: "Cambiar a español",
+  ru: "Переключиться на русский",
 };
 
 function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }) {
@@ -59,27 +61,33 @@ function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }
     }),
   ];
   const activeCode = active?.code ?? primaryLang;
+  const current = entries.find((entry) => entry.current) ?? entries[0];
 
-  // Always-visible links: a closed dropdown leaves the SSR body holding only
-  // the current language's name, so a visitor on /zh/ sees 「中文」 with no way
-  // back to English (QA owner-request replay, orq_rfcox381kk). Every language
-  // is a real link in the body; the current one is marked, not offered.
+  // A zero-JS <details> dropdown (owner request orq_r1dxp62e1u): the closed
+  // trigger names the language on screen, and the list stays in the SSR DOM
+  // while closed, so crawlers and QA's replay still find all five languages
+  // and a way back to English from any locale page. Native open/close works
+  // before hydration and inside the phone drawer; the current language is
+  // marked in the list, every entry a real link.
   return (
     <nav className="lang-menu" aria-label={LANG_ARIA[activeCode] ?? `Language: ${activeCode}`}>
-      {entries.map((entry, index) => (
-        <span key={entry.code} className="lang-entry">
-          {index > 0 ? <span className="lang-sep" aria-hidden="true">·</span> : null}
-          {entry.current ? (
-            <span aria-current="true" lang={entry.code}>
-              {entry.label}
-            </span>
-          ) : (
-            <a href={entry.href} hrefLang={entry.code} lang={entry.code}>
-              {entry.label}
-            </a>
-          )}
-        </span>
-      ))}
+      <details className="lang-drop">
+        <summary lang={activeCode}>
+          <span className="lang-trigger-label">{current.label}</span>
+          <svg className="lang-chev" aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M2.5 4.5l3.5 3.5 3.5-3.5" />
+          </svg>
+        </summary>
+        <ul className="lang-drop-list">
+          {entries.map((entry) => (
+            <li key={entry.code}>
+              <a href={entry.href} hrefLang={entry.code} lang={entry.code} aria-current={entry.current ? "true" : undefined}>
+                {entry.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </nav>
   );
 }
@@ -100,6 +108,11 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
     document.documentElement.setAttribute("data-nav-hydrated", "1");
   }, []);
   const navItems: { label: string; href: string }[] = config.nav.map((item) => ({ ...item }));
+  // orq_r1dxp62e1u: the language dropdown lives in the primary nav,
+  // immediately after the About item; every locale's projected nav keeps the
+  // same About position, so the dropdown follows it into each language's
+  // header. A nav without About still gets the dropdown at its end.
+  const aboutIndex = navItems.findIndex((item) => normalize(item.href) === "/about");
 
   return (
     <header className={menuOpen ? "bar nav-open" : "bar"}>
@@ -116,20 +129,35 @@ export function SiteHeader({ config, currentPath, t, lastCheckedAt }: SiteHeader
           />
           <span className="brand-name">{config.brandName}</span>
         </a>
-        <nav id="primary-nav" aria-label={t.primaryNav} onClick={() => setMenuOpen(false)}>
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              aria-current={normalize(pathname) === normalize(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
+        <nav
+          id="primary-nav"
+          aria-label={t.primaryNav}
+          onClick={(event) => {
+            // A tap anywhere in the folded nav closes the drawer — except on
+            // the language dropdown's own summary: closing the drawer there
+            // would swallow the <details> toggle and strand the list inside
+            // the folded nav. Tapping a language entry still closes it (the
+            // link navigates).
+            const el = event.target as Element | null;
+            if (el?.closest?.(".lang-drop summary")) return;
+            setMenuOpen(false);
+          }}
+        >
+          {navItems.map((item, index) => (
+            <Fragment key={item.href}>
+              <a
+                href={item.href}
+                aria-current={normalize(pathname) === normalize(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+              {index === aboutIndex ? <LangMenu config={config} pathname={pathname} /> : null}
+            </Fragment>
           ))}
+          {aboutIndex === -1 ? <LangMenu config={config} pathname={pathname} /> : null}
         </nav>
         <div className="bar-right">
           {lastCheckedAt ? <FreshnessStrip lastCheckedAt={lastCheckedAt} t={t} locale={localeTag(pathname)} /> : null}
-          <LangMenu config={config} pathname={pathname} />
           <ThemeToggle t={t} />
           <button
             type="button"

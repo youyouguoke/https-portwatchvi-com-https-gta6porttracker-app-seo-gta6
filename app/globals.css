@@ -627,9 +627,86 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
   .tablebox { margin-top: 12px; }
 }
 
-.lang-menu { display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: var(--text-quiet); }
-.lang-menu a { color: var(--text-quiet); padding: 6px 4px; text-decoration: none; }
-.lang-menu a:hover { color: var(--text); }
-.lang-menu a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.lang-menu [aria-current="true"] { color: var(--accent); padding: 6px 4px; }
-.lang-sep { padding: 0 2px; }
+/* Language dropdown (orq_r1dxp62e1u): a zero-JS <details> inside the primary
+   nav, right after About. The closed trigger reads like the nav link beside
+   it and names the current language; the list keeps every language's link in
+   the DOM while closed, with the current one marked. */
+.lang-menu { display: inline-flex; align-items: center; }
+.lang-drop { position: relative; }
+.lang-drop summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.lang-drop summary::-webkit-details-marker { display: none; }
+.lang-drop summary:hover { background: var(--surface-raised); }
+.lang-drop summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-drop[open] summary { background: var(--surface-raised); }
+.lang-chev { width: 12px; height: 12px; flex: none; transition: transform 160ms ease; }
+.lang-drop[open] .lang-chev { transform: rotate(180deg); }
+.lang-drop-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 70;
+  min-width: 172px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--control-edge);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+.lang-drop-list a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-quiet);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lang-drop-list a:hover { color: var(--text); background: var(--surface-raised); }
+.lang-drop-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-drop-list a[aria-current="true"] { color: var(--accent-text, var(--accent)); }
+.lang-drop-list a[aria-current="true"]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: auto;
+}
+
+/* Phone drawer: the dropdown is a full-width row after About and its list
+   opens inline under the trigger — no floating panel inside the folded nav. */
+@media (max-width: 430px) {
+  .lang-menu,
+  .lang-drop { width: 100%; }
+  .lang-drop summary { display: flex; width: 100%; padding: 12px 10px; white-space: nowrap; }
+  .lang-chev { margin-left: auto; }
+  .lang-drop-list {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding: 2px 0 4px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .lang-drop-list a { padding: 10px 10px 10px 24px; }
+}
