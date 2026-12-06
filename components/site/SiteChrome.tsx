@@ -81,7 +81,7 @@ function LangMenu({ config, pathname }: { config: SiteConfig; pathname: string }
         <ul className="lang-drop-list">
           {entries.map((entry) => (
             <li key={entry.code}>
-              <a href={entry.href} hrefLang={entry.code} lang={entry.code} aria-current={entry.current ? "true" : undefined}>
+              <a href={entry.href} hrefLang={entry.code} lang={entry.code} aria-current={entry.current ? "page" : undefined}>
                 {entry.label}
               </a>
             </li>
