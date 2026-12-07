@@ -356,11 +356,17 @@ export function hreflangAlternates(path: string): HreflangAlternate[] {
   });
   if (!translated.length) return [];
   const primaryHref = absoluteSiteUrl(primary.canonical || primary.path);
-  return [
+  const entries: HreflangAlternate[] = [
     { hrefLang: siteConfig.language || "en", href: primaryHref },
     ...translated.map((entry) => ({ hrefLang: entry.code, href: absoluteSiteUrl(localePublicPath(entry.code, entry.path)) })),
-    { hrefLang: "x-default", href: primaryHref },
   ];
+  // The page's own language leads its cluster. Hreflang order is
+  // semantically irrelevant to crawlers, but every other signal this page
+  // carries (html lang, canonical, og:locale) names its own language, so a
+  // reader that takes the first alternate as the page's language reads it
+  // right too instead of reading a /zh/ page as the site's primary language.
+  entries.sort((a, b) => Number(b.hrefLang === own?.code) - Number(a.hrefLang === own?.code));
+  return [...entries, { hrefLang: "x-default", href: primaryHref }];
 }
 
 // A locale chosen for one market names its own og:locale (pt_BR for Brazil) in

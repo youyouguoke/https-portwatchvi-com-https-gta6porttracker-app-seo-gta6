@@ -171,6 +171,10 @@ export function BoardTool({
     if (q) {
       setQuery(q);
       setAppliedQuery(q);
+      // The box is uncontrolled (see the input below), so React never
+      // rewrites its value — that is what makes a fill before hydration
+      // survive. A URL carrying ?q= must show that query in the box too.
+      if (inputRef.current && inputRef.current.value !== q) inputRef.current.value = q;
     }
     if (ev && ev !== "all") setEvidence(ev);
     if (project) setDetailKey(project);
@@ -402,6 +406,7 @@ export function BoardTool({
 
   function clearAll() {
     setQuery("");
+    if (inputRef.current) inputRef.current.value = "";
     setRunNonce((n) => n + 1);
     emptyPressesRef.current = 0;
     applyQuery("", "clear");
@@ -493,7 +498,7 @@ export function BoardTool({
             aria-label={t.searchLabel}
             placeholder={t.searchPlaceholder}
             maxLength={200}
-            value={query}
+            defaultValue=""
             onChange={onSearchChange}
             aria-invalid={searchedEmpty && !appliedQuery ? true : undefined}
           />
