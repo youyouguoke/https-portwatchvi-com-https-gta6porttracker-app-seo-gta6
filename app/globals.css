@@ -724,3 +724,18 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 
 /* The drawer arrangement of this dropdown (full-width row, inline list under
    the trigger) is part of the <=1199 header block near the top of the sheet. */
+
+/* /gpu-database/ — the record and tier tables inside the reading column.
+   The same tokens as the board; the wrap lets the table keep its columns on
+   phones instead of being crushed. */
+.legal-body .gpu-table-wrap { overflow-x: auto; margin-top: 20px; }
+.legal-body .gpu-db { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13.5px; }
+.legal-body .gpu-db caption { caption-side: top; text-align: left; font-size: 13px; color: var(--text-quiet); padding-bottom: 10px; }
+.legal-body .gpu-db th { text-align: left; font-size: 12.5px; color: var(--text-quiet); padding: 6px 12px 6px 0; border-bottom: 2px solid var(--control-edge); white-space: nowrap; vertical-align: bottom; }
+.legal-body .gpu-db td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+.legal-body .gpu-db td.fps { font-variant-numeric: tabular-nums; }
+.legal-body .gpu-db a { font-weight: 600; }
+.legal-body .gpu-db td .stamp { margin-right: 6px; margin-bottom: 4px; }
+.gpu-card { display: block; font-weight: 700; }
+.gpu-tier { display: block; font-size: 12px; color: var(--text-quiet); }
+.gpu-build { display: block; font-size: 12px; color: var(--text-quiet); }

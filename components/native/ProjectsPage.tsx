@@ -82,6 +82,11 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 {t.safetyGuideLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/gpu-database/">
+                {t.gpuDatabaseLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

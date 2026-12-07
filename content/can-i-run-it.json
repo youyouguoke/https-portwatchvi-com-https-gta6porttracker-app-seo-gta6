@@ -71,7 +71,7 @@
     {
       "id": "reading-the-hardware-column",
       "title": "How to read the board's hardware column",
-      "body": "On the board, the hardware column answers one question: what machine was this figure reported on? 'Reported on' means exactly that — the machine named in the source, carried with its check date — not a class verdict about a GPU model and not a recommendation to buy one. Two rows can name the same card and carry different figures, because the build, the test scene and the day can all differ. That is why the column exists: so like is compared with like.",
+      "body": "On the board, the hardware column answers one question: what machine was this figure reported on? 'Reported on' means exactly that — the machine named in the source, carried with its check date — not a class verdict about a GPU model and not a recommendation to buy one. Two rows can name the same card and carry different figures, because the build, the test scene and the day can all differ. That is why the column exists: so like is compared with like. When you want every collected record for a card — not just the one row that answers your machine — [the GPU benchmark database](/gpu-database/) lists them card by card.",
       "items": [
         {
           "title": "'Reported on' is provenance, not performance",

@@ -88,6 +88,11 @@ export default function IsItSafePage({ route, content, config }: NativeRouteProp
                 {t.pcReleaseDateLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/gpu-database/">
+                {t.gpuDatabaseLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

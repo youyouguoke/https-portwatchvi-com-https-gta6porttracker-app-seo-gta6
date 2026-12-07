@@ -1,0 +1,108 @@
+{
+  "title": "GTA 6 GPU Benchmark Database: Test Records by Graphics Card",
+  "description": "Verified GTA 6 PC port test records by graphics card: frame rates, resolutions and settings, grouped by GPU tier, each with a source and check date.",
+  "h1": "GTA 6 GPU Benchmark Database — Port Test Records by Graphics Card",
+  "heroText": "Every GTA 6 PC port test record the daily check has collected, grouped by graphics card model so you can scan straight to the one you own. Each row is self-sufficient: frame rate with the resolution, test scenario and stability it came from, the evidence level, a clickable link to the original report, and the date the daily check last confirmed it. Where a record can't be verified, the row says so plainly — an unknown is recorded as an unknown, never dressed up as a result.",
+  "ctas": [
+    {
+      "label": "Run the can-it-run-it self-check",
+      "href": "/can-i-run-it/",
+      "primary": true
+    },
+    {
+      "label": "Submit a test record",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-record-table",
+      "title": "One row per test record, grouped by graphics card",
+      "body": "The table holds one entry per collected test, grouped by graphics card model so you can jump from tier to card to record without opening anything. Every row answers the same five questions: how fast, at what resolution, in which scenario, how stable, and how well-proven. Where a public report doesn't fill a field, the row records it as unknown rather than guessing — the same rule every page of the site is held to.",
+      "items": [
+        {
+          "title": "Frame rate with its context",
+          "body": "A frame rate never appears bare on this page. Each one is shown together with the resolution, the test scenario and the stability the report gave it, because the same number describes a different machine depending on all three. A row scoped to a specific rig describes that rig — not yours."
+        },
+        {
+          "title": "Evidence level and clickable source",
+          "body": "Every row carries the same four-level evidence ladder the whole site is graded on, defined on the [methodology page](/methodology/) — from material we can open and re-check, down to community reports carried as claims. Next to it sits a link to the original report, so you can read the source yourself instead of taking the row's word."
+        },
+        {
+          "title": "Check date",
+          "body": "Each row shows the date the daily check last confirmed it, so freshness sits on the row instead of being implied. A record with no confirmable date is labelled as such."
+        }
+      ]
+    },
+    {
+      "id": "tier-conclusions",
+      "title": "Which GPU tiers the port currently runs on",
+      "body": "The tier table condenses the records into one verdict per class of hardware: whether the port currently runs on entry-level, mainstream and high-end GPUs. It is stated as far as the records support it and no further — where there are not enough verified records to say, the verdict says exactly that, because an honest \"unknown\" is worth more than a confident guess.",
+      "items": [
+        {
+          "title": "The three verdicts",
+          "body": "Entry-level, mainstream and high-end each get a row, and each row is only as strong as the verified records behind it. A tier with no current evidence says so, rather than inheriting a conclusion from an older record."
+        },
+        {
+          "title": "Outdated records stay, marked",
+          "body": "When a newer record supersedes an older one — after a driver change, a new build or new settings — the old record is not deleted. It is marked outdated and kept, so you can see the trail rather than just the latest word. Nothing that happened to the evidence gets quietly erased."
+        }
+      ]
+    },
+    {
+      "id": "drivers-and-settings",
+      "title": "Why two records for the same card can disagree",
+      "body": "The same GPU can produce different results on different days, and the collected records say why: driver versions and in-game or experimental settings change playability in ways the records document. This page only reports what public test reports actually show — every driver or settings claim in the table points to the report it came from, and nothing is stated here without one.",
+      "items": [
+        {
+          "title": "Driver versions",
+          "body": "Where a report ties a result to a specific driver version, the row carries that version with it — a frame rate reported on one driver does not automatically describe the same card on another."
+        },
+        {
+          "title": "In-game and experimental settings",
+          "body": "Unofficial ports often expose settings that change stability as much as speed. When a report attributes a result to particular settings, the row records them, so the comparison between rows stays honest."
+        }
+      ]
+    },
+    {
+      "id": "submit-a-record",
+      "title": "Add your own test record",
+      "body": "The database grows the way everything on the site does: from public, checkable evidence. If you have run a GTA 6 PC port on your machine, [send your record through the contact page](/contact/) — the same door used for corrections. Records are reviewed the same day, and one that qualifies joins the table with its source and check date.",
+      "items": [
+        {
+          "title": "What a record needs",
+          "body": "Six fields: your hardware (graphics card and the rest of the rig), your driver version, the settings you ran, the test scenario, the frame rate you observed, and a link to where you published the result — a post, a video, a thread. A record without a linkable origin can't be checked, so it can't be included."
+        },
+        {
+          "title": "What qualifies as verifiable",
+          "body": "The record must be public and linkable: someone reading the row should be able to follow the source and see the result themselves. That is the same bar every entry on this page already meets, and it is what keeps the table auditable instead of anecdotal."
+        }
+      ]
+    },
+    {
+      "id": "how-this-relates",
+      "title": "How this page relates to the self-check guide",
+      "body": "This database and [Can Your PC Run a GTA 6 Port?](/can-i-run-it/) answer two halves of the same question. That page walks you through estimating whether your machine can run the port; this page shows the actual collected test records that such an estimate rests on. Use the guide to reason about your own PC, and this table to see the raw evidence underneath.",
+      "items": [
+        {
+          "title": "Where to go next",
+          "body": "The project statuses these tests come from are tracked on the [full projects list](/projects/). If your next question is whether downloading a port is worth the risk, [Is the GTA 6 PC port safe? What the evidence shows](/is-it-safe/) collects the fake-download and malware evidence in one place."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an official Rockstar benchmark?",
+      "answer": "No. Every record here concerns unofficial PC ports, and this page has no connection to, sponsorship from or endorsement by Rockstar Games or Take-Two. The rows are collected and graded from public test reports — nothing more, and nothing official is implied."
+    },
+    {
+      "question": "Why isn't there a single GPU ranking?",
+      "answer": "Because a leaderboard would hide exactly what the records exist to show. A frame rate only means something next to its resolution, scenario, driver version and settings — collapse those into one ranked list and the results become misleading. The grouping by card model, with context on every row, is the honest form of the same question."
+    },
+    {
+      "question": "Does any row link to a download?",
+      "answer": "No. Rows link to test reports and public evidence only. The site never hosts or links game files, executables, mirrors or magnet links — its job is verifying port claims, not distributing anything, and any file offered as a \"GTA 6 PC download\" is precisely the kind of claim this database exists to check."
+    }
+  ]
+}

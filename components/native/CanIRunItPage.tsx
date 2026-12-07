@@ -88,6 +88,11 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
                 {t.pcReleaseDateLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/gpu-database/">
+                {t.gpuDatabaseLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

@@ -872,6 +872,17 @@
       "navLabel": "About",
       "lastModified": "2026-11-28",
       "canonical": "/about/"
+    },
+    {
+      "path": "/gpu-database/",
+      "contentKey": "gpu-database",
+      "role": "directory",
+      "title": "GTA 6 GPU Benchmark Database: Test Records by Graphics Card",
+      "description": "Verified GTA 6 PC port test records by graphics card: frame rates, resolutions and settings, grouped by GPU tier, each with a source and check date.",
+      "index": true,
+      "navLabel": "GPU Database",
+      "lastModified": "2026-12-07",
+      "canonical": "/gpu-database/"
     }
   ],
   "nav": [
@@ -890,6 +901,10 @@
     {
       "label": "Can I Run It",
       "href": "/can-i-run-it/"
+    },
+    {
+      "label": "GPU Database",
+      "href": "/gpu-database/"
     },
     {
       "label": "PC release date",
@@ -1787,6 +1802,10 @@
         {
           "label": "Projects",
           "href": "/projects/"
+        },
+        {
+          "label": "GPU benchmark database",
+          "href": "/gpu-database/"
         },
         {
           "label": "Can your PC run a GTA 6 port?",

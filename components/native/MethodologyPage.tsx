@@ -85,6 +85,11 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                 {t.aboutLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/gpu-database/">
+                {t.gpuDatabaseLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

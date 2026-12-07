@@ -15,6 +15,7 @@ import PcReleaseDatePage from "./PcReleaseDatePage";
 import CanIRunItPage from "./CanIRunItPage";
 import ChangelogPage from "./ChangelogPage";
 import AboutPage from "./AboutPage";
+import GpuDatabasePage from "./GpuDatabasePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,4 +39,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
   "/about/": AboutPage,
+  "/gpu-database/": GpuDatabasePage,
 };
