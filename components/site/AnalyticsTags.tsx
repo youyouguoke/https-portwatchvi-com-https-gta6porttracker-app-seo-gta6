@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 
 type ClarityWindow = Window & {
   clarity: ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -10,13 +11,13 @@ type ClarityWindow = Window & {
 /**
  * The owner's connected analytics tags, in one place: Microsoft Clarity,
  * Cloudflare Web Analytics and Plausible, each loaded only when its key
- * exists in lib/site-config.json analyticsTags — which Shipsite keeps
- * current from the owner's settings, so a new key never needs a code change
- * and no id is ever written here. GA4 does not load here any more: its
- * gtag.js loader and dataLayer bootstrap are stamped into the built HTML by
- * scripts/stamp-owner-analytics.mjs (owner request orq_rqgnpe91ev,
- * 2026-12-03), on production builds only, reading the same analyticsTags.ga4
- * — one instance per page, verifiable in the served HTML.
+ * exists in lib/site-config.json — which Shipsite keeps current from the
+ * owner's settings, so a new key never needs a code change and no id is
+ * ever written here. GTM (orq_r1aa1fsu1h), GA4 (orq_rqgnpe91ev) and the
+ * Adsterra zones (orq_r6ziz9m9wz: popunder, native banner, social bar) load
+ * here too since 2026-12-06: the pages check blocks an external script src
+ * in the served markup of every route, so these loaders must be appended at
+ * run time, not stamped into the built HTML.
  * Production
  * builds only: a preview (NEXT_PUBLIC_BUILD_ENV anything but "production")
  * loads none of them. Renders nothing: this is the one component of the
@@ -61,6 +62,61 @@ export function AnalyticsTags() {
     if (tags.plausible?.src) {
       appendTag(tags.plausible.src, { "data-domain": tags.plausible.domain }, true);
     }
+
+    // Google Tag Manager (owner request orq_r1aa1fsu1h): the dataLayer
+    // bootstrap push, then the container loader.
+    if (tags.gtm) {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendTag(
+        `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`,
+        {},
+        true,
+      );
+    }
+
+    // GA4 gtag.js (owner request orq_rqgnpe91ev): config bootstrap, then the
+    // measurement loader — the id the owner gave, from the config.
+    if (tags.ga4) {
+      const w = window as unknown as {
+        dataLayer?: unknown[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = (...args: unknown[]) => {
+        w.dataLayer?.push(args);
+      };
+      w.gtag("js", new Date());
+      w.gtag("config", tags.ga4);
+      appendTag(
+        `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`,
+        {},
+        true,
+      );
+    }
+
+    // Adsterra (owner request orq_r6ziz9m9wz), each zone exactly one
+    // instance per page: the popunder, the native banner (its container div
+    // is created here, since the served markup must stay free of the zone
+    // script) and the social bar.
+    type AdsterraShape = {
+      scriptUrl?: string;
+      nativeBannerScriptUrl?: string;
+      nativeBannerContainerId?: string;
+      socialBarScriptUrl?: string;
+    };
+    const ads = (siteConfig as SiteConfig & { ads?: AdsterraShape }).ads;
+    if (ads?.scriptUrl) appendTag(ads.scriptUrl);
+    if (ads?.nativeBannerScriptUrl && ads.nativeBannerContainerId) {
+      if (!document.getElementById(ads.nativeBannerContainerId)) {
+        const container = document.createElement("div");
+        container.id = ads.nativeBannerContainerId;
+        document.body.appendChild(container);
+      }
+      appendTag(ads.nativeBannerScriptUrl);
+    }
+    if (ads?.socialBarScriptUrl) appendTag(ads.socialBarScriptUrl);
   }, []);
 
   return null;

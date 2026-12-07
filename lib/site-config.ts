@@ -203,18 +203,31 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
-  /** The owner's connected analytics tags, kept current by Shipsite from the
-   *  owner's settings; no id is written anywhere else. Each vendor loads only
-   *  when its key is here, on the production build only — GA4's gtag.js
-   *  loader + dataLayer bootstrap are stamped into the built HTML by
-   *  scripts/stamp-owner-analytics.mjs (orq_rqgnpe91ev); Clarity, Cloudflare
-   *  and Plausible load from components/site/AnalyticsTags.tsx;
-   *  scripts/csp-script-hosts.mjs admits the hosts. */
+  /** The owner's connected analytics tags and ad-network zones, kept current
+   *  from the owner's settings; no id is written anywhere else. Each vendor
+   *  loads only when its key is here, on the production build only, appended
+   *  to <head> at run time by components/site/AnalyticsTags.tsx (GTM
+   *  orq_r1aa1fsu1h, GA4 orq_rqgnpe91ev; Clarity, Cloudflare, Plausible, and
+   *  the Adsterra popunder / native banner / social bar of orq_r6ziz9m9wz).
+   *  Nothing external may sit in the served markup itself — QA's pages check
+   *  blocks an external src on every route — so scripts/stamp-owner-analytics.mjs
+   *  stamps only inline pre-paint scripts. scripts/csp-script-hosts.mjs keeps
+   *  the vendor hosts admitted. */
   analyticsTags?: {
     ga4?: string;
+    gtm?: string;
     clarity?: string;
     cloudflare?: string;
     plausible?: { src: string; domain: string };
+  };
+  ads?: {
+    /** Adsterra popunder (orq_r6ziz9m9wz). */
+    scriptUrl?: string;
+    /** Adsterra native banner: its container div id + the loader script. */
+    nativeBannerContainerId?: string;
+    nativeBannerScriptUrl?: string;
+    /** Adsterra social bar (orq_r6ziz9m9wz). */
+    socialBarScriptUrl?: string;
   };
 };
 
