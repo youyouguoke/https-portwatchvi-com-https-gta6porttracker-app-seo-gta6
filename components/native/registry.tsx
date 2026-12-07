@@ -13,6 +13,7 @@ import ProjectsPage from "./ProjectsPage";
 import IsItSafePage from "./IsItSafePage";
 import PcReleaseDatePage from "./PcReleaseDatePage";
 import CanIRunItPage from "./CanIRunItPage";
+import PerformancePage from "./PerformancePage";
 import ChangelogPage from "./ChangelogPage";
 import AboutPage from "./AboutPage";
 
@@ -37,5 +38,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/is-it-safe/": IsItSafePage,
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
+  "/performance/": PerformancePage,
   "/about/": AboutPage,
 };

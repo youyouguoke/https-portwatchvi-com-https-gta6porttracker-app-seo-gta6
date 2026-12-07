@@ -27,7 +27,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-29 · Privacy/compliance decision: contact messages and analytics events store only a salted SHA-256 hash of the request address in `visitor` (worker.mjs visitorKey), never the raw IP; migrations/0002 replaced pre-hardening ra — why: The production compliance check flagged personal-data exposure; privacy.json's 'Contact form messages' section promises no IP storage — the code must keep matching that wording in every later change. (from run_62bfde48-6f5)
 
 ## Open issues
-_(none yet)_
+- 2026-12-07 · QA keeps finding: route-12:no cjk characters:1 visible text(s) in a script a "en" page does not use (5 CJK character(s)), the first "移植追踪器 —" "GTA 6 PC 移植追踪器 — Port Radar" (the page title). Write each in the page's langu — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_d001e769-6a4-infra-qa)
 
 ## Lessons
 - 2026-12-06 · run_qa_checks (model-free) reports two raw lines that QA's agent adjudicates in a full round, so they look like new failures after a repair: (1) pages "no external dependencies" on every route is the self-containment mea — why: Both lines reappeared as run_qa_checks "failed" after a header-only repair and cost a diagnosis round; the start version's QA report shows the first overridden as clean and the second as inherited, so a later run must not re-fix, remove the ad/analytics stamps (from run_16ace819-40a)

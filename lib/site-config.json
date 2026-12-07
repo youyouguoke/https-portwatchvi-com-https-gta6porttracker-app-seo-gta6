@@ -872,6 +872,17 @@
       "navLabel": "About",
       "lastModified": "2026-11-28",
       "canonical": "/about/"
+    },
+    {
+      "path": "/performance/",
+      "contentKey": "performance",
+      "role": "guide",
+      "title": "GTA 6 PC Port Performance: Settings & Low FPS Fixes",
+      "description": "Improve GTA 6 PC port performance: graphics settings, driver and system fixes for low FPS, and which stutter no setting can fix.",
+      "index": true,
+      "navLabel": "Performance guide",
+      "lastModified": "2026-12-07",
+      "canonical": "/performance/"
     }
   ],
   "nav": [
@@ -1795,6 +1806,10 @@
         {
           "label": "When is GTA 6 coming to PC?",
           "href": "/pc-release-date/"
+        },
+        {
+          "label": "GTA 6 PC port performance guide",
+          "href": "/performance/"
         }
       ]
     },

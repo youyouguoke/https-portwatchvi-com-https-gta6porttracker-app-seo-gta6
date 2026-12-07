@@ -85,6 +85,11 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                 {t.aboutLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/performance/">
+                {t.performanceGuideLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>

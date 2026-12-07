@@ -89,6 +89,11 @@ export default function PcReleaseDatePage({ route, content, config }: NativeRout
                 {t.safetyGuideLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/performance/">
+                {t.performanceGuideLink}
+              </a>
+            </p>
           </article>
         </div>
       </main>
