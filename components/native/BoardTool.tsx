@@ -99,7 +99,14 @@ export function BoardTool({
   const [detailKey, setDetailKey] = useState<string | null>(null);
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [copied, setCopied] = useState<Copied>(null);
-  const [state, setState] = useState<BoardState>("idle");
+  // "success" from the first render, not "idle": the board's first paint is
+  // its published result (all 8 rows, "8 of 8 projects shown"), so the served
+  // HTML carries a terminal state. A read before React hydrates — or a visit
+  // where hydration is slow — measured data-state="idle", which the probe
+  // treats as non-terminal with no progress bar, and reported the board as
+  // "core tool output could not be measured". Success here matches what the
+  // first effect would set anyway, so hydration never flips the value.
+  const [state, setState] = useState<BoardState>("success");
   const [runNonce, setRunNonce] = useState(0);
   // The board's first paint is its published state: the designed row set
   // ships in the server-rendered initial HTML (QA run_20e1714b blocked a

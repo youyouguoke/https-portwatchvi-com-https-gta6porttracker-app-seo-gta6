@@ -27,6 +27,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-11-29 · Privacy/compliance decision: contact messages and analytics events store only a salted SHA-256 hash of the request address in `visitor` (worker.mjs visitorKey), never the raw IP; migrations/0002 replaced pre-hardening ra — why: The production compliance check flagged personal-data exposure; privacy.json's 'Contact form messages' section promises no IP storage — the code must keep matching that wording in every later change. (from run_62bfde48-6f5)
 
 ## Open issues
+- 2026-12-07 · QA keeps finding: route-1:jtbd-e2e-failed:dataset-query:board-search:core tool output could not be measured — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_649e3c03-1eb-infra-qa)
 - 2026-12-07 · QA keeps finding: route-1:no external dependencies — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_936cefc1-3c7-infra-qa)
 
 ## Lessons
