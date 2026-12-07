@@ -1,11 +1,10 @@
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { ns } from "@/lib/native-i18n";
 import { formatDay } from "@/lib/format";
-import { absoluteSiteUrl } from "@/lib/site-config";
 import { benchmarksWithContext, dataAsOf, gpus, projects } from "@/lib/tracker-data";
-import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui";
+import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui.tsx";
 
 /** GPU database index (PRD §6): the GPU models named in published port test
  * records, every record with its conditions and evidence. Records, never a
@@ -28,14 +27,10 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
       <main id="main">
         <div className="container page-root">
           <Breadcrumb items={crumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs, absoluteSiteUrl("/").replace(/\/$/, ""))) }}
-          />
 
           <section aria-labelledby="gpu-db-h1">
             <h1 id="gpu-db-h1">{content.h1}</h1>
-            <p className="lede">{content.heroText}</p>
+            <p className="lede">{renderCopy(content.heroText)}</p>
           </section>
 
           <DetailSection id="gpu-directory" title="GPU directory">
@@ -150,4 +145,22 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

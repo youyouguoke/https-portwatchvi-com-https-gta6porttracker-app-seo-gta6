@@ -1,10 +1,9 @@
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
-import { absoluteSiteUrl } from "@/lib/site-config";
 import { benchmarksWithContext, gpus } from "@/lib/tracker-data";
-import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui";
+import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui.tsx";
 
 /** GPU detail (PRD §6.3): one card per GPU model with every published record
  * that names it. Comparison is allowed only under identical conditions; since
@@ -31,14 +30,10 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
       <main id="main">
         <div className="container page-root">
           <Breadcrumb items={crumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs, absoluteSiteUrl("/").replace(/\/$/, ""))) }}
-          />
 
           <section aria-labelledby="gpu-h1">
             <h1 id="gpu-h1">{gpu.model}</h1>
-            <p className="lede">{content.heroText}</p>
+            <p className="lede">{renderCopy(content.heroText)}</p>
           </section>
 
           <DetailSection id="gpu-specs" title="GPU overview">
@@ -140,4 +135,22 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

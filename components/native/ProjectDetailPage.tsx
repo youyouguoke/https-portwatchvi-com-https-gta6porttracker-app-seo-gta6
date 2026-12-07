@@ -1,8 +1,7 @@
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { formatDay } from "@/lib/format";
-import { absoluteSiteUrl } from "@/lib/site-config";
 import {
   benchmarksWithContext,
   changes,
@@ -12,8 +11,8 @@ import {
   projects,
   STAGE_LABELS,
 } from "@/lib/tracker-data";
-import { Breadcrumb, breadcrumbJsonLd, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui";
-import CopyButton from "./CopyButton";
+import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui.tsx";
+import CopyButton from "./CopyButton.tsx";
 
 /** Project detail (PRD §5): one traceable data file per public project —
  * current state, evidence, benchmark records, full change history and the
@@ -44,27 +43,10 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
       <main id="main">
         <div className="container page-root">
           <Breadcrumb items={crumbs} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(crumbs, absoluteSiteUrl("/").replace(/\/$/, ""))) }}
-          />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                name: `${project.name} — GTA 6 PC Port Status & History`,
-                url: absoluteSiteUrl(`/projects/${project.slug}/`),
-                dateModified: project.last_verified_at,
-                isPartOf: { "@type": "WebSite", name: "GTA 6 Port Radar", url: absoluteSiteUrl("/") },
-              }),
-            }}
-          />
 
           <section aria-labelledby="project-h1">
             <h1 id="project-h1">{project.name}</h1>
-            <p className="lede">{content.heroText}</p>
+            <p className="lede">{renderCopy(content.heroText)}</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", margin: "12px 0" }}>
               <EvidenceChip level={project.evidence_level} />
               <span style={{ color: "var(--text-quiet)" }}>{EVIDENCE_LABELS[project.evidence_level]}</span>
@@ -250,4 +232,22 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

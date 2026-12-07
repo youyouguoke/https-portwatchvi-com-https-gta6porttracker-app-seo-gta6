@@ -4,22 +4,22 @@ import type { Route, SiteConfig, SiteLocale } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
-import MethodologyPage from "./MethodologyPage";
-import ProjectsPage from "./ProjectsPage";
-import IsItSafePage from "./IsItSafePage";
-import PcReleaseDatePage from "./PcReleaseDatePage";
-import CanIRunItPage from "./CanIRunItPage";
-import PerformancePage from "./PerformancePage";
-import ChangelogPage from "./ChangelogPage";
-import AboutPage from "./AboutPage";
-import ComparePage from "./ComparePage";
-import GpuDatabasePage from "./GpuDatabasePage";
-import GpuDetailPage from "./GpuDetailPage";
-import ProjectDetailPage from "./ProjectDetailPage";
+import HomePage from "./HomePage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import TermsPage from "./TermsPage.tsx";
+import MethodologyPage from "./MethodologyPage.tsx";
+import ProjectsPage from "./ProjectsPage.tsx";
+import IsItSafePage from "./IsItSafePage.tsx";
+import PcReleaseDatePage from "./PcReleaseDatePage.tsx";
+import CanIRunItPage from "./CanIRunItPage.tsx";
+import PerformancePage from "./PerformancePage.tsx";
+import ChangelogPage from "./ChangelogPage.tsx";
+import AboutPage from "./AboutPage.tsx";
+import ComparePage from "./ComparePage.tsx";
+import GpuDatabasePage from "./GpuDatabasePage.tsx";
+import GpuDetailPage from "./GpuDetailPage.tsx";
+import ProjectDetailPage from "./ProjectDetailPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.

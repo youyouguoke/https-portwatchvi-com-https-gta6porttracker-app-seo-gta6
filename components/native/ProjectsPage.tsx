@@ -1,8 +1,8 @@
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { mdInline } from "./Prose";
+import { mdInline } from "./Prose.tsx";
 import { projects, gpus } from "@/lib/tracker-data";
 import { splitLocalePath } from "@/lib/site-config";
 

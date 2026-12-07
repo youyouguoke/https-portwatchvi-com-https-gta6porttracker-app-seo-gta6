@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { TrackerProject } from "@/lib/tracker-data";
 import { EVIDENCE_LABELS, STAGE_LABELS } from "@/lib/tracker-data";
-import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui";
+import { EvidenceChip, cardStyle, numStyle } from "./tracker-ui.tsx";
 
 /** Side-by-side project comparison (PRD Phase 4). Fields only — FPS values
  * carry the non-comparability warning because no two projects share a test
