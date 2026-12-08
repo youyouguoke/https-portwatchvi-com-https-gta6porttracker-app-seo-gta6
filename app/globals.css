@@ -564,6 +564,78 @@ html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
 @media (max-width: 640px) {
   .level-legend { padding: 12px; margin-top: 12px; }
 }
+
+/* Playability marks: what a row's own frame rate means in the game.
+   Deliberately quieter than the primary button — they are not actions. */
+.play-band {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.play-near {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent-text, var(--accent));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--surface));
+}
+.play-stretches {
+  background: var(--surface-raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.play-slideshow {
+  background: transparent;
+  color: var(--text-quiet);
+  border: 1px dashed var(--line);
+}
+
+/* The UTC ⇄ local timestamp toggle on the board. */
+.time-toggle { min-height: 28px; padding: 4px 8px; font-size: 14px; }
+.time-toggle[aria-pressed="true"] { color: var(--accent-text, var(--accent)); }
+
+/* The update-cadence feed inside the board section: this week's verified
+   changes, each with its date and the row's own source. */
+.cadence-feed {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.cadence-feed h3 { margin: 0 0 4px; font-size: 15px; font-family: "Sora", system-ui, sans-serif; }
+.cadence-feed .cadence-note { margin: 0 0 10px; color: var(--text-quiet); font-size: 14px; }
+.cadence-feed .cadence-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cadence-feed .cadence-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 14px;
+  color: var(--text-quiet);
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.cadence-feed .cadence-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.cadence-feed time { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; white-space: nowrap; }
+.cadence-feed .cadence-project { color: var(--text); font-weight: 600; }
+.cadence-feed .cadence-type {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.cadence-feed .cadence-list a { margin-left: auto; font-size: 13px; }
+
+/* The page's closing action back to the tool. */
+.closing-entry { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--line); }
+.closing-entry p { margin: 0; }
+.closing-entry .quiet-link { margin-top: 6px; }
 @media (max-width: 640px) {
   .toolcard .board { display: block; }
   .toolcard .board thead { display: block; }

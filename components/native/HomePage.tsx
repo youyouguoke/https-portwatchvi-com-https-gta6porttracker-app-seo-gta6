@@ -1,7 +1,17 @@
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+// Change-feed event types → their translated labels (lib/ui-strings.ts).
+const EVENT_LABELS: Record<string, keyof UiStrings> = {
+  taken_down: "evTakenDown",
+  stage_changed: "evStageChanged",
+  evidence_upgrade: "evEvidenceUpgrade",
+  new_benchmark: "evNewBenchmark",
+  status_change: "evStatusChange",
+};
 import { formatDay, localeTag } from "@/lib/format";
+import { recentChanges, projectById } from "@/lib/tracker-data";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
@@ -93,6 +103,25 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </div>
                   ))}
                 </Collapse>
+              <aside className="cadence-feed" aria-labelledby="cadence-title">
+                <h3 id="cadence-title">{t.cadenceTitle}</h3>
+                <p className="cadence-note">{t.cadenceIntro}</p>
+                <ul className="cadence-list">
+                  {recentChanges.slice(0, 4).map((event) => {
+                    const project = projectById.get(event.project_id);
+                    const label = EVENT_LABELS[event.event_type];
+                    return (
+                      <li key={event.event_id}>
+                        <time dateTime={event.event_date}>{formatDay(event.event_date, localeTag(route.path))}</time>
+                        <span className="cadence-project">{project?.name ?? event.project_id}</span>
+                        {label ? <span className="cadence-type">{t[label]}</span> : null}
+                        <a href={event.source_url} target="_blank" rel="noopener noreferrer">{t.srcOther}</a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <a className="quiet-link" href="/changelog/">{t.changelogLink}</a>
+              </aside>
             </section>
           ) : null}
 
@@ -156,6 +185,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
             </section>
           ) : null}
+          <section className="closing-entry" aria-labelledby="closing-title">
+            <h2 id="closing-title" className="visually-hidden">{t.closingTitle}</h2>
+            <p>{t.closingLine}</p>
+            <a className="quiet-link" href="#status-board">{t.searchAction}</a>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} />

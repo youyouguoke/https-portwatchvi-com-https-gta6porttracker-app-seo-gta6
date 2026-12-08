@@ -2028,7 +2028,10 @@
     "socialBarScriptUrl": "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5"
   },
   "analyticsTags": {
+    "ga4": "G-3Z59DLZ3YD",
+    "clarity": "zpn1mqkmwy",
     "cloudflare": "472a974322d24799967126ed99cfa785",
+    "gtm": "GTM-KFJWRFDD",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "gta6portradar.app"
