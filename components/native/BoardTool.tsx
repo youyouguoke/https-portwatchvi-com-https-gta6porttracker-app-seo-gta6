@@ -480,7 +480,7 @@ export function BoardTool({
 
   return (
     <div
-      className="toolcard"
+      className="toolcard capability"
       data-capability={capability.id}
       data-operation={capability.operation}
       data-state={state}

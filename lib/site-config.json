@@ -2028,8 +2028,6 @@
     "socialBarScriptUrl": "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5"
   },
   "analyticsTags": {
-    "gtm": "GTM-PN7RQLMJ",
-    "ga4": "G-3Z59DLZ3YD",
     "cloudflare": "472a974322d24799967126ed99cfa785",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
