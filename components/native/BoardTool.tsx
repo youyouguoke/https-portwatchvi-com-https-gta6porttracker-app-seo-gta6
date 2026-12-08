@@ -1,6 +1,44 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+
+// The board records its timestamps as UTC dates; the daily check runs at
+// 13:05 UTC (the moment the header's freshness stamp names). The "show
+// local time" toggle re-renders that same moment in the visitor's zone,
+// so a date the visitor reads is the date it was where they are.
+const CHECK_TIME_UTC = "13:05";
+
+type PlayBand = "near" | "stretches" | "slideshow";
+const PLAY_BAND_KEY: Record<PlayBand, "playBandNear" | "playBandStretches" | "playBandSlideshow"> = {
+  near: "playBandNear",
+  stretches: "playBandStretches",
+  slideshow: "playBandSlideshow",
+};
+
+function formatWhen(date: string, locale: string, local: boolean): string {
+  if (!local) return formatDay(date, locale);
+  const moment = new Date(`${date}T${CHECK_TIME_UTC}:00Z`);
+  if (Number.isNaN(moment.getTime())) return formatDay(date, locale);
+  return moment.toLocaleString(locale || "en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+// The playability mark reads each row's own frame-rate range (its first
+// figure): 15 fps or more reads "closest to playable", 5–14 "playable
+// stretches", under 5 "slideshow". A row with no figure carries no mark.
+function playabilityBand(fpsCell: string): PlayBand | null {
+  const match = fpsCell.match(/\d+(?:\.\d+)?/);
+  if (!match) return null;
+  const fps = Number(match[0]);
+  if (fps >= 15) return "near";
+  if (fps >= 5) return "stretches";
+  return "slideshow";
+}
 import { capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -118,6 +156,7 @@ export function BoardTool({
     table.rows.map((row) => ({ cells: row.cells, status: row.status ?? "" })),
   );
   const [emptyMessage, setEmptyMessage] = useState("");
+  const [local, setLocal] = useState(false);
   const [emptyDetail, setEmptyDetail] = useState("");
   // The main button (or Enter) was pressed with nothing typed. The press has
   // to answer visibly; "the same board, a new timestamp" is not an answer a
@@ -476,7 +515,7 @@ export function BoardTool({
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
-  const lastCheckedLabel = formatDay(table.lastCheckedAt, locale);
+  const lastCheckedLabel = table.lastCheckedAt ? formatWhen(table.lastCheckedAt, locale, local) : "";
 
   return (
     <div
@@ -515,6 +554,14 @@ export function BoardTool({
         </span>
         <button type="button" className="quiet-link" onClick={() => void copyLink("results")}>
           {copied === "results" ? t.copied : t.copyResultsLink}
+        </button>
+        <button
+          type="button"
+          className="quiet-link time-toggle"
+          aria-pressed={local}
+          onClick={() => setLocal((value) => !value)}
+        >
+          {local ? t.showUtcTime : t.showLocalTime}
         </button>
       </div>
       <div className="capability-actions">
@@ -594,6 +641,7 @@ export function BoardTool({
                 const key = meta.recordKey ?? row.cells[0];
                 const isStale = meta.observedAt && table.lastCheckedAt ? daysBetween(meta.observedAt, table.lastCheckedAt) > 7 : false;
                 const comparing = compareKeys.includes(key);
+                const band = playabilityBand(row.cells[3]);
                 return (
                   <Fragment key={key}>
                     <tr data-board-row="" data-project={key} className={comparing ? "is-comparing" : undefined}>
@@ -609,7 +657,7 @@ export function BoardTool({
                         <span className="proj-sub">
                           {meta.observedAt ? (
                             <span>
-                              {t.checkedPrefixSmall} {formatDay(meta.observedAt, locale)}
+                              {t.checkedPrefixSmall} {formatWhen(meta.observedAt, locale, local)}
                               {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
                             </span>
                           ) : null}
@@ -625,7 +673,10 @@ export function BoardTool({
                       </td>
                       <td data-label={columns[1]}>{row.cells[1]}</td>
                       <td data-label={columns[2]}>{row.cells[2]}</td>
-                      <td data-label={columns[3]} className="fps">{row.cells[3]}</td>
+                      <td data-label={columns[3]} className="fps">
+                        {row.cells[3]}
+                        {band ? <span className={`play-band play-${band}`}>{t[PLAY_BAND_KEY[band]]}</span> : null}
+                      </td>
                       <td data-label={columns[4]} className="evid">
                         <span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}
                         <LevelChip level={meta.evidenceLevel} t={t} />
@@ -643,7 +694,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></dd></div>
-                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt, locale)}</dd></div> : null}
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatWhen(meta.observedAt, locale, local)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -704,7 +755,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></td></tr>
-                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt, locale)}</td></tr> : null}
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatWhen(meta.observedAt, locale, local)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>
@@ -735,6 +786,7 @@ export function BoardTool({
           <li><LevelChip level="author" t={t} /><span>{t.levelAuthorHint}</span></li>
           <li><LevelChip level="rumor" t={t} /><span>{t.levelRumorHint}</span></li>
         </ul>
+        <p className="legend-intro">{t.playLegend}</p>
       </div>
       </div>
     </div>
