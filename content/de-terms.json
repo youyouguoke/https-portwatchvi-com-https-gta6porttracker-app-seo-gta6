@@ -1,0 +1,40 @@
+{
+  "title": "Nutzungsbedingungen | GTA 6 Port Radar",
+  "description": "Die Bedingungen, die bei der Nutzung von GTA 6 Port Radar gelten: was der Tracker ist, was er nicht ist und wie seine Informationen verwendet werden dürfen.",
+  "h1": "Nutzungsbedingungen",
+  "heroText": "Mit der Nutzung von GTA 6 Port Radar akzeptieren Sie die Bedingungen auf dieser Seite. Sie sind kurz, weil die Seite wenig tut, das einer Regelung bedürfte.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "Was diese Seite ist",
+      "body": "GTA 6 Port Radar ist eine unabhängige Seite, die von ihrem Betreiber geführt wird. Sie verfolgt Community-Projekte, die versuchen, Grand Theft Auto VI über eine Kompatibilitätsschicht auf einem Windows-PC auszuführen, und berichtet über deren Fortschritt, spielbare Geschwindigkeit, gemeldete Bildraten und GitHub-Sterne. Sie ist weder mit Rockstar Games oder Take-Two Interactive verbunden noch wird sie von ihnen unterstützt. GTA und Grand Theft Auto sind Marken ihrer jeweiligen Inhaber; diese Seite nutzt den Namen ausschließlich nominativ."
+    },
+    {
+      "id": "accuracy",
+      "title": "Genauigkeit und Stand der Informationen",
+      "body": "Fortschrittswerte, Bildraten und Meilenstein-Berichte stammen aus Projekt-READMEs, öffentlichen Livestreams und Community-Meldungen, zu den jeweils angegebenen Daten. Es handelt sich um Schätzungen Dritter, nicht um Messungen dieser Seite, und ein Build, der heute eine neue Stufe erreicht, kann morgen entfernt sein. Verstehen Sie das Board als Momentaufnahme, nicht als Garantie."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Zulässige Nutzung",
+      "body": "Sie dürfen das Board lesen, darauf verlinken und es unter Nennung der Quelle zitieren. Sie dürfen die Seite nicht mit automatisierten Werkzeugen in einer Frequenz abrufen, die sie für andere Besucher beeinträchtigt, und die Seite nicht nutzen, um Spieledateien, Build-Downloads oder Anleitungen zu suchen oder zu teilen, die Zugangskontrollen umgehen."
+    },
+    {
+      "id": "liability",
+      "title": "Keine Gewährleistung",
+      "body": "Die Seite wird wie besehen ohne Gewährleistung jeglicher Art bereitgestellt. Der Betreiber haftet nicht für Entscheidungen, die auf Grundlage des Boards getroffen werden, einschließlich Hardwarekäufe in Erwartung einer spielbaren PC-Version, die nicht angekündigt wurde."
+    },
+    {
+      "id": "changes-to-terms",
+      "title": "Änderungen",
+      "body": "Diese Bedingungen können mit dem Wachstum der Seite aktualisiert werden; die jeweils aktuelle Fassung ist stets die auf dieser Seite. Fragen zu diesen Bedingungen richten Sie an hello@gta6portradar.app."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Nutzungsbedingungen",
+    "dateModified": "2026-11-29"
+  }
+}

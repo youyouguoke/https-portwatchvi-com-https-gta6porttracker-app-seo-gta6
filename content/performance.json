@@ -1,0 +1,141 @@
+{
+  "title": "GTA 6 PC Port Performance: Settings & Low FPS Fixes | GTA 6 Port Radar",
+  "description": "Improve GTA 6 PC port performance: graphics settings, driver and system fixes for low FPS, and which stutter no setting can fix.",
+  "h1": "GTA 6 PC Port Performance: Settings, Drivers and Fixes",
+  "heroText": "An unofficial GTA 6 PC port asks your hardware to do something it was never built to do: run console code on Windows through a translation layer. That is why the same build can feel smooth on one machine and lurching on an apparently similar one, and why no single setting rescues it. This page walks through the work in the order it pays off — understand where the frames go, trade quality deliberately, clean up the system underneath, and learn to recognize the stutter that no slider can touch. Every performance claim the board records follows the same evidence rule: a named test environment with hardware, scenario and frame rate, an evidence level and a check date.",
+  "ctas": [
+    {
+      "label": "Open the live status board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Check your PC against the port",
+      "href": "/can-i-run-it/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-frames-go",
+      "title": "Where the frames go in an unofficial port",
+      "body": "Before touching a single setting, it helps to know which of three bottlenecks is actually slowing your machine down, because each one responds to different fixes — and one of them barely responds at all.",
+      "items": [
+        {
+          "title": "CPU limits from translation overhead",
+          "body": "Unofficial ports translate console instructions to PC ones on the fly, and that translation runs on your processor alongside the game itself. The result is a CPU working two jobs at once: simulation and translation. A processor that could comfortably carry a native game can be pinned here long before your GPU breaks a sweat — the classic sign is a GPU sitting well below full utilization while frame rates sag."
+        },
+        {
+          "title": "Memory pressure",
+          "body": "The translation layer, the game's assets and the operating system all compete for the same memory. When the total demand crosses what is physically available, the system starts swapping to slower storage, and the symptoms are unmistakable: hitching when entering new areas, long loading pauses, frame rates that decay the longer a session runs. Memory pressure is a capacity problem, and a settings change that reduces the amount held in memory at once is the lever that moves it."
+        },
+        {
+          "title": "Shader compilation and translation stutter",
+          "body": "Console shaders must be reworked into forms your GPU understands, and the rework happens in bursts — usually when something new appears on screen. Those bursts surface as brief, sharp freezes that repeat in the same places: the same corner, the same cutscene, every time. This is the port's own machinery, not your configuration, and it deserves its own honest section further down the page."
+        }
+      ]
+    },
+    {
+      "id": "settings-that-matter",
+      "title": "Settings that matter, ordered by real frame-rate impact",
+      "body": "Not every graphics option costs the same. The settings below are ordered by how much frame rate you typically buy back per notch, so you can trade quality for smoothness deliberately — starting where each turn of the dial pays most.",
+      "items": [
+        {
+          "title": "1. Resolution — the largest lever",
+          "body": "Nothing you touch changes the workload on both CPU and GPU more than resolution, because it shrinks the number of pixels every frame must carry. Dropping from your display's native resolution, or enabling a resolution scaler if the build offers one, is the single biggest quality-for-FPS trade available. Start here whenever frame rates are low across the board rather than in specific scenes."
+        },
+        {
+          "title": "2. Shadows — the quiet GPU killer",
+          "body": "Shadow quality is disproportionately expensive for how little most players notice a reduction. Shadow rendering draws the scene additional times from the light's point of view, so one setting can silently consume a large share of your GPU budget. Lowering shadow quality or resolution usually costs little visually and returns a great deal — the best ratio on the list."
+        },
+        {
+          "title": "3. Draw distance — where the CPU feels it",
+          "body": "Draw distance decides how far ahead the processor must prepare the world: more objects, more simulation, more translation work queued up. If your bottleneck is CPU-side — the pinned-processor, underused-GPU pattern from the section above — reducing draw distance and level of detail at range is one of the few settings that helps the CPU rather than the GPU."
+        },
+        {
+          "title": "4. The rest of the quality stack",
+          "body": "Post-processing, ambient effects, reflection quality and similar options matter, but in smaller steps. Work through them one at a time after the three above, changing a single setting, testing in the same in-game location each time, and reverting anything whose visual cost outweighs its frame gain. One variable at a time is the difference between tuning and guessing."
+        }
+      ]
+    },
+    {
+      "id": "drivers-and-system",
+      "title": "Driver and system-level fixes",
+      "body": "Settings inside a build operate on top of everything your system is already doing. Cleaning up that layer costs nothing visually and often does more than any in-game slider — particularly for builds that lean hard on the CPU.",
+      "items": [
+        {
+          "title": "Current GPU drivers",
+          "body": "Graphics driver releases repeatedly include improvements for translated and newly compiled shader workloads, because the translation problem this page describes is common to many emulated and ported titles. Install the latest driver for your card before any other optimization: it is free, it takes minutes, and a driver that specifically improves shader handling attacks the stutter pattern directly. Check the release notes for your card's vendor rather than assuming an old driver is good enough."
+        },
+        {
+          "title": "Background processes",
+          "body": "A port that already taxes the CPU has no headroom to donate to a browser with forty tabs, a cloud-sync client mid-upload, or a launcher updating three other games. Close what you are not using before a session, and watch memory in particular: on a system near its limit, freeing a few gigabytes can be the difference between hitching and stability. Task manager before launch, every time."
+        },
+        {
+          "title": "Power modes",
+          "body": "Windows' balanced power plan can hold processor clocks back exactly when a translation-heavy build needs them, and laptops add a second trap: running on battery or in a power-saving profile throttles further. Set the plan to high performance (or best performance on newer Windows) while plugged in, and treat a laptop's elevated temperature and fans as part of the deal rather than a fault."
+        }
+      ]
+    },
+    {
+      "id": "hardware-tiers",
+      "title": "What to expect from your class of hardware",
+      "body": "Honest expectations save hours of frustrated tuning. Broadly, unofficial ports sort hardware into three experiences, and knowing which class your machine sits in tells you whether to tune further or reset expectations.",
+      "items": [
+        {
+          "title": "Entry-tier systems",
+          "body": "Older processors, modest GPUs and limited memory sit against every bottleneck at once: translation overhead, memory pressure and shader work all pinch simultaneously. On this class the realistic goal is a playable experience at reduced resolution with low settings and short draw distance — playable, not polished — and the memory upgrade is the one hardware change that meaningfully shifts the picture."
+        },
+        {
+          "title": "Mid-range systems",
+          "body": "A recent six-to-eight-core processor with a mainstream GPU is where the settings work on this page earns its keep most visibly. With resolution, shadows and draw distance tuned deliberately, this class is the one most likely to reach steady, genuinely playable frame rates — with the GPU, rather than the translation layer, doing most of the limiting."
+        },
+        {
+          "title": "High-end systems",
+          "body": "Strong hardware buys headroom against the CPU and memory bottlenecks, but it cannot buy its way past the port itself. On top-tier machines the ceiling is set by the translation layer, not your components — which is exactly why frame rates on the board are reported per named test environment, and why a fast PC is not a guarantee that every build runs well on it."
+        }
+      ]
+    },
+    {
+      "id": "the-hard-boundary",
+      "title": "The stutter no setting can fix",
+      "body": "Now the honest part. Some stutter originates in the port itself, in the shader translation and recompilation machinery — and that stutter is not a settings problem, however much the settings page of any build implies otherwise.",
+      "items": [
+        {
+          "title": "How to recognize it",
+          "body": "The signature is repetition and specificity: freezes that strike in the same places on every run — the same new area, the same effect appearing for the first time — while the frame rate between them is otherwise acceptable. Settings-related slowdowns are continuous and shift with your configuration; translation stutter is episodic, location-bound and indifferent to your configuration."
+        },
+        {
+          "title": "Why tuning cannot reach it",
+          "body": "The work causing the freeze happens in the translation layer below the game, converting code your GPU cannot natively run into something it can. Your settings decide how often new shader work is triggered — which is why lowering effects and draw distance can reduce how often it strikes — but they cannot make the conversion itself faster. When a build's own documentation blames players' hardware for this pattern, that claim should be weighed like any other claim: check the evidence grade before accepting it."
+        },
+        {
+          "title": "What actually improves it",
+          "body": "Shader stutter improves when the port's translation improves — through updates from the project's developers, or a driver release that handles translated shaders more efficiently. That is why the useful question is not 'which setting fixes this?' but 'is the project still being worked on, and what do tested environments report?' — which is precisely what the status board exists to answer."
+        }
+      ]
+    },
+    {
+      "id": "trust-the-evidence",
+      "title": "Judge performance claims the way the board does",
+      "body": "Every performance claim on this site — on the board, and the handful on this page — follows one rule: it traces to a tested environment that names the hardware, the scenario and the frame rate, carries an evidence level, and shows the date it was last checked. A screenshot of a frame counter with no hardware named, or a 'runs perfectly now' post with no scenario, is reported as a claim, never as a result.\n\nApply the same filter to advice you find elsewhere, including the settings folklore that surrounds every popular port. A recommendation without a test environment behind it is an anecdote wearing a tutorial's clothes. When you are ready to compare what is actually running today, the [live status board](/) shows each project's latest tested performance with its evidence level and check date, and [how those evidence levels are assigned](/methodology/) explains the grading in full.\n\nAnd before tuning anything, it is worth confirming your machine clears the realistic bar at all — the [build check](/can-i-run-it/) walks through that against current project requirements. If you would rather wait for the version where none of this tuning applies, the official record of dated statements lives on the [PC release date page](/pc-release-date/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will upgrading my hardware fix translation stutter?",
+      "answer": "Not reliably. Translation stutter comes from the port's conversion layer rather than a component your hardware can accelerate by having more of it — which is why top-tier systems are not immune. Memory capacity is the one exception that behaves like a hardware problem: if the symptoms are hitching and loading pauses from swapping rather than sharp repeated freezes, more memory genuinely helps."
+    },
+    {
+      "question": "Should I overclock to gain frame rates in an unofficial port?",
+      "answer": "That is outside what we advise. Overclocking shifts heat, stability and hardware-warranty risk onto you for gains a translation-layer build may not even be able to use, and the settings and system steps on this page reach most of the realistic improvement without it."
+    },
+    {
+      "question": "The frame rates on the board don't match what I see. Which is right?",
+      "answer": "Probably both — at different points. A board entry reports what a specific named environment achieved in a specific scenario on a specific date; your machine, your settings and the build version you hold can all differ. That is exactly why each row names its hardware and scenario rather than publishing a single number as if it applied everywhere."
+    },
+    {
+      "question": "Do these settings carry over to the official PC version when it comes?",
+      "answer": "Only partially. The bottleneck-specific advice — resolution first, shadows next, draw distance for the CPU — applies to most demanding PC games, but the translation-layer reasoning belongs to unofficial ports alone. An official release compiles shaders natively ahead of time, so the stutter pattern this page warns about should simply not be part of its picture."
+    }
+  ]
+}

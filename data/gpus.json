@@ -1,0 +1,34 @@
+{
+  "$schema": "gta6radar.gpus.v1",
+  "observedAt": "2026-11-27",
+  "notes": "GPU models that appear in published benchmark rows. Architecture/VRAM are only filled where the site's existing copy states them; otherwise null (rendered as N/A).",
+  "gpus": [
+    {
+      "id": "gpu-rx-7900-xtx",
+      "slug": "rx-7900-xtx",
+      "manufacturer": "AMD",
+      "model": "Radeon RX 7900 XTX",
+      "architecture": null,
+      "vram_gb": null,
+      "notes": "Named in the AvatarManz (VIctory 7900XTX) board row."
+    },
+    {
+      "id": "gpu-rtx-4070",
+      "slug": "rtx-4070",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 4070",
+      "architecture": null,
+      "vram_gb": null,
+      "notes": "Named in the victory-fork README figures (paired with an i7-14700KF)."
+    },
+    {
+      "id": "gpu-rtx-5090",
+      "slug": "rtx-5090",
+      "manufacturer": "NVIDIA",
+      "model": "GeForce RTX 5090",
+      "architecture": null,
+      "vram_gb": null,
+      "notes": "Named in the XCL NVIDIA-branch board row."
+    }
+  ]
+}

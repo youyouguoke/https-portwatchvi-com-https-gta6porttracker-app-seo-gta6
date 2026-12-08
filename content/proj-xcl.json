@@ -1,0 +1,21 @@
+{
+  "title": "XCL — GTA 6 PC Port Status & History | GTA 6 Port Radar",
+  "description": "XCL: World renders, Xbox Series mode Evidence E4 (Community report), last verified 2026-11-27.",
+  "h1": "XCL",
+  "heroText": "Gameplay · Evidence E4 — Community report · Last verified 27 November 2026.",
+  "ctas": [
+    {
+      "label": "Back to the board",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [],
+  "generatedFrom": "generated:tracker-detail",
+  "tracker": {
+    "kind": "project",
+    "slug": "xcl",
+    "benchCount": 1,
+    "eventCount": 1
+  }
+}

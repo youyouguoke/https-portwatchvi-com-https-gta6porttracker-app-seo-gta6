@@ -15,8 +15,8 @@ function boardInstant(lastCheckedAt: string): Date {
   return new Date(`${lastCheckedAt}T${CHECK_TIME_UTC}:00Z`);
 }
 
-function formatDate(date: Date, timeZone: string | undefined): string {
-  return new Intl.DateTimeFormat("en-GB", {
+function formatDate(date: Date, locale: string, timeZone: string | undefined): string {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -24,8 +24,8 @@ function formatDate(date: Date, timeZone: string | undefined): string {
   }).format(date);
 }
 
-function formatTime(date: Date, timeZone: string | undefined): string {
-  return new Intl.DateTimeFormat("en-GB", {
+function formatTime(date: Date, locale: string, timeZone: string | undefined): string {
+  return new Intl.DateTimeFormat(locale, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -33,7 +33,7 @@ function formatTime(date: Date, timeZone: string | undefined): string {
   }).format(date);
 }
 
-export function FreshnessStrip({ lastCheckedAt, t }: { lastCheckedAt: string; t: UiStrings }) {
+export function FreshnessStrip({ lastCheckedAt, t, locale = "en-GB" }: { lastCheckedAt: string; t: UiStrings; locale?: string }) {
   const [local, setLocal] = useState(false);
   const [stale, setStale] = useState(false);
 
@@ -44,9 +44,9 @@ export function FreshnessStrip({ lastCheckedAt, t }: { lastCheckedAt: string; t:
   }, [lastCheckedAt]);
 
   const instant = boardInstant(lastCheckedAt);
-  const time = local ? `${formatTime(instant, undefined)} local` : `${CHECK_TIME_UTC} UTC`;
+  const time = local ? `${formatTime(instant, locale, undefined)} local` : `${CHECK_TIME_UTC} UTC`;
   const label = formatMessage(t.freshnessLabel, {
-    date: formatDate(instant, local ? undefined : "UTC"),
+    date: formatDate(instant, locale, local ? undefined : "UTC"),
     time,
   });
 

@@ -1,0 +1,40 @@
+{
+  "title": "Contacto — GTA 6 Port Radar",
+  "description": "Reporta una línea de estado incorrecta, una fuente muerta o un proyecto faltante en GTA 6 Port Radar. Usa el formulario de mensaje y mira qué incluir y cuándo esperar respuesta.",
+  "h1": "Contacto — GTA 6 Port Radar",
+  "heroText": "GTA 6 Port Radar es un sitio independiente operado por su responsable. La forma más rápida de contactarlo es el formulario de mensaje de abajo; escribir a [hello@gta6portradar.app](mailto:hello@gta6portradar.app) llega a la misma bandeja de entrada. Todos los mensajes van al responsable, que los lee entre actualizaciones del tablero.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "report-a-correction",
+      "title": "Reporta un estado incorrecto",
+      "body": "Si el avance, los fotogramas por segundo o la fecha de última aparición de un proyecto en el [tablero de estados](/) te parecen incorrectos, escríbenos. Incluye el nombre del proyecto, lo que dice el tablero, lo que crees que es correcto y dónde lo viste (un README, una transmisión en vivo, una publicación de foro, con enlace si es posible)."
+    },
+    {
+      "id": "report-a-dead-source",
+      "title": "Reporta una fuente muerta",
+      "body": "Si un enlace de fuente ya no funciona, o un repositorio fue retirado, dime cuál enlace y en qué página está. Las retiradas ocurren: al menos un proyecto rastreado ya fue eliminado por una notificación DMCA, así que un enlace muerto es una noticia útil, no una queja."
+    },
+    {
+      "id": "suggest-a-project",
+      "title": "Sugiere un proyecto para rastrear",
+      "body": "Aparecen a menudo nuevos esfuerzos de port de GTA 6 para PC, y el tablero solo clasifica los proyectos que conoce. Si conoces uno que le falta, envía el nombre del proyecto y su enlace de GitHub. Que se agregue depende de si su avance puede comprobarse a partir de material público, como un README con notas de avance del port o un conteo de estrellas visible."
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "Con qué no puede ayudar este sitio",
+      "body": "GTA 6 Port Radar reporta el avance de los ports; no construye ni comparte nada. Los mensajes que piden archivos del juego, descargas de compilaciones o ayuda para instalar una capa de compatibilidad no reciben respuesta. El sitio tampoco está afiliado con Rockstar Games, así que no puede responder preguntas sobre la versión oficial de PC ni sobre una compilación de Xbox Series de GTA VI. Más sobre lo que el sitio es y no es — independencia, alcance, la persona detrás — en [quién opera GTA 6 Port Radar](/about/)."
+    },
+    {
+      "id": "when-to-expect-a-reply",
+      "title": "Cuándo esperar respuesta",
+      "body": "La mayoría de los mensajes recibe respuesta en pocos días. Una corrección que se comprueba suele llegar al tablero antes de la siguiente actualización; si no puede verificarse a partir de una fuente pública, el tablero lo dice en lugar de adivinar."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contacto — GTA 6 Port Radar",
+    "dateModified": "2026-11-29"
+  }
+}

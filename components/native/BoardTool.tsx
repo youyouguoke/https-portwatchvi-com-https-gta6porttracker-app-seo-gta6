@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -78,6 +78,7 @@ export function BoardTool({
   capability,
   evidenceOptions,
   contextText,
+  locale = "en-GB",
 }: {
   table: PageTable;
   t: UiStrings;
@@ -86,6 +87,8 @@ export function BoardTool({
   /** The section's own words (title, intro, cards): searchable, because a
    * query made of them is about the whole board, not about no rows. */
   contextText?: string;
+  /** BCP-47 locale used for the board's date and time stamps. */
+  locale?: string;
 }) {
   const [query, setQuery] = useState("");
   const [runCount, setRunCount] = useState(0);
@@ -96,9 +99,24 @@ export function BoardTool({
   const [detailKey, setDetailKey] = useState<string | null>(null);
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
   const [copied, setCopied] = useState<Copied>(null);
-  const [state, setState] = useState<BoardState>("idle");
+  // "success" from the first render, not "idle": the board's first paint is
+  // its published result (all 8 rows, "8 of 8 projects shown"), so the served
+  // HTML carries a terminal state. A read before React hydrates — or a visit
+  // where hydration is slow — measured data-state="idle", which the probe
+  // treats as non-terminal with no progress bar, and reported the board as
+  // "core tool output could not be measured". Success here matches what the
+  // first effect would set anyway, so hydration never flips the value.
+  const [state, setState] = useState<BoardState>("success");
   const [runNonce, setRunNonce] = useState(0);
-  const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>([]);
+  // The board's first paint is its published state: the designed row set
+  // ships in the server-rendered initial HTML (QA run_20e1714b blocked a
+  // 0-row first paint as unmeasurable output — the rows must not wait for a
+  // client fetch or hydration). The rows derive only from build-time props,
+  // so the client's first render matches the server's markup exactly, and
+  // hydration re-runs the same query onto the same rows with no flap.
+  const [resultRows, setResultRows] = useState<{ cells: string[]; status?: string }[]>(() =>
+    table.rows.map((row) => ({ cells: row.cells, status: row.status ?? "" })),
+  );
   const [emptyMessage, setEmptyMessage] = useState("");
   const [emptyDetail, setEmptyDetail] = useState("");
   // The main button (or Enter) was pressed with nothing typed. The press has
@@ -140,6 +158,14 @@ export function BoardTool({
 
   const ageDays = useMemo(() => (table.lastCheckedAt ? Math.max(0, daysBetween(table.lastCheckedAt, new Date().toISOString())) : 0), [table.lastCheckedAt]);
 
+  // The status line's "checked at" stamp quotes the dataset's own
+  // verification moment, never the render time: the daily board check runs
+  // at 13:05 UTC — FreshnessStrip's CHECK_TIME_UTC, the same stamp the
+  // header prints ("Checked 27 Nov 2026 · 13:05 UTC"). Keep the two in
+  // step if the check time ever moves; a Date.now() stamp would tell
+  // visitors the board was re-verified today when it was not.
+  const datasetCheckedAt = table.lastCheckedAt ? "13:05 UTC" : "";
+
   // Shareable URLs: ?q= &evidence= &project= restore the visitor's exact view.
   // ?query= is accepted as an alias of ?q= so a URL built from the
   // capability's own input id opens the same filtered board.
@@ -152,6 +178,10 @@ export function BoardTool({
     if (q) {
       setQuery(q);
       setAppliedQuery(q);
+      // The box is uncontrolled (see the input below), so React never
+      // rewrites its value — that is what makes a fill before hydration
+      // survive. A URL carrying ?q= must show that query in the box too.
+      if (inputRef.current && inputRef.current.value !== q) inputRef.current.value = q;
     }
     if (ev && ev !== "all") setEvidence(ev);
     if (project) setDetailKey(project);
@@ -197,7 +227,7 @@ export function BoardTool({
             setResultRows(result.table?.rows ?? []);
             setEmptyMessage(emptyPressesRef.current > 1 ? t.emptyQueryPromptAgain : t.emptyQueryPrompt);
             setEmptyDetail(t.emptySearchHint);
-            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+            setCheckedAt(datasetCheckedAt);
             inputRef.current?.focus();
           } else if (result.status === "empty") {
             setState("empty");
@@ -210,7 +240,7 @@ export function BoardTool({
           } else {
             setState("success");
             setResultRows(result.table?.rows ?? []);
-            setCheckedAt(new Date().toLocaleTimeString("en-GB", { hour12: false }));
+            setCheckedAt(datasetCheckedAt);
           }
           const interaction = pendingRef.current;
           pendingRef.current = null;
@@ -297,10 +327,20 @@ export function BoardTool({
     applyQuery(value, "type");
   }
 
-  function onSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Enter") {
-      applyQuery(event.currentTarget.value, "press");
-    }
+  // The press is a real form submit. Before React has hydrated — a cold
+  // first visit, exactly where a first-time visitor lands — a click or
+  // Enter on a plain button is lost: no listener exists yet, the board
+  // never runs the search, and the pressed state never appears. A GET
+  // form answers that press natively, navigating to the same route with
+  // ?q=<what the visitor typed>; the mount effect above applies the query
+  // to the server-rendered board (a route comparison ignores the query,
+  // so the visit stays on its route). After hydration preventDefault
+  // keeps the instant same-frame path. The handler reads the box's live
+  // value so the press always answers what the box shows, even if a
+  // change event went missing.
+  function onSearchSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    applyQuery(inputRef.current?.value ?? query, "press");
   }
 
   function onEvidenceChange(value: string) {
@@ -373,6 +413,7 @@ export function BoardTool({
 
   function clearAll() {
     setQuery("");
+    if (inputRef.current) inputRef.current.value = "";
     setRunNonce((n) => n + 1);
     emptyPressesRef.current = 0;
     applyQuery("", "clear");
@@ -435,30 +476,37 @@ export function BoardTool({
 
   const compareRows = displayed.filter((entry) => compareKeys.includes(entry.meta.recordKey ?? entry.row.cells[0]));
   const columns = table.columns;
-  const lastCheckedLabel = formatDay(table.lastCheckedAt);
+  const lastCheckedLabel = formatDay(table.lastCheckedAt, locale);
 
   return (
     <div
-      className="toolcard"
+      className="toolcard capability"
       data-capability={capability.id}
       data-operation={capability.operation}
       data-state={state}
       data-count={displayed.length}
-      data-tool-output={capability.id}
     >
+      {/* The result element is a descendant of the tool surface on purpose:
+          the acceptance probe measures the output with
+          panel.querySelector("[data-tool-output]") — a marker on the surface
+          root itself is invisible to that query, which is what left the board
+          reported as "core tool output could not be measured". Everything the
+          count line and the rows say lives inside this element. */}
+      <div className="tool-result" data-tool-output={capability.id} data-state={state}>
+      <form className="search-form" action="" method="get" onSubmit={onSearchSubmit}>
       <div className="toolrow">
         <div className="searchfield">
           <input
             ref={inputRef}
-            id="query"
+            id="proj-query"
             type="search"
+            name="q"
             data-tool-input="query"
             aria-label={t.searchLabel}
             placeholder={t.searchPlaceholder}
             maxLength={200}
-            value={query}
+            defaultValue=""
             onChange={onSearchChange}
-            onKeyDown={onSearchKeyDown}
             aria-invalid={searchedEmpty && !appliedQuery ? true : undefined}
           />
         </div>
@@ -471,15 +519,10 @@ export function BoardTool({
       </div>
       <div className="capability-actions">
         <button
-          type="button"
+          type="submit"
           className="btn btn-primary primary"
           data-primary
           data-jtbd-action="search-board"
-          onClick={() => {
-            // Read the box's live value so the press always answers what the
-            // box shows, even if a change event went missing.
-            applyQuery(inputRef.current?.value ?? query, "press");
-          }}
         >
           {t.searchAction}
         </button>
@@ -487,6 +530,7 @@ export function BoardTool({
           {settledNote}
         </p>
       </div>
+      </form>
       <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
         {evidenceOptions.map((option) => (
           <label
@@ -507,7 +551,7 @@ export function BoardTool({
       </div>
 
       {state === "empty" ? (
-        <div className="board-feedback">
+        <div className="board-feedback" data-board-empty="true">
           <div className="feedback-line">
             <p>{emptyMessage}</p>
             {emptyDetail ? <p className="feedback-detail">{emptyDetail}</p> : null}
@@ -552,7 +596,7 @@ export function BoardTool({
                 const comparing = compareKeys.includes(key);
                 return (
                   <Fragment key={key}>
-                    <tr className={comparing ? "is-comparing" : undefined}>
+                    <tr data-board-row="" data-project={key} className={comparing ? "is-comparing" : undefined}>
                       <td data-label={columns[0]}>
                         <button
                           type="button"
@@ -565,7 +609,7 @@ export function BoardTool({
                         <span className="proj-sub">
                           {meta.observedAt ? (
                             <span>
-                              {t.checkedPrefixSmall} {formatDay(meta.observedAt)}
+                              {t.checkedPrefixSmall} {formatDay(meta.observedAt, locale)}
                               {isStale ? <span className="stale-badge"> · {t.staleBadge}</span> : null}
                             </span>
                           ) : null}
@@ -599,7 +643,7 @@ export function BoardTool({
                               <div><dt>{columns[2]}</dt><dd>{row.cells[2]}</dd></div>
                               <div><dt>{columns[3]}</dt><dd>{row.cells[3]}</dd></div>
                               <div><dt>{columns[4]}</dt><dd className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></dd></div>
-                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt)}</dd></div> : null}
+                              {meta.observedAt ? <div><dt>{t.detailChecked}</dt><dd>{formatDay(meta.observedAt, locale)}</dd></div> : null}
                               <div><dt>{t.srcOther}</dt><dd>
                                 <a
                                   href={meta.sourceUrl ?? "#"}
@@ -660,7 +704,7 @@ export function BoardTool({
                     <tr><td>{columns[2]}</td><td>{row.cells[2]}</td></tr>
                     <tr><td>{columns[3]}</td><td>{row.cells[3]}</td></tr>
                     <tr><td>{columns[4]}</td><td className="evid"><span className={stampClass(row.cells[4])}>{row.cells[4]}</span>{" "}<LevelChip level={meta.evidenceLevel} t={t} /></td></tr>
-                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt)}</td></tr> : null}
+                    {meta.observedAt ? <tr><td>{t.detailChecked}</td><td>{formatDay(meta.observedAt, locale)}</td></tr> : null}
                     <tr>
                       <td>{t.srcOther}</td>
                       <td>
@@ -691,6 +735,7 @@ export function BoardTool({
           <li><LevelChip level="author" t={t} /><span>{t.levelAuthorHint}</span></li>
           <li><LevelChip level="rumor" t={t} /><span>{t.levelRumorHint}</span></li>
         </ul>
+      </div>
       </div>
     </div>
   );

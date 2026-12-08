@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { formatDay } from "@/lib/format";
+import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline, Prose } from "./Prose";
 
@@ -25,7 +25,7 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified, localeTag(route.path)) })}
                   </time>
                 </p>
               ) : null}
@@ -86,6 +86,11 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
             <p className="legal-back">
               <a className="quiet-link" href="/pc-release-date/">
                 {t.pcReleaseDateLink}
+              </a>
+            </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/performance/">
+                {t.performanceGuideLink}
               </a>
             </p>
           </article>

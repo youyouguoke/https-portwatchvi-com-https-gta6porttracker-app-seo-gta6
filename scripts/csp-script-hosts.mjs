@@ -31,6 +31,11 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  // The owner's Adsterra zones, stamped postbuild site-wide (orq_r6ziz9m9wz / orq_m1j51u):
+  // popunder, social bar and native banner load from these origins by the owner's own code.
+  "https://abscloud.org/1/",
+  "https://bauval.org/14/",
+  "https://bauval.org/21/",
 ]);
 
 // Host-level widening for the CSP script-src allowlist only. The QA gate

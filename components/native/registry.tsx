@@ -1,20 +1,25 @@
 import type { ComponentType } from "react";
 
-import type { Route, SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig, SiteLocale } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import PrivacyPage from "./PrivacyPage";
-import TermsPage from "./TermsPage";
-import MethodologyPage from "./MethodologyPage";
-import ProjectsPage from "./ProjectsPage";
-import IsItSafePage from "./IsItSafePage";
-import PcReleaseDatePage from "./PcReleaseDatePage";
-import CanIRunItPage from "./CanIRunItPage";
-import ChangelogPage from "./ChangelogPage";
-import AboutPage from "./AboutPage";
+import HomePage from "./HomePage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import TermsPage from "./TermsPage.tsx";
+import MethodologyPage from "./MethodologyPage.tsx";
+import ProjectsPage from "./ProjectsPage.tsx";
+import IsItSafePage from "./IsItSafePage.tsx";
+import PcReleaseDatePage from "./PcReleaseDatePage.tsx";
+import CanIRunItPage from "./CanIRunItPage.tsx";
+import PerformancePage from "./PerformancePage.tsx";
+import ChangelogPage from "./ChangelogPage.tsx";
+import AboutPage from "./AboutPage.tsx";
+import ComparePage from "./ComparePage.tsx";
+import GpuDatabasePage from "./GpuDatabasePage.tsx";
+import GpuDetailPage from "./GpuDetailPage.tsx";
+import ProjectDetailPage from "./ProjectDetailPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -24,6 +29,9 @@ export type NativeRouteProps = {
   route: Route;
   content: PageContent;
   config: SiteConfig;
+  /** Locale page props carry the resolved locale; the native routes are
+   * en-authored and only receive it when the page is a locale twin. */
+  locale?: SiteLocale;
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
@@ -37,5 +45,19 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/is-it-safe/": IsItSafePage,
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
+  "/performance/": PerformancePage,
   "/about/": AboutPage,
+  "/compare/": ComparePage,
+  "/gpu-database/": GpuDatabasePage,
+  "/gpu-database/rx-7900-xtx/": GpuDetailPage,
+  "/gpu-database/rtx-4070/": GpuDetailPage,
+  "/gpu-database/rtx-5090/": GpuDetailPage,
+  "/projects/cgbj/": ProjectDetailPage,
+  "/projects/avatarmanz-victory-7900xtx/": ProjectDetailPage,
+  "/projects/victory-fork/": ProjectDetailPage,
+  "/projects/belobug-amd-fork/": ProjectDetailPage,
+  "/projects/belobug-build/": ProjectDetailPage,
+  "/projects/xcl/": ProjectDetailPage,
+  "/projects/zettrox/": ProjectDetailPage,
+  "/projects/leonida-original/": ProjectDetailPage,
 };

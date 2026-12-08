@@ -4,6 +4,16 @@ compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# The default environment binds the preview database so that every deploy of
+# this Worker has the contact-form store: a deploy that does not pass --env
+# (tooling that overrides --name onto a dev Worker) used to build a Worker
+# whose /api/_site/contact answered 503 storage_unavailable and lost every
+# message. [env.preview] and [env.production] each keep their own DB below.
+[[d1_databases]]
+binding = "DB"
+database_name = "gta6-portradar-preview"
+database_id = "0988a0e9-38b2-4983-a389-eb00025c8739"
+
 [assets]
 directory = "dist"
 binding = "ASSETS"

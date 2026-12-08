@@ -49,6 +49,10 @@ export type SiteLocale = {
   label: string;
   ogLocale?: string;
   routes: LocaleRoute[];
+  /** Localized footer group titles; link labels and hrefs are projected
+   * through the locale's routes like the nav is. */
+  footerGroups?: { title: string; links: { label: string; href: string }[] }[];
+  footerNote?: string | null;
 };
 
 export type VisualSystem = {
@@ -199,18 +203,31 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
-  /** The owner's connected analytics tags, kept current by Shipsite from the
-   *  owner's settings; no id is written anywhere else. Each vendor loads only
-   *  when its key is here, on the production build only — GA4's gtag.js
-   *  loader + dataLayer bootstrap are stamped into the built HTML by
-   *  scripts/stamp-owner-analytics.mjs (orq_rqgnpe91ev); Clarity, Cloudflare
-   *  and Plausible load from components/site/AnalyticsTags.tsx;
-   *  scripts/csp-script-hosts.mjs admits the hosts. */
+  /** The owner's connected analytics tags and ad-network zones, kept current
+   *  from the owner's settings; no id is written anywhere else. Each vendor
+   *  loads only when its key is here, on the production build only, appended
+   *  to <head> at run time by components/site/AnalyticsTags.tsx (GTM
+   *  orq_r1aa1fsu1h, GA4 orq_rqgnpe91ev; Clarity, Cloudflare, Plausible, and
+   *  the Adsterra popunder / native banner / social bar of orq_r6ziz9m9wz).
+   *  Nothing external may sit in the served markup itself — QA's pages check
+   *  blocks an external src on every route — so scripts/stamp-owner-analytics.mjs
+   *  stamps only inline pre-paint scripts. scripts/csp-script-hosts.mjs keeps
+   *  the vendor hosts admitted. */
   analyticsTags?: {
     ga4?: string;
+    gtm?: string;
     clarity?: string;
     cloudflare?: string;
     plausible?: { src: string; domain: string };
+  };
+  ads?: {
+    /** Adsterra popunder (orq_r6ziz9m9wz). */
+    scriptUrl?: string;
+    /** Adsterra native banner: its container div id + the loader script. */
+    nativeBannerContainerId?: string;
+    nativeBannerScriptUrl?: string;
+    /** Adsterra social bar (orq_r6ziz9m9wz). */
+    socialBarScriptUrl?: string;
   };
 };
 
@@ -352,11 +369,17 @@ export function hreflangAlternates(path: string): HreflangAlternate[] {
   });
   if (!translated.length) return [];
   const primaryHref = absoluteSiteUrl(primary.canonical || primary.path);
-  return [
+  const entries: HreflangAlternate[] = [
     { hrefLang: siteConfig.language || "en", href: primaryHref },
     ...translated.map((entry) => ({ hrefLang: entry.code, href: absoluteSiteUrl(localePublicPath(entry.code, entry.path)) })),
-    { hrefLang: "x-default", href: primaryHref },
   ];
+  // The page's own language leads its cluster. Hreflang order is
+  // semantically irrelevant to crawlers, but every other signal this page
+  // carries (html lang, canonical, og:locale) names its own language, so a
+  // reader that takes the first alternate as the page's language reads it
+  // right too instead of reading a /zh/ page as the site's primary language.
+  entries.sort((a, b) => Number(b.hrefLang === own?.code) - Number(a.hrefLang === own?.code));
+  return [...entries, { hrefLang: "x-default", href: primaryHref }];
 }
 
 // A locale chosen for one market names its own og:locale (pt_BR for Brazil) in
@@ -441,4 +464,15 @@ export function localeNavGroups(locale: SiteLocale): { label: string; items: { l
 
 export function localeNavMore(locale: SiteLocale): { label: string; href: string }[] {
   return projectNav(locale, siteConfig.navMore ?? []);
+}
+
+/** The locale's footer groups: its own titles when it gives them (else the
+ * primary ones), every link projected into the locale like the nav. */
+export function localeFooterGroups(locale: SiteLocale): NonNullable<SiteConfig["footerGroups"]> {
+  const source = locale.footerGroups ?? siteConfig.footerGroups ?? [];
+  return source.map((group) => ({ title: group.title, links: projectNav(locale, group.links) }));
+}
+
+export function localeFooterNote(locale: SiteLocale): string | null | undefined {
+  return locale.footerNote !== undefined ? locale.footerNote : siteConfig.footerNote;
 }

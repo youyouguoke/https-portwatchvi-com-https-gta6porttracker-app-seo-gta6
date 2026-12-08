@@ -1,0 +1,19 @@
+{
+  "title": "GeForce RTX 4070 — GTA 6 Port Test Records | GTA 6 Port Radar",
+  "description": "GeForce RTX 4070 in GTA 6 PC port testing: 1 published record with project, scene and evidence level. Conditions differ between records; no ranking implied.",
+  "h1": "GeForce RTX 4070",
+  "heroText": "1 published test record naming this GPU. Named in the victory-fork README figures (paired with an i7-14700KF).",
+  "ctas": [
+    {
+      "label": "All GPUs",
+      "href": "/gpu-database/",
+      "primary": false
+    }
+  ],
+  "sections": [],
+  "generatedFrom": "generated:tracker-detail",
+  "tracker": {
+    "kind": "gpu",
+    "slug": "rtx-4070"
+  }
+}

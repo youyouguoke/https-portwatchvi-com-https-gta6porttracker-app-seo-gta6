@@ -1,0 +1,109 @@
+{
+  "title": "Kann mein PC GTA 6 ausführen? Port-Anforderungen & Tests | GTA 6 Port Radar",
+  "description": "Es existieren noch keine GTA 6 PC-Anforderungen. Sieh dir an, was verifizierte Port-Tests messen, warum Mindestanforderungs-Behauptungen nicht vergleichbar sind und was du prüfst, wenn Rockstar ankündigt.",
+  "h1": "Kann dein PC einen GTA 6 Port ausführen?",
+  "heroText": "Die ehrliche Antwort, datiert auf die letzte tägliche Prüfung des Boards: Kein öffentlicher Build führt GTA 6 heute mit spielbarer Geschwindigkeit aus, also macht keine Hardware-Spezifikation einen inoffiziellen Port spielbar, und Rockstar hat keine offiziellen PC-Systemanforderungen angekündigt. Es gibt noch keine Mindestanforderungs-Tabelle, an der dein Rechner gemessen werden könnte — 'Kann ich es ausführen?' ist eine Frage ohne Zahl dahinter. Diese Seite behandelt, was die verifizierten Werte tatsächlich sagen, warum die 'Mindestanforderungs'-Behauptungen eines Ports nicht vergleichbar sind und was sich an dem Tag ändert, an dem echte Anforderungen erscheinen.",
+  "ctas": [
+    {
+      "label": "Live-Statusboard öffnen",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Getrackte Projekte durchsehen",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-numbers-say",
+      "title": "Was die verifizierten Zahlen über Hardware sagen",
+      "body": "Jede Leistungszahl auf dem Board wird täglich gegen ihre Quelle geprüft, was diese zu den Port-Zahlen macht, hinter denen diese Seite stehen kann. Was sie zeigen, ist konsistent: Die verifizierten Tests liegen selbst auf High-End-GPUs noch deutlich unter spielbarer Geschwindigkeit — einstellig in anspruchsvollen Szenen, bis in die Mitte der 20er mit deaktiviertem Raytracing. Die Disziplin zählt genauso viel wie die Zahl — jeder Wert ist an exakt die Maschine und exakt die Szene gebunden, in denen er gemessen wurde, weil diese beiden Fakten ändern, was der Wert bedeutet.",
+      "items": [
+        {
+          "title": "Ein Wert ist eine Messung, kein Urteil",
+          "body": "Eine Zeile auf dem Board liest sich als vollständiger Satz: Dieser Build hat auf dieser Maschine in dieser Szene diese Framerate erreicht, gemeldet von dieser Quelle, geprüft an diesem Datum. Jeder Teil dieses Satzes trägt Gewicht. Ändere die Maschine oder die Szene, und der Wert ändert sich mit — weshalb kein Wert je als 'das bekommt diese GPU' präsentiert wird, sondern nur als das, was dieser Build dort an diesem Tag getan hat."
+        },
+        {
+          "title": "Warum der Build der Flaschenhals ist",
+          "body": "Bei Geschwindigkeiten, die auf so leistungsfähiger Hardware so niedrig sind, ist der limitierende Faktor in jedem verifizierten Test der Zustand der Software, nicht die Karte. Lies eine niedrige Zahl als Bericht über den aktuellen Zustand des Builds — nicht als Ratschlag für deinen Rechner und nicht als eine Kaufentscheidung, die nur darauf wartet. Aus diesen Zeilen folgt kein Upgrade, weil keine Zeile einen Hardware-Floor beschreibt."
+        },
+        {
+          "title": "Was die Werte nicht sind",
+          "body": "Sie sind keine Vorschau auf den offiziellen Port. Die Framerate eines inoffiziellen Builds auf einer bestimmten GPU sagt nichts darüber, was Rockstars eigene PC-Version erfordern würde: andere Software, andere Technik, andere Ziele. Die einzigen Specs, die jemals das offizielle Spiel beschreiben werden, sind die, die Rockstar selbst veröffentlicht."
+        }
+      ]
+    },
+    {
+      "id": "why-claims-dont-compare",
+      "title": "Warum die 'Mindestanforderung' eines Ports keine Systemanforderung ist",
+      "body": "Port-Projekte veröffentlichen manchmal Mindestanforderungs-Behauptungen — 'läuft auf Mid-Range-Hardware' oder eine benannte Karte und eine Framerate. Es ist verlockend, sie neben die offiziellen Anforderungen veröffentlichter Spiele zu legen. Es sind nicht dieselbe Art von Aussage, und der Unterschied ist strukturell, keine Gradfrage: Offizielle Anforderungen beschreiben ausgelieferte Software, die jeder kaufen und testen kann, während Port-Behauptungen aus unveröffentlichten Builds stammen, die Außenstehende nicht ausführen können, auf Hardware, die diese Seite nicht verifizieren kann. Das Board meldet sie deshalb als Behauptungen, auf welcher Belegstufe die Behauptung auch landet — niemals als Spec-Sheet.",
+      "items": [
+        {
+          "title": "Eine offizielle Anforderung ist rechenschaftspflichtig",
+          "body": "Sie kommt vom Publisher, beschreibt Software, die existiert und im Verkauf ist, und kann von jedem geprüft werden, der eine Kopie besitzt. Ist sie falsch, erfährt der Publisher davon. Diese Rechenschaft ist es, die eine Anforderung für die Kaufentscheidung brauchbar macht."
+        },
+        {
+          "title": "Eine Port-Behauptung hat nichts zum Nachlaufen",
+          "body": "Der Build hinter der Behauptung ist unveröffentlicht, also kann kein Außenstehender ihn installieren und die Zahl selbst testen, und die Hardware, auf der sie lief, wird gemeldet statt verifiziert. Eine Zahl, die niemand sonst reproduzieren kann, ist eine Meldung — und sie bleibt auf dem Board eine Meldung, bis etwas Offenes und Prüfbares sie stützt."
+        },
+        {
+          "title": "Wie das Board sie trennt hält",
+          "body": "Behauptungen werden eingestuft, nicht tabelliert: Eine Selbstmeldung eines Autors und eine verifizierte Messung teilen sich niemals eine Spur, was auch immer ihre Zahlen sagen. Du siehst die Behauptungen jedes getrackten Projekts in ihrer Stufe, neben ihren Quellen und Prüfdaten, auf der [Projektliste](/projects/)."
+        }
+      ]
+    },
+    {
+      "id": "when-rockstar-announces",
+      "title": "Was sich an dem Tag ändert, an dem Rockstar PC-Anforderungen ankündigt",
+      "body": "Diese Seite ist gebaut, um abgelöst zu werden. An dem Tag, an dem Rockstar eine offizielle PC-Version mit Systemanforderungen ankündigt, weicht die ehrliche Antwort oben etwas Besserem: echten Mindest- und empfohlenen Specs aus der einen Quelle, die dafür haftet. Diese Ankündigung wird eine datierte, verlinkbare Stellungnahme sein — die oberste Belegstufe — und das Board wird sie an dem Tag tragen, an dem sie verifizierbar ist, sodass die Aufgabe dieser Seite von 'ein Fehlen erklären' zu 'echte Zahlen lesen' wechselt. Ein Datum für diese Ankündigung existiert noch nicht; [die PC-Release-Datum-Seite](/de/pc-release-date/) verfolgt bis dahin jede datierte offizielle Stellungnahme.",
+      "items": [
+        {
+          "title": "Die Antwort kippt, sie verblasst nicht",
+          "body": "'Kann ich es ausführen?' wird eine Frage mit einer echten Antwort: Vergleiche deinen Rechner mit den veröffentlichten Mindest- und empfohlenen Specs. Dieser Leitfaden bleibt als Handbuch zum Lesen nützlich — was eine Mindestanforderung verspricht, was eine empfohlene voraussetzt und wo die Lücke zwischen ihnen zählt."
+        },
+        {
+          "title": "Bis dahin ersetzt nichts",
+          "body": "Kein Leak, keine Schätzung und keine Port-Behauptung ersetzt eine Ankündigung, in welchem Format sie auch ankommt. Die Regel des Boards deckt das bereits ab: Der offizielle PC-Status wird ausschließlich auf Rockstars eigene Stellungnahme zurückgeführt, niemals auf Sekundärberichte darüber."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-hardware-column",
+      "title": "Wie du die Hardware-Spalte des Boards liest",
+      "body": "Auf dem Board beantwortet die Hardware-Spalte eine Frage: Auf welcher Maschine wurde dieser Wert gemeldet? 'Gemeldet auf' bedeutet genau das — die in der Quelle genannte Maschine, mit ihrem Prüfdatum — kein Klassen-Urteil über ein GPU-Modell und keine Kaufempfehlung. Zwei Zeilen können dieselbe Karte nennen und unterschiedliche Werte tragen, weil sich Build, Szene und Tag alle unterscheiden können. Deshalb existiert die Spalte: damit Gleiches mit Gleichem verglichen wird.",
+      "items": [
+        {
+          "title": "'Gemeldet auf' ist Herkunft, nicht Leistung",
+          "body": "Die Formulierung markiert, woher ein Wert stammt, nicht was die Hardware kann. Eine Karte, die in einer Zeile auftaucht, wird nicht gebenchmarkt, empfohlen oder befürwortet — sie ist die Maschine, auf der die Quelle den Test laufen ließ, nichts mehr."
+        },
+        {
+          "title": "Lies die Szene mit der Maschine",
+          "body": "Eine Framerate ohne ihre Szene kann mit keinem anderen Wert verglichen werden, deshalb hält das Board das Paar zusammen: Maschine, Szene, Wert, Stufe, Datum, Quelle. Wenn du eine Zahl vom Board zitierst, zitiere sie als Paar — eine Zahl für sich ist ein Satz mit fehlendem Subjekt."
+        },
+        {
+          "title": "Jeder Wert trägt seine Stufe",
+          "body": "Die Belegstufe hinter jedem Wert und die Einstufungsregeln, die sie bestimmen, sind auf der [Methoden-Seite](/methodology/) dargelegt. Prüfe die Stufe, bevor du die Zahl gewichtest — eine Messung aus einer Quelle, die jeder öffnen kann, und eine Selbstmeldung sind genau deshalb unterschiedlich beschriftet."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Kann mein PC GTA 6 jetzt ausführen?",
+      "answer": "Nein — und heute hat die Antwort nichts mit deinem Rechner zu tun. Kein öffentlicher Build erreicht auf irgendeiner Hardware spielbare Geschwindigkeit, also ändert kein Upgrade das Ergebnis. Hardware wird wieder relevant an dem Tag, an dem offizielle Anforderungen existieren, und die datierte Antwort des [Live-Statusboards](/) zeigt, wann das passiert."
+    },
+    {
+      "question": "Welche Specs wird der GTA 6 PC-Port brauchen?",
+      "answer": "Niemand außerhalb von Rockstar kann das sagen. Anforderungen schreibt ein Publisher gegen ausgelieferte Software, und es gibt noch nichts Ausgeliefertes, gegen das man sie schreiben könnte — jede kursierende Zahl ist heute ein Platzhalter, keine Spec. Wenn Rockstar echte Mindest- und empfohlene Specs veröffentlicht, ändert sich die Antwort dieser Seite mit ihnen."
+    },
+    {
+      "question": "Warum kann ich die Mindestanforderungs-Behauptung eines Ports nicht mit offiziellen Anforderungen vergleichen?",
+      "answer": "Weil eines von beiden rechenschaftspflichtig und reproduzierbar ist und das andere keines von beidem. Eine offizielle Anforderung beschreibt veröffentlichte Software, die jeder testen kann; eine Port-Behauptung beschreibt einen unveröffentlichten Build auf Hardware, die niemand außerhalb des Projekts verifiziert hat. Aufrichtig oder nicht — eine Behauptung, die niemand nachlaufen lassen kann, ist eine Meldung, weshalb das Board Meldungen einstuft statt sie neben Anforderungen zu listen."
+    },
+    {
+      "question": "Woher kommen die Framerate-Zahlen des Boards?",
+      "answer": "Aus den täglichen Prüfungen des Boards selbst. Jeder Wert wird aus seiner Originalquelle übernommen und mit der exakten Maschine und Szene veröffentlicht, auf der er gemessen wurde, mit seiner Belegstufe und seinem Prüfdatum — nichts wird geschätzt oder modelliert, also hat eine Zahl auf dem Board immer eine Quelle hinter sich. Du kannst die heutigen Werte auf dem [Live-Statusboard](/) lesen und die Behauptungen und Historie jedes Projekts auf der [Liste der getrackten Projekte](/projects/)."
+    }
+  ]
+}

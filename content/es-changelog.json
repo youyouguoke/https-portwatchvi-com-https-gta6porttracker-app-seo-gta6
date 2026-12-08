@@ -1,0 +1,75 @@
+{
+  "title": "Noticias y registro de cambios del port de GTA 6 para PC | GTA 6 Port Radar",
+  "description": "Un registro fechado de cada cambio en el tablero del port de GTA 6 para PC: proyectos agregados, filas vencidas o retiradas, cambios de estado y correcciones, cada uno con su fuente.",
+  "h1": "Registro de cambios del port de GTA 6 para PC",
+  "heroText": "El tablero te dice qué es verdad ahora; esta página es el registro fechado de cómo llegó a estarlo. Cada cambio al tablero — un proyecto agregado, una fila vencida o retirada, un estado modificado, una corrección publicada — se convierte en una entrada con fecha y su fuente pública adjunta. La primera entrada de abajo es la revisión más reciente, mostrada exactamente como el registro la presenta.",
+  "ctas": [
+    {
+      "label": "Abrir el tablero en vivo",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Enviar una corrección",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "todays-check",
+      "title": "La revisión de hoy",
+      "body": "El registro se lee de lo más reciente a lo más antiguo, así que la entrada de arriba responde las dos preguntas de quien vuelve a visitar: qué cambió en la revisión más reciente y en qué fecha se hizo esa revisión. La entrada de hoy está abajo, exactamente como el registro la presenta — nada reformateado para esta página.",
+      "items": [
+        {
+          "title": "24 November 2026 — Notificación DMCA de Take-Two",
+          "body": "Qué cambió: las filas de los proyectos cubiertos por la notificación salieron del tablero, registradas como retiradas en lugar de eliminadas. Revisado: 24 November 2026, durante la revisión de ese día. Fuente: la notificación DMCA de Take-Two, enlazada en la entrada del registro — la razón se puede leer directamente de la parte que la envió."
+        }
+      ]
+    },
+    {
+      "id": "what-gets-an-entry",
+      "title": "Qué genera una entrada",
+      "body": "El registro sigue al tablero, no al debate que hay a su alrededor: una afirmación que nunca cambia una fila no produce ninguna entrada. Los cambios que sí lo hacen son los que alteran lo que el tablero te está diciendo."
+    },
+    {
+      "id": "what-every-entry-carries",
+      "title": "Qué cambió, cuándo se revisó, de dónde vino",
+      "body": "Cada entrada lleva las mismas tres cosas, y nada las sustituye. Mira la entrada de hoy al inicio de esta página: el cambio se enuncia como el cambio, la fecha es la fecha de revisión que lo confirmó, y la fuente es un enlace al documento público detrás de él. Eso es lo que permite confiar en cualquier estado pasado o descartarlo por su fecha — una afirmación que circula sin su fecha es un rumor; la misma afirmación con su fecha y su fuente es un registro con el que puedes actuar o que puedes desechar."
+    },
+    {
+      "id": "one-running-record",
+      "title": "Un solo registro continuo",
+      "body": "Cada evento fechado que toca un proyecto listado llega al mismo registro, en orden de fecha — agregados, vencimientos, retiradas, cambios de estado, correcciones — así que la historia del tablero se puede leer en una sola secuencia en lugar de reconstruirse a partir de publicaciones y capturas. Nada de un evento se mantiene dos veces: la entrada lo fecha, y [la lista de proyectos](/projects/) lleva el estado actual de cada proyecto y su propia historia. Cuando una fila es retirada, el evento permanece en el registro después de que la fila salga del tablero — el tablero muestra lo que sobrevive; el registro muestra lo que pasó. La entrada del DMCA al inicio de esta página es el ejemplo más reciente."
+    },
+    {
+      "id": "check-rhythm",
+      "title": "El ritmo detrás del registro",
+      "body": "El registro solo está tan actualizado como la revisión detrás de él. Una vez al día, una persona vuelve a revisar las fuentes públicas sobre las que se sostiene cada fila; el registro anota los cambios, así que una revisión que no encuentra nada nuevo no agrega ninguna entrada — la entrada más reciente fecha el último cambio, mientras las filas del tablero llevan la fecha de la última revisión de cualquier modo. La otra forma en que aparecen entradas eres tú.",
+      "items": [
+        {
+          "title": "Qué vuelve a revisar la revisión diaria",
+          "body": "Comunicados oficiales, repositorios públicos de proyectos y publicaciones públicas de los autores de los proyectos — lo que haya cambiado en esas fuentes desde la última pasada es lo que anotan las entradas del día. [La página de método](/methodology/) describe la rutina y los niveles de evidencia en su totalidad."
+        },
+        {
+          "title": "Cómo una corrección de un visitante se convierte en entrada",
+          "body": "Repórtala a través de [la página de contacto](/contact/). Se revisa el mismo día; si se sostiene, la fila se corrige y el registro gana una entrada de corrección fechada propia — se conserva en lugar de sobrescribirse en silencio, para que el registro muestre la historia del tablero, incluidos sus errores."
+        }
+      ]
+    },
+    {
+      "id": "related-pages",
+      "title": "Páginas relacionadas",
+      "body": "Este registro fecha los cambios; [el tablero](/) lleva los estados actuales detrás de ellos, cada fila con su propia fecha de revisión y etiqueta de evidencia. [La lista de proyectos](/projects/) contiene la ficha completa de cada proyecto — estado actual, evidencia y el historial de retirados cuando el rastro público se ha apagado. [La página de método](/methodology/) explica cómo funcionan las revisiones y los niveles de evidencia, y [la página de contacto](/contact/) es donde una corrección empieza su camino hacia este registro. Y [quién opera GTA 6 Port Radar](/about/) dice quién mantiene el registro: la independencia del sitio, sus límites de alcance y lo que deliberadamente deja fuera."
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿La fecha de una entrada es el momento en que ocurrió el cambio?",
+      "answer": "Es la fecha de la revisión que lo confirmó. La revisión se hace una vez al día, así que un cambio se fecha el día en que una persona lo verificó — lo que puede ser posterior al minuto en que realmente ocurrió. Esa diferencia es deliberada: el registro prefiere ser honesto sobre su granularidad antes que reclamar una cobertura en tiempo real que no tiene."
+    },
+    {
+      "question": "¿Qué pasa con una entrada cuando su enlace fuente deja de funcionar?",
+      "answer": "La entrada permanece. El registro enlaza fuentes públicas en lugar de realojarlas, así que una notificación o una publicación puede desaparecer de la web mientras la entrada sigue ahí — el registro fechado de que el cambio ocurrió, con la fuente que lo respaldaba nombrada. Un enlace muerto bajo una fecha es en sí mismo un hallazgo, y la fecha es lo que mantiene el registro utilizable de cualquier modo."
+    }
+  ]
+}

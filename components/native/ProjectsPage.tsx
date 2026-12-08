@@ -1,8 +1,10 @@
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
-import { formatDay } from "@/lib/format";
+import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { mdInline } from "./Prose";
+import { mdInline } from "./Prose.tsx";
+import { projects, gpus } from "@/lib/tracker-data";
+import { splitLocalePath } from "@/lib/site-config";
 
 /** /projects/ — "GTA 6 PC Port Projects: The Full Tracked List". The same
  * article family as /methodology/: one dated article in the site's reading
@@ -24,7 +26,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
               {route.lastModified ? (
                 <p className="legal-updated">
                   <time dateTime={route.lastModified}>
-                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified) })}
+                    {formatMessage(t.lastUpdated, { date: formatDay(route.lastModified, localeTag(route.path)) })}
                   </time>
                 </p>
               ) : null}
@@ -67,6 +69,38 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 </section>
               ) : null}
             </div>
+            {/* Directory only on the en-authored page: under /zh/… the same
+             * component renders with English labels, and the detail pages it
+             * links exist in English only. */}
+            {splitLocalePath(route.path).locale ? null : (
+            <section id="project-pages" aria-labelledby="project-pages-h2" className="directory-block">
+              <h2 id="project-pages-h2">Project and hardware pages</h2>
+              <p>
+                Each tracked project and each tested GPU has its own page on this site with its
+                evidence, benchmarks and history. Open one directly, or compare the projects side
+                by side.
+              </p>
+              <ul className="page-directory">
+                {projects.map((project) => (
+                  <li key={project.slug}>
+                    <a href={`/projects/${project.slug}/`}>{project.name}</a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="page-directory">
+                <li>
+                  <a href="/compare/">Compare projects side by side</a>
+                </li>
+                {gpus.map((gpu) => (
+                  <li key={gpu.slug}>
+                    <a href={`/gpu-database/${gpu.slug}/`}>
+                      {gpu.manufacturer} {gpu.model} benchmarks
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            )}
             <p className="legal-back">
               <a className="quiet-link" href="/">
                 {t.backToBoard}
