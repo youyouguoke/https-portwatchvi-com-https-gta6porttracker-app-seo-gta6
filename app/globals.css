@@ -202,13 +202,13 @@ table.qa td:first-child { width: 42%; color: var(--text-quiet); }
 
 /* disclosure used on mobile for the Q/A table and the board intro; on the
    desktop the summary hides and the content stands open, as the comp draws */
-details.collapse > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; background: var(--surface); border-radius: var(--radius); cursor: pointer; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 15px; list-style: none; }
-details.collapse > summary::-webkit-details-marker { display: none; }
-details.collapse > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--text-quiet); border-bottom: 2px solid var(--text-quiet); transform: rotate(45deg); transition: transform 160ms ease; flex: none; }
-details.collapse[open] > summary::after { transform: rotate(-135deg); }
-details.collapse > .collapse-inner { padding-top: 8px; min-width: 0; }
+details.fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 16px; background: var(--surface); border-radius: var(--radius); cursor: pointer; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 15px; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--text-quiet); border-bottom: 2px solid var(--text-quiet); transform: rotate(45deg); transition: transform 160ms ease; flex: none; }
+details.fold[open] > summary::after { transform: rotate(-135deg); }
+details.fold > .collapse-inner { padding-top: 8px; min-width: 0; }
 @media (min-width: 901px) {
-  details.collapse.deskhide-summary > summary { display: none; }
+  details.fold.deskhide-summary > summary { display: none; }
 }
 
 /* mobile: the first screen is headline → two-line lede → tool, so the lede
@@ -681,8 +681,8 @@ html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
    intro itself stands open by default everywhere (QA run found its words
    hidden behind the closed disclosure at 390px): the heading keeps the
    summary's quiet voice, no fold remains. */
-.tool-section details.collapse.intro > summary { background: none; padding: 2px 0; min-height: 32px; font-size: 14px; }
-.collapse.always-open > .collapse-heading { margin: 0 0 2px; padding: 2px 0 0; min-height: 32px; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; line-height: 32px; }
+.tool-section details.fold.intro > summary { background: none; padding: 2px 0; min-height: 32px; font-size: 14px; }
+.fold.always-open > .collapse-heading { margin: 0 0 2px; padding: 2px 0 0; min-height: 32px; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; line-height: 32px; }
 
 /* Running measure everywhere: caps for blocks outside the prose column. */
 footer p, figure figcaption, .steps p { max-width: 72ch; }
