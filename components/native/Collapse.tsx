@@ -37,7 +37,7 @@ export function Collapse({
 
   if (alwaysOpen) {
     return (
-      <div className={"collapse always-open" + (className ? ` ${className}` : "")}>
+      <div className={"fold always-open" + (className ? ` ${className}` : "")}>
         <h3 className="collapse-heading">{summary}</h3>
         <div className="collapse-inner">{children}</div>
       </div>
@@ -45,7 +45,7 @@ export function Collapse({
   }
 
   return (
-    <details className={"collapse" + (className ? ` ${className}` : "")} open={open}>
+    <details className={"fold" + (className ? ` ${className}` : "")} open={open}>
       <summary>{summary}</summary>
       <div className="collapse-inner">{children}</div>
     </details>
