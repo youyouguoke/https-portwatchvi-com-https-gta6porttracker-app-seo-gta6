@@ -107,7 +107,7 @@
     },
     {
       "question": "Is it worth trying an unofficial port on my PC instead of waiting?",
-      "answer": "For actually playing the game, no: even the furthest builds sit far below playable speed, and the strongest one is private and cannot be tested. Unofficial builds also carry risks the official PC release will not — unverified code running on your machine, and projects that can vanish overnight: one DMCA notice in November 2026 disabled a port project along with 3,007 repositories. [Is the GTA 6 PC port safe?](/is-it-safe/) collects what is actually known about those risks, and [the changelog](/changelog/) logs every dated change on the board."
+      "answer": "For actually playing the game, no: even the furthest builds sit far below playable speed, and the strongest one is private and cannot be tested. Unofficial builds also carry risks the official PC release will not — unverified code running on your machine, and projects that can vanish overnight: one DMCA notice in November 2026 disabled a port project along with 3,007 repositories. [Whether running one of them is illegal](/is-running-a-gta-6-port-illegal/) is its own question: the legality guide reads the law and the takedown record separately from the risk question this answer covers. [Is the GTA 6 PC port safe?](/is-it-safe/) collects what is actually known about those risks, and [the changelog](/changelog/) logs every dated change on the board."
     }
   ]
 }

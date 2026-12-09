@@ -677,8 +677,12 @@ html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
 .verdict-row { display: block; }
 .verdict .answer-question { display: inline; max-width: none; margin: 0 14px 0 0; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.2; letter-spacing: 0; vertical-align: baseline; }
 
-/* The board intro toggle reads as a quiet line, not a second surface. */
+/* The board intro toggle reads as a quiet line, not a second surface. The
+   intro itself stands open by default everywhere (QA run found its words
+   hidden behind the closed disclosure at 390px): the heading keeps the
+   summary's quiet voice, no fold remains. */
 .tool-section details.collapse.intro > summary { background: none; padding: 2px 0; min-height: 32px; font-size: 14px; }
+.collapse.always-open > .collapse-heading { margin: 0 0 2px; padding: 2px 0 0; min-height: 32px; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; line-height: 32px; }
 
 /* Running measure everywhere: caps for blocks outside the prose column. */
 footer p, figure figcaption, .steps p { max-width: 72ch; }

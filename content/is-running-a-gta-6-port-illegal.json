@@ -1,0 +1,71 @@
+{
+  "title": "Is Running a GTA 6 PC Port Illegal? | GTA 6 Port Radar",
+  "description": "Straight answers on the legality of running GTA 6 console builds on PC: copyright basics, DMCA takedowns, and how it differs from using this tracker.",
+  "h1": "Is Running a GTA 6 PC Port Illegal?",
+  "heroText": "The short answer, as of this page's last check: there is no lawful official way to run GTA 6 on PC today, because Rockstar has not released or announced a PC version — every 'GTA 6 PC port' in circulation is an unofficial build of console code, and the law around playing one is genuinely unsettled. What is settled is the position of the rights holder: Take-Two, Rockstar's parent company, has already used a DMCA notice against public port projects, which puts unauthorized distribution squarely on the record. This page explains, in plain terms and without legal advice, what the law clearly reaches, what it does not, and why reading about a port's status here is a different activity from running one.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the safety guide",
+      "href": "/is-it-safe/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "copyright-basics",
+      "title": "What the law clearly reaches: copyright and DMCA",
+      "body": "Start with what is not ambiguous. GTA 6's code, assets and builds are copyrighted works owned by Rockstar and Take-Two. Copyright gives the owner exclusive control over copying and distributing that work — so making a console build run on PC, and especially sharing the result, operates on the owner's rights, not the player's.\n\nThe DMCA — the Digital Millennium Copyright Act, a United States law — is the rights holder's practical enforcement instrument. A DMCA takedown notice demands that hosting platforms and repositories remove material claimed to infringe copyright, and platforms almost always comply first and ask questions later. That is why port repositories vanish rather than get argued over: the process is designed for removal, not debate.\n\nOn the record so far: Take-Two issued a DMCA notice against unofficial GTA 6 port projects on 24 November 2026. That notice is a dated public fact, and this page reports it as such — it is not legal advice, and nothing here tells you what a court would decide about any specific project or person.",
+      "items": [
+        {
+          "title": "Distribution is the clear zone",
+          "body": "Sharing copyrighted game files — hosting them, mirroring them, re-uploading them — is the activity copyright law reaches most directly, and a DMCA notice is the standard response. The takedowns already issued against port projects happened on the distribution side, which is where enforcement lives."
+        },
+        {
+          "title": "Port projects themselves sit in contested ground",
+          "body": "A port project that reverse-engineers console code to run it on different hardware touches legal questions — about reverse engineering, circumvention and derivation — that have no clean, settled answer in this context. Some such projects have historically drawn takedowns anyway; the notice on record shows Take-Two treating them as infringing. Contested is not the same as safe."
+        },
+        {
+          "title": "Playing a build is the least-settled zone",
+          "body": "What the law does about someone who merely runs an obtained build, privately, has less precedent and more variables than the public debate admits. Unsettled is not a green light — the underlying build still originates from unauthorized copying, and the rights holder's enforcement posture is already public. This page cannot and does not declare anyone's personal conduct lawful."
+        }
+      ]
+    },
+    {
+      "id": "what-the-tracker-does",
+      "title": "Why reading a status board is different from running a port",
+      "body": "There is a real distinction between the activity this page explains and the activity the site performs, and it is worth making plainly. GTA 6 Port Radar is a reporting tool: it checks public sources daily, grades each claim's evidence, dates every verdict and records what changed. It answers the question 'what is the current, verifiable state of the unofficial port scene?' — the same question a news reader or a repo watcher would answer, just with the workings shown.\n\nWhat the site never does is participate in the activity copyright law reaches. It does not host, link or distribute game files, executables, disk images or magnet links. It does not route anyone to a download. Its subject is the public record — repositories, statements, dated evidence — not the files themselves. Reading a dated, sourced account of what projects claim is categorically different from obtaining or running a build, and the site's entire design is built on that line."
+    },
+    {
+      "id": "site-boundaries",
+      "title": "The site's boundaries, stated plainly",
+      "body": "So there is no ambiguity about what GTA 6 Port Radar is and is not:\n\n- No downloads, ever. The site hosts no game files and links to none — not to archives, not to mirrors, not to 'alternatives' when something is taken down.\n- No workarounds. It does not help bypass access controls, copy protection or platform restrictions, and it does not point to anything that does.\n- No endorsement, claimed or implied. GTA 6 Port Radar is independent. It is not affiliated with, sponsored by or endorsed by Rockstar Games or Take-Two Interactive, and nothing on the site should be read as their approval of unofficial ports — or of this tracker.\n- No legal advice. Pages like this one explain public facts and widely understood legal concepts so you can follow the situation. They are not counsel, and no answer here substitutes for one."
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go from here",
+      "body": "If the legal picture has settled your question about conduct, the practical questions are still open. The [live board](/) carries the current verified status of every tracked project — evidence grade, check date and source on each row — so what you now read about legality can be checked against what is actually on the public record today. If you are weighing the unofficial route itself, [the safety guide](/is-it-safe/) covers the risk side of the same evidence. And if you only want to know whether a given build would run on your machine, [the requirements checker](/can-i-run-it/) reads the publicly reported hardware conditions against your own specs — no files involved, just evidence.\n\nThe legal landscape can move: new takedowns, new statements, an official PC announcement that changes everything. When it does, this page's answer will be re-checked and dated — and until then, the board is where the verifiable record lives."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get in trouble just for playing a GTA 6 port on my PC?",
+      "answer": "This page cannot rule on anyone's personal legal exposure — that depends on jurisdiction, specifics and facts no general answer can weigh. What can be said is what is public: the rights holder has already enforced against port projects, and the conduct that law reaches most clearly is distribution, not private play. Unsettled is the honest verdict, not reassurance."
+    },
+    {
+      "question": "Are the port projects themselves illegal?",
+      "answer": "Their authors argue they are not; Take-Two's DMCA notice treats them as infringing. Whether a specific project is lawful is a contested legal question that only a court could settle — and the dated public record so far shows the rights holder acting on the position that they are not. This tracker reports that record; it does not adjudicate it."
+    },
+    {
+      "question": "Why do port repositories get taken down so fast?",
+      "answer": "Because the DMCA process is built for speed on the platform's side. When a rights holder sends a takedown notice, hosting platforms remove the material to keep their own legal protection — the appeal comes later, if at all. That is why a repo link that worked last week can be gone today, and why the board records takedown states rather than assuming links persist."
+    },
+    {
+      "question": "What does all this mean for me as a visitor to this site?",
+      "answer": "Practically: you can read every row, grade and source here without touching anything legally sensitive, because the site distributes information — status, evidence, history — and never game files. If you choose to look into the unofficial scene beyond reading about it, the legal and safety questions on this page and the safety guide are yours to weigh; the board's job is to make sure the facts you weigh them against are current and sourced."
+    }
+  ]
+}

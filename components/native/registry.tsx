@@ -11,6 +11,8 @@ import TermsPage from "./TermsPage.tsx";
 import MethodologyPage from "./MethodologyPage.tsx";
 import ProjectsPage from "./ProjectsPage.tsx";
 import IsItSafePage from "./IsItSafePage.tsx";
+import IsRunningAPortLegalPage from "./IsRunningAPortLegalPage.tsx";
+import PatchNotesPage from "./PatchNotesPage.tsx";
 import PcReleaseDatePage from "./PcReleaseDatePage.tsx";
 import CanIRunItPage from "./CanIRunItPage.tsx";
 import PerformancePage from "./PerformancePage.tsx";
@@ -43,6 +45,8 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/projects/": ProjectsPage,
   "/is-it-safe/": IsItSafePage,
+  "/is-running-a-gta-6-port-illegal/": IsRunningAPortLegalPage,
+  "/gta-6-patch-notes/": PatchNotesPage,
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
   "/performance/": PerformancePage,

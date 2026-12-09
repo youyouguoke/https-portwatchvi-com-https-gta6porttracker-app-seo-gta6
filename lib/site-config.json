@@ -1038,6 +1038,28 @@
       "navLabel": "Performance guide",
       "lastModified": "2026-12-07",
       "canonical": "/performance/"
+    },
+    {
+      "path": "/is-running-a-gta-6-port-illegal/",
+      "contentKey": "is-running-a-gta-6-port-illegal",
+      "role": "guide",
+      "title": "Is Running a GTA 6 PC Port Illegal? Legality Explained",
+      "description": "Straight answers on the legality of running GTA 6 console builds on PC: copyright basics, DMCA takedowns, and how it differs from using this tracker.",
+      "index": true,
+      "navLabel": "Is It Legal?",
+      "lastModified": "2026-12-09",
+      "canonical": "/is-running-a-gta-6-port-illegal/"
+    },
+    {
+      "path": "/gta-6-patch-notes/",
+      "contentKey": "gta-6-patch-notes",
+      "role": "guide",
+      "title": "GTA 6 Patch Notes: Every Official Title Update",
+      "description": "Every official GTA 6 title update since launch, dated and linked to Rockstar’s own notes, with why the console record matters to PC port watchers.",
+      "index": true,
+      "navLabel": "Patch notes",
+      "lastModified": "2026-12-09",
+      "canonical": "/gta-6-patch-notes/"
     }
   ],
   "nav": [
@@ -1054,6 +1076,10 @@
       "href": "/is-it-safe/"
     },
     {
+      "label": "Is It Legal?",
+      "href": "/is-running-a-gta-6-port-illegal/"
+    },
+    {
       "label": "Can I Run It",
       "href": "/can-i-run-it/"
     },
@@ -1064,6 +1090,10 @@
     {
       "label": "Changelog",
       "href": "/changelog/"
+    },
+    {
+      "label": "Patch notes",
+      "href": "/gta-6-patch-notes/"
     },
     {
       "label": "About",
@@ -1986,6 +2016,10 @@
         {
           "label": "Changelog",
           "href": "/changelog/"
+        },
+        {
+          "label": "Patch notes",
+          "href": "/gta-6-patch-notes/"
         },
         {
           "label": "About",

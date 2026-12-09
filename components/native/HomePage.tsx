@@ -94,7 +94,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 evidenceOptions={evidenceOptions}
               />
 
-          <Collapse className="intro" deskOpen={false} summary={t.boardIntroSummary}>
+          <Collapse className="intro" alwaysOpen summary={t.boardIntroSummary}>
                   <p className="section-intro">{mdInline(board.body)}</p>
                   {board.items?.map((item) => (
                     <div className="mini-card" key={item.title}>
