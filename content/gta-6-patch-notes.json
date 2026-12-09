@@ -1,0 +1,83 @@
+{
+  "title": "GTA 6 Patch Notes: Every Official Title Update | GTA 6 Port Radar",
+  "description": "Every official GTA 6 title update since launch, dated and linked to Rockstar's own notes, and why the console patch record matters to PC port watchers.",
+  "h1": "GTA 6 Patch Notes: Every Official Title Update, Dated",
+  "heroText": "The official record in one place, newest first: every title update Rockstar has shipped for GTA 6 since the console launch, each dated and linked to its original source. There are no PC patch notes to track — Rockstar has announced no PC version — but the console record belongs on this site all the same: the unofficial ports are built against the console build, so every title update shifts the target they chase.",
+  "ctas": [
+    {
+      "label": "Back to the live status board",
+      "href": "/"
+    },
+    {
+      "label": "Read the site's own changelog",
+      "href": "/changelog/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-a-port-site-tracks-patch-notes",
+      "title": "Why a port site tracks console patch notes",
+      "body": "This site watches GTA 6 on PC — but the game exists on PS5 and Xbox Series X|S, and every unofficial port is an attempt to run that console build on PC hardware. An official title update changes the build the ports are built against: compatibility a project verified against the launch binary can drift when Rockstar ships a patch, and the board logs what each project says about it. The patch record also answers the question this site is asked most — whether there is official PC news. So far there is none, and every entry below is one more dated demonstration of it: official facts are checkable, and when there is no official news, this site does not invent one."
+    },
+    {
+      "id": "the-timeline",
+      "title": "The official title update timeline",
+      "body": "Newest first. Every entry names its date and links the original — Rockstar's own notes where they exist, the dated outlet report where they do not.",
+      "items": [
+        {
+          "title": "8 December 2026 — Title Update 930.087.001 (PS5, Xbox Series X|S)",
+          "body": "The first fully documented title update: Rockstar published [the official notes](https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s) and announced the rollout on [Rockstar Support](https://x.com/RockstarSupport/status/2130346176981402105). The headline fixes unblock mission progress on Fully Catered, Power Play and The Cartel Heist, alongside autosave and wanted-level corrections, a heat-haze fix, merged or invisible player models restored, a phone-map clipping fix, and level-of-detail pop and cut-off text corrections. [Shacknews' summary](https://www.shacknews.com/article/151573/grand-theft-auto-6-title-update-930087001-patch-notes) reads the same notes."
+        },
+        {
+          "title": "23 November 2026 — the first post-launch patch, rolling out in waves",
+          "body": "Four days after launch, GTA 6's first patch began reaching players in waves rather than all at once, and the Xbox Series X|S build — update 01.002.002 — went live with no official patch notes published. The dated log at [Cutscene Wire](https://cutscenewire.com/games/gta-6/patch-notes/) keeps each report's timestamp and outlet: Push Square timed the PS5 rollout at 12:30 UTC, IGN reported the notes-free rollout at 13:07 UTC, and Pure Xbox confirmed 01.002.002 live on Xbox Series X|S at 14:50 UTC. The absence of notes is part of the record too: not every update ships itemized, which is why this timeline dates entries by when they landed, not by what they promised."
+        },
+        {
+          "title": "19 November 2026 — launch, without a PC edition",
+          "body": "GTA 6 released on PS5 and Xbox Series X|S. No PC version was announced then or since — the [PC release-date page](/pc-release-date/) tracks the official statements and the window the evidence supports. The date matters here as a build marker: the launch binary is the baseline the earliest unofficial ports were built against."
+        },
+        {
+          "title": "18 November 2026 — the day-one firmware requirement",
+          "body": "The day before launch, Push Square reported that GTA 6 requires PS5 system software v14.23.00 to play — part of the launch record because it shows the console build and its platform requirements were being documented publicly from the start, which is exactly the kind of official trace this site's evidence ladder is built on."
+        }
+      ]
+    },
+    {
+      "id": "where-these-entries-come-from",
+      "title": "Where these entries come from",
+      "body": "Only official and linkable sources make this timeline: [Rockstar Newswire](https://www.rockstargames.com/newswire) for announcements, [Rockstar Support](https://support.rockstargames.com/) for patch notes and known issues, and dated outlet reports for the updates that ship without notes. The same rule the board applies to every project row — a claim is only as good as the original it links — applies here entry by entry. When the next title update lands, it joins at the top with its date and its source."
+    },
+    {
+      "id": "why-there-are-no-pc-patch-notes",
+      "title": "Why there are no PC patch notes",
+      "body": "Because there is no PC version to patch. Every title update Rockstar has shipped targets PS5 and Xbox Series X|S, and no official PC release has been announced. Pages that promise GTA 6 PC patch notes are describing a product that does not exist — the same trap this site documents on the safety page, where the promised download is the bait. When Rockstar ever announces a PC edition, this page's record will be the first place the change shows: a title update entry, dated and sourced, or the [PC release-date page](/pc-release-date/) moving from no statement to a statement."
+    },
+    {
+      "id": "where-to-go-next",
+      "title": "Where to go next",
+      "body": "The [live status board](/) shows how each unofficial port project is doing against the current console build. The [site changelog](/changelog/) records how the board itself has grown. If your question is whether a port is safe to run, read [Is the GTA 6 PC port safe?](/is-it-safe/) — and whether [running one is illegal](/is-running-a-gta-6-port-illegal/) is the law page's question, not this page's. If you want to know what a port would demand of your hardware, the [can-you-run-it guide](/can-i-run-it/) answers with tested numbers."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a GTA 6 PC patch?",
+      "answer": "No. There is no PC version of GTA 6, so there are no PC patch notes. Every official title update so far — including Title Update 930.087.001 on 8 December 2026 — targets PS5 and Xbox Series X|S."
+    },
+    {
+      "question": "What did the latest GTA 6 update fix?",
+      "answer": "Title Update 930.087.001, shipped on 8 December 2026, unblocked mission progress on Fully Catered, Power Play and The Cartel Heist, and corrected autosave and wanted-level behaviour, heat haze, merged or invisible player models, a phone-map clipping issue, level-of-detail pop and cut-off text. [Rockstar's official notes](https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s) carry the full list."
+    },
+    {
+      "question": "Why does a port tracker list console patch notes?",
+      "answer": "Because the unofficial ports are built against the console build. Each title update can shift what a project is chasing, and the dated patch record is also the clearest running proof that Rockstar has announced no PC version."
+    },
+    {
+      "question": "When is the next GTA 6 title update?",
+      "answer": "No date has been announced. When it ships, it joins the top of this timeline with its date and its original source — official notes where Rockstar publishes them, a dated report where it does not."
+    },
+    {
+      "question": "Do title updates affect the unofficial PC ports?",
+      "answer": "They can: a port verified against one console build may need work after the build changes. What each project says about the current build is tracked on [the board](/), row by row, with the project's own statement as the source."
+    }
+  ]
+}
