@@ -83,7 +83,8 @@
           "navLabel": "首页",
           "title": "GTA 6 PC 移植版现状：哪些是真的，哪些是烟雾弹",
           "description": "独立追踪 GTA 6 PC 移植版：每个项目、证据、已验证 FPS 和核查日期。不提供下载。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/projects/",
@@ -91,7 +92,8 @@
           "navLabel": "项目",
           "title": "GTA 6 PC 移植项目：状态与证据",
           "description": "每个公开的 GTA 6 PC 移植项目——当前状态、证据等级、最近核实的变化以及下架历史。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/methodology/",
@@ -99,7 +101,8 @@
           "navLabel": "方法论",
           "title": "方法论：我们如何核实 GTA 6 移植进度",
           "description": "GTA 6 Port Radar 如何评定证据、核实 FPS、复查来源并纠正错误。证据的边界比标题更重要。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/is-it-safe/",
@@ -107,7 +110,8 @@
           "navLabel": "安全吗？",
           "title": "GTA 6 PC 移植版安全吗？证据显示的事实",
           "description": "下载 GTA 6 PC 移植版有风险吗？关于文件、骗局和法律风险的证据，附核查日期。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/can-i-run-it/",
@@ -115,7 +119,8 @@
           "navLabel": "配置够吗？",
           "title": "你的电脑能跑 GTA 6 移植版吗？基准测试说明",
           "description": "你的电脑能跑 GTA 6 移植版吗？按 GPU 分类的已验证基准测试、它们的含义，以及目前还无法确定的事。没有编造的配置要求。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/pc-release-date/",
@@ -123,7 +128,8 @@
           "navLabel": "PC 发售日",
           "title": "GTA 6 何时登陆 PC？截至 2026-11-27 的官方状态",
           "description": "GTA 6 何时登陆 PC？Rockstar 与 Take-Two 的官方状态、11 月 10 日的爆料，以及为何仍无确认日期。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/changelog/",
@@ -131,7 +137,8 @@
           "navLabel": "更新日志",
           "title": "更新日志：看板的每一次变化",
           "description": "GTA 6 PC 移植看板的每一次变化，按时间倒序：新结论、移除的行、更正和来源。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/about/",
@@ -139,7 +146,8 @@
           "navLabel": "关于",
           "title": "关于 GTA 6 Port Radar：谁在运营、如何运作",
           "description": "谁在运营 GTA 6 Port Radar、看板如何工作，以及本站为何独立于 Rockstar 和 Take-Two。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/contact/",
@@ -147,7 +155,8 @@
           "navLabel": "联系",
           "title": "联系我们：更正、失效链接与媒体垂询",
           "description": "发现过时的行、失效的来源或遗漏的项目？写给我们。更正优先回复。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/privacy/",
@@ -155,7 +164,8 @@
           "navLabel": "隐私政策",
           "title": "隐私政策",
           "description": "GTA 6 Port Radar 保存哪些数据：仅保存自愿提交的联系消息，最长 90 天，无追踪器、无 Cookie。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/terms/",
@@ -163,7 +173,8 @@
           "navLabel": "使用条款",
           "title": "使用条款",
           "description": "使用 GTA 6 Port Radar 的规则：独立追踪网站，不提供下载，与 Rockstar 和 Take-Two 无关联。",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         }
       ]
     },
@@ -244,7 +255,8 @@
           "navLabel": "Start",
           "title": "GTA 6 PC-Port Status: was läuft und was ist heiße Luft",
           "description": "Unabhängiger Tracker zum GTA 6 PC-Port: jedes Projekt, seine Belege, verifizierte FPS und Prüfdaten. Keine Downloads.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/projects/",
@@ -252,7 +264,8 @@
           "navLabel": "Projekte",
           "title": "GTA 6 PC-Port-Projekte: Status und Belege",
           "description": "Jedes öffentliche GTA 6 PC-Port-Projekt — aktueller Status, Belegstufe, letzte geprüfte Änderung und Entfernungshistorie.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/methodology/",
@@ -260,7 +273,8 @@
           "navLabel": "Methodik",
           "title": "Methodik: Wie wir den GTA 6 Port-Fortschritt prüfen",
           "description": "Wie GTA 6 Port Radar Belege einstuft, FPS verifiziert, Quellen prüft und Fehler korrigiert. Die Grenzen der Belege zählen mehr als die Schlagzeile.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/is-it-safe/",
@@ -268,7 +282,8 @@
           "navLabel": "Ist es sicher?",
           "title": "Ist der GTA 6 PC-Port sicher? Was die Belege zeigen",
           "description": "Kann man den GTA 6 PC-Port gefahrlos laden? Was die Belege über Dateien, Betrug und rechtliches Risiko zeigen — mit Prüfdaten.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/can-i-run-it/",
@@ -276,7 +291,8 @@
           "navLabel": "Läuft es bei mir?",
           "title": "Läuft der GTA 6 Port auf deinem PC? Was Benchmarks zeigen",
           "description": "Läuft der GTA 6 Port auf deinem PC? Verifizierte Benchmarks pro GPU, was sie bedeuten und was noch niemand wissen kann. Ohne erfundene Anforderungen.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/pc-release-date/",
@@ -284,7 +300,8 @@
           "navLabel": "PC-Release",
           "title": "Wann erscheint GTA 6 für PC? Offizieller Stand vom 27.11.2026",
           "description": "Wann kommt GTA 6 auf den PC? Offizieller Stand von Rockstar und Take-Two, das Leak vom 10. November und warum es kein bestätigtes Datum gibt.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/changelog/",
@@ -292,7 +309,8 @@
           "navLabel": "Änderungen",
           "title": "Änderungsprotokoll: jede Board-Aktualisierung",
           "description": "Jede Änderung am GTA 6 PC-Port-Board, neueste zuerst: neue Urteile, entfernte Zeilen, Korrekturen und Quellen.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/about/",
@@ -300,7 +318,8 @@
           "navLabel": "Über uns",
           "title": "Über GTA 6 Port Radar: wer dahintersteht und wie es läuft",
           "description": "Wer hinter GTA 6 Port Radar steht, wie das Board arbeitet und warum die Seite unabhängig von Rockstar und Take-Two ist.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/contact/",
@@ -308,7 +327,8 @@
           "navLabel": "Kontakt",
           "title": "Kontakt: Korrekturen, tote Links und Presse",
           "description": "Veraltete Zeile, tote Quelle oder fehlendes Projekt gefunden? Schreib uns. Korrekturen werden zuerst beantwortet.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/privacy/",
@@ -316,7 +336,8 @@
           "navLabel": "Datenschutz",
           "title": "Datenschutzerklärung",
           "description": "Welche Daten GTA 6 Port Radar speichert: nur freiwillige Kontaktnachrichten, maximal 90 Tage, keine Tracker, keine Cookies.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         },
         {
           "path": "/terms/",
@@ -324,7 +345,8 @@
           "navLabel": "Nutzungsbedingungen",
           "title": "Nutzungsbedingungen",
           "description": "Die Regeln für GTA 6 Port Radar: unabhängige Tracking-Website, keine Downloads, keine Verbindung zu Rockstar oder Take-Two.",
-          "lastModified": "2026-12-01"
+          "lastModified": "2026-12-01",
+          "index": true
         }
       ]
     },
@@ -406,7 +428,8 @@
           "title": "Estado del port de GTA 6 para PC: qué funciona y qué es humo",
           "description": "Seguimiento independiente del port de GTA 6 para PC: cada proyecto, su evidencia, sus FPS verificados y las fechas en que se comprobó. Sin descargas.",
           "lastModified": "2026-12-05",
-          "sourceHash": "25a002235be92e13"
+          "sourceHash": "25a002235be92e13",
+          "index": true
         },
         {
           "path": "/projects/",
@@ -415,7 +438,8 @@
           "title": "Proyectos del port de GTA 6 para PC: estado y evidencia",
           "description": "Cada proyecto público del port de GTA 6 para PC — estado actual, nivel de evidencia, último cambio verificado e historial de retiradas.",
           "lastModified": "2026-12-05",
-          "sourceHash": "9bac40872d836cbf"
+          "sourceHash": "9bac40872d836cbf",
+          "index": true
         },
         {
           "path": "/methodology/",
@@ -424,7 +448,8 @@
           "title": "Metodología: cómo verificamos el progreso del port de GTA 6",
           "description": "Cómo GTA 6 Port Radar clasifica la evidencia, verifica FPS, revisa fuentes y corrige errores. Los límites de la evidencia importan más que el titular.",
           "lastModified": "2026-12-05",
-          "sourceHash": "13ad35f89ce2f1ee"
+          "sourceHash": "13ad35f89ce2f1ee",
+          "index": true
         },
         {
           "path": "/is-it-safe/",
@@ -433,7 +458,8 @@
           "title": "¿Es seguro el port de GTA 6 para PC? Lo que muestra la evidencia",
           "description": "¿Se puede descargar el port de GTA 6 para PC sin riesgo? Lo que muestra la evidencia sobre archivos, estafas y riesgo legal, comprobado en fechas concretas.",
           "lastModified": "2026-12-05",
-          "sourceHash": "bc001205e4ad0ef9"
+          "sourceHash": "bc001205e4ad0ef9",
+          "index": true
         },
         {
           "path": "/can-i-run-it/",
@@ -442,7 +468,8 @@
           "title": "¿Podrá mi PC con el port de GTA 6? Lo que miden los benchmarks",
           "description": "¿Podrá correr tu PC el port de GTA 6? Los benchmarks verificados por GPU, qué implican y qué no se puede saber todavía. Sin requisitos inventados.",
           "lastModified": "2026-12-05",
-          "sourceHash": "fb72cc011a264681"
+          "sourceHash": "fb72cc011a264681",
+          "index": true
         },
         {
           "path": "/pc-release-date/",
@@ -451,7 +478,8 @@
           "title": "¿Cuándo sale GTA 6 para PC? Estado oficial al 27 nov 2026",
           "description": "¿Cuándo saldrá GTA 6 en PC? Estado oficial de Rockstar y Take-Two, la filtración del 10 de noviembre y por qué no hay fecha confirmada.",
           "lastModified": "2026-12-05",
-          "sourceHash": "cff7ddc90f4ac8ff"
+          "sourceHash": "cff7ddc90f4ac8ff",
+          "index": true
         },
         {
           "path": "/changelog/",
@@ -460,7 +488,8 @@
           "title": "Registro de cambios: cada actualización del tablero",
           "description": "Cada cambio del tablero del port de GTA 6 para PC, del más reciente al más antiguo: veredictos nuevos, filas retiradas, correcciones y fuentes.",
           "lastModified": "2026-12-05",
-          "sourceHash": "be883299dd41b9b5"
+          "sourceHash": "be883299dd41b9b5",
+          "index": true
         },
         {
           "path": "/about/",
@@ -469,7 +498,8 @@
           "title": "Acerca de GTA 6 Port Radar: quién lo hace y cómo funciona",
           "description": "Quién está detrás de GTA 6 Port Radar, cómo trabaja el tablero y por qué el sitio es independiente de Rockstar y Take-Two.",
           "lastModified": "2026-12-05",
-          "sourceHash": "14d6ebfd85cd92c4"
+          "sourceHash": "14d6ebfd85cd92c4",
+          "index": true
         },
         {
           "path": "/contact/",
@@ -478,7 +508,8 @@
           "title": "Contacto: correcciones, filas muertas y prensa",
           "description": "¿Encontraste una fila desactualizada, una fuente muerta o un proyecto que falta? Escríbenos. Las correcciones se responden primero.",
           "lastModified": "2026-12-05",
-          "sourceHash": "a2797da111cb0b5b"
+          "sourceHash": "a2797da111cb0b5b",
+          "index": true
         },
         {
           "path": "/privacy/",
@@ -487,7 +518,8 @@
           "title": "Política de privacidad",
           "description": "Qué datos guarda GTA 6 Port Radar: solo mensajes de contacto voluntarios, 90 días como máximo, sin rastreadores ni cookies.",
           "lastModified": "2026-12-05",
-          "sourceHash": "13ce0996e8e9671e"
+          "sourceHash": "13ce0996e8e9671e",
+          "index": true
         },
         {
           "path": "/terms/",
@@ -496,7 +528,8 @@
           "title": "Términos de uso",
           "description": "Las reglas para usar GTA 6 Port Radar: sitio independiente de seguimiento, sin descargas, sin afiliación con Rockstar ni Take-Two.",
           "lastModified": "2026-12-05",
-          "sourceHash": "57f57361a289da7a"
+          "sourceHash": "57f57361a289da7a",
+          "index": true
         }
       ]
     },
@@ -578,7 +611,8 @@
           "title": "Статус PC-порта GTA 6: что работает, а что нет",
           "description": "Независимый трекер PC-порта GTA 6: каждый проект, его доказательства, подтверждённые FPS и даты проверок. Без загрузок.",
           "lastModified": "2026-12-05",
-          "sourceHash": "25a002235be92e13"
+          "sourceHash": "25a002235be92e13",
+          "index": true
         },
         {
           "path": "/projects/",
@@ -587,7 +621,8 @@
           "title": "Проекты PC-порта GTA 6: статус и доказательства",
           "description": "Каждый публичный проект PC-порта GTA 6 — текущий статус, уровень доказательств, последнее проверенное изменение и история удалений.",
           "lastModified": "2026-12-05",
-          "sourceHash": "9bac40872d836cbf"
+          "sourceHash": "9bac40872d836cbf",
+          "index": true
         },
         {
           "path": "/methodology/",
@@ -596,7 +631,8 @@
           "title": "Методология: как мы проверяем прогресс порта GTA 6",
           "description": "Как GTA 6 Port Radar оценивает доказательства, проверяет FPS, перепроверяет источники и исправляет ошибки. Границы доказательств важнее заголовка.",
           "lastModified": "2026-12-05",
-          "sourceHash": "13ad35f89ce2f1ee"
+          "sourceHash": "13ad35f89ce2f1ee",
+          "index": true
         },
         {
           "path": "/is-it-safe/",
@@ -605,7 +641,8 @@
           "title": "Безопасен ли PC-порт GTA 6? Что показывают доказательства",
           "description": "Можно ли без риска скачать PC-порт GTA 6? Что доказательства говорят о файлах, мошенничестве и юридических рисках — с датами проверок.",
           "lastModified": "2026-12-05",
-          "sourceHash": "bc001205e4ad0ef9"
+          "sourceHash": "bc001205e4ad0ef9",
+          "index": true
         },
         {
           "path": "/can-i-run-it/",
@@ -614,7 +651,8 @@
           "title": "Потянет ли ваш ПК порт GTA 6? Что измеряют бенчмарки",
           "description": "Потянет ли ваш ПК порт GTA 6? Подтверждённые бенчмарки по GPU, что они значат и чего пока узнать нельзя. Без выдуманных требований.",
           "lastModified": "2026-12-05",
-          "sourceHash": "fb72cc011a264681"
+          "sourceHash": "fb72cc011a264681",
+          "index": true
         },
         {
           "path": "/pc-release-date/",
@@ -623,7 +661,8 @@
           "title": "Когда GTA 6 выйдет на ПК? Официальный статус на 27.11.2026",
           "description": "Когда GTA 6 выйдет на ПК? Официальный статус Rockstar и Take-Two, утечка 10 ноября и почему подтверждённой даты нет.",
           "lastModified": "2026-12-05",
-          "sourceHash": "cff7ddc90f4ac8ff"
+          "sourceHash": "cff7ddc90f4ac8ff",
+          "index": true
         },
         {
           "path": "/changelog/",
@@ -632,7 +671,8 @@
           "title": "Журнал изменений: каждое обновление доски",
           "description": "Каждое изменение доски PC-порта GTA 6, от новых к старым: новые вердикты, удалённые строки, исправления и источники.",
           "lastModified": "2026-12-05",
-          "sourceHash": "be883299dd41b9b5"
+          "sourceHash": "be883299dd41b9b5",
+          "index": true
         },
         {
           "path": "/about/",
@@ -641,7 +681,8 @@
           "title": "О GTA 6 Port Radar: кто ведёт и как это работает",
           "description": "Кто стоит за GTA 6 Port Radar, как работает доска и почему сайт независим от Rockstar и Take-Two.",
           "lastModified": "2026-12-05",
-          "sourceHash": "14d6ebfd85cd92c4"
+          "sourceHash": "14d6ebfd85cd92c4",
+          "index": true
         },
         {
           "path": "/contact/",
@@ -650,7 +691,8 @@
           "title": "Контакты: исправления, мёртвые ссылки и пресса",
           "description": "Нашли устаревшую строку, мёртвый источник или пропущенный проект? Напишите нам. Исправления обрабатываются в первую очередь.",
           "lastModified": "2026-12-05",
-          "sourceHash": "a2797da111cb0b5b"
+          "sourceHash": "a2797da111cb0b5b",
+          "index": true
         },
         {
           "path": "/privacy/",
@@ -659,7 +701,8 @@
           "title": "Политика конфиденциальности",
           "description": "Какие данные хранит GTA 6 Port Radar: только добровольные сообщения через форму, максимум 90 дней, без трекеров и cookies.",
           "lastModified": "2026-12-05",
-          "sourceHash": "13ce0996e8e9671e"
+          "sourceHash": "13ce0996e8e9671e",
+          "index": true
         },
         {
           "path": "/terms/",
@@ -668,7 +711,8 @@
           "title": "Условия использования",
           "description": "Правила использования GTA 6 Port Radar: независимый трекинговый сайт, без загрузок, без связи с Rockstar и Take-Two.",
           "lastModified": "2026-12-05",
-          "sourceHash": "57f57361a289da7a"
+          "sourceHash": "57f57361a289da7a",
+          "index": true
         }
       ]
     }
