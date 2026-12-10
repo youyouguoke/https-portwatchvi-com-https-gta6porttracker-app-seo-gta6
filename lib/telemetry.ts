@@ -5,10 +5,13 @@
 // answers, unused). reportEvent appends to window.__shipsiteEvents — the
 // page's local line, readable in the browser — and then forwards the same
 // event to the owner's connected Plausible (the script
-// components/site/AnalyticsTags.tsx appends with data-domain
-// gta6portradar.app, production builds only) as a custom window event: the
-// plan's measurement contract sends task_start, task_complete and export to
-// the analytics platform and the site's own record alike. page_view is the
+// components/site/AnalyticsTags.tsx appends, production builds only) as a
+// custom window event, and to the owner's Microsoft Clarity:
+// clarity("event", name) then clarity("set", "funnel_step", name), so
+// Clarity's recordings can be opened filtered on what the visitor did
+// (Studio opens them filtered on task_start, checkout). The plan's
+// measurement contract sends task_start, task_complete and export to the
+// analytics platforms and the site's own record alike. page_view is the
 // one exception — the Plausible script counts pageviews itself, and
 // forwarding ours would double-count.
 
@@ -19,6 +22,14 @@ type EventProps = Record<string, string | number | boolean>;
 type PlausibleFn = ((eventName: string, options?: { props?: Record<string, string> }) => void) & {
   q?: unknown[];
 };
+
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+declare global {
+  interface Window {
+    clarity?: ClarityFn;
+  }
+}
 
 const SESSION_ENTRANCE_KEY = "gta6pr-entrance";
 
@@ -36,6 +47,7 @@ export function reportEvent(name: string, props: EventProps = {}): void {
   }
   win.__shipsiteEvents.push({ name, path, at, props: trimmed });
   if (name !== "page_view") forwardToPlausible(name, trimmed);
+  forwardToClarity(name);
 }
 
 /**
@@ -68,6 +80,39 @@ function forwardToPlausible(name: string, props: EventProps): void {
     // Analytics must never take the tool down with it: the local
     // __shipsiteEvents line above already recorded the event, so a failure
     // here (a blocked script, a storage error) is swallowed.
+  }
+}
+
+/**
+ * Forward one event to the owner's connected Microsoft Clarity, the way the
+ * plan's Events section asks: clarity("event", name) marks the moment in
+ * Clarity's recordings, and clarity("set", "funnel_step", name) tags the
+ * visitor's session with the step, so Studio opens recordings filtered on
+ * what the visitor did (task_start, checkout). Fires on production builds
+ * only — the Clarity script itself loads behind the same gate in
+ * AnalyticsTags.tsx — and only when the config carries the clarity tag.
+ * The calls stay literal. If the script has not arrived yet, the same queue
+ * stub AnalyticsTags.tsx installs is installed here, so an event the
+ * visitor fires before the script loads waits in clarity.q and is drained
+ * on load; never throws, never blocks the caller.
+ */
+function forwardToClarity(name: string): void {
+  if (typeof window === "undefined" || isPreviewDeployment()) return;
+  try {
+    if (!siteConfig.analyticsTags?.clarity) return;
+    if (!window.clarity) {
+      const clarityStub = function clarityStubFn(...args: unknown[]) {
+        const stub = clarityStubFn as ClarityFn;
+        stub.q = stub.q || [];
+        stub.q.push(args);
+      } as ClarityFn;
+      window.clarity = clarityStub;
+    }
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // Analytics must never take the tool down with it; __shipsiteEvents
+    // already recorded the event.
   }
 }
 
