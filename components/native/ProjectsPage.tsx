@@ -42,6 +42,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                     {secondaryCta.label}
                   </a>
                 ) : null}
+                <a className="quiet-link" href="/can-i-run-it/">can i run a gta 6 port</a>
               </div>
             </div>
             <div className="legal-body">
