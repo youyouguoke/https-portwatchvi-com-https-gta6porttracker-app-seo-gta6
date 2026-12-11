@@ -273,17 +273,6 @@
       ]
     },
     {
-      "id": "reading",
-      "title": "Cómo leer el tablero",
-      "body": "Dos minutos de orientación y las filas de arriba dejan de ser un muro de números.",
-      "items": [
-        {
-          "title": "Los niveles de evidencia",
-          "body": "Cada fila lleva dos marcas: una etiqueta de nivel — declaración oficial, repositorio verificable, afirmación del autor o rumor de la comunidad — que dice de qué tipo de fuente procede su afirmación, y un sello de estado — Verificado, Reportado, Sin confirmar o Caducado — que dice si pudimos volver a comprobarlo nosotros mismos. Los niveles acompañan a la afirmación en todas partes: una fila de tabla, una entrada de la línea de tiempo, una nota de hito. Una afirmación en esta página que no lleva un nivel al lado es contexto, no estado."
-        }
-      ]
-    },
-    {
       "id": "about",
       "title": "Cómo funciona este tablero y quién lo gestiona",
       "body": "GTA 6 Port Radar es un sitio independiente gestionado por su dueño. Existe para una sola tarea: decirte, en cualquier día, qué tan lejos están realmente los proyectos del port de GTA 6 para PC, y dejarte verificar cada línea por ti mismo. El tablero se revisa a diario a mano contra los README de los proyectos, transmisiones públicas y reportes de la comunidad, y cada fila conserva la fecha en que se revisó para que las afirmaciones viejas envejezcan a la vista. Lo que el sitio hace con tus datos está en la versión corta de nuestra [política de privacidad](/privacy/), y lo que puedes hacer con el tablero está en nuestros [términos](/terms/). GTA 6 Port Radar es un rastreador no oficial hecho por fans. Sin afiliación, patrocinio ni respaldo de Rockstar Games o Take-Two Interactive.",
@@ -312,44 +301,6 @@
         {
           "body": "La build privada de CGBJ está en unos 25 FPS en una sesión observada, la afirmación reportada más profunda de todo el tablero. Como su código es cerrado, ningún visitante puede reproducir la sesión, así que la fila se queda etiquetada en el nivel más alto que su evidencia sostiene, y no más arriba.",
           "title": "Privado y no verificable"
-        }
-      ]
-    },
-    {
-      "id": "sources",
-      "title": "Lo que leemos todos los días",
-      "body": "El tablero solo es tan bueno como sus insumos, así que los insumos tienen nombre.",
-      "items": [
-        {
-          "title": "Los propios proyectos",
-          "body": "README, historiales de commits y registros de cambios de repositorios públicos. Un hito entra al tablero con su propia fecha y redacción antes de recibir cualquier etiqueta nuestra."
-        },
-        {
-          "title": "Sesiones grabadas",
-          "body": "Transmisiones públicas y metraje capturado, que es lo que convierte una afirmación en un número verificado. Un FPS sin una escena y una máquina asociadas no entra a la tabla."
-        },
-        {
-          "title": "Lo que no contamos",
-          "body": "Los hilos de rumores, las publicaciones de predicciones y las capturas de segunda mano son contexto, no estado. Nunca mueven una fila, y un hito basado solo en ellos se queda sin confirmar hasta que aparezca una fuente que se pueda comprobar."
-        }
-      ]
-    },
-    {
-      "id": "expectations",
-      "title": "¿Podría un port llegar a PC antes que Rockstar?",
-      "body": "Respuesta honesta: la comunidad avanza más rápido que cualquier calendario oficial de port, pero lo jugable sigue muy lejos, y la línea de meta es más estrecha de lo que sugieren los titulares.",
-      "items": [
-        {
-          "title": "Lo que realmente requiere ser jugable",
-          "body": "Un juego estable significa misiones que corren sin errores, partidas guardadas que persisten y un juego que mantiene su ritmo de cuadros en hardware común, no solo en un equipo tope de gama en una escena cuidada. Ninguna build pública cumple ese listón hoy."
-        },
-        {
-          "title": "Lo que sugiere la historia oficial",
-          "body": "Todos los Grand Theft Auto anteriores llegaron a PC después de su lanzamiento en consola, años antes de que cualquier esfuerzo comunitario pudiera intentar este tipo de trabajo de traducción. El patrón favorece esperar, pero es un patrón, no un calendario."
-        },
-        {
-          "title": "Qué hacer con esta página",
-          "body": "Revisa las fechas, lee el nivel de evidencia y espera un número verificado antes de creer un titular. Nada de esto requiere una descarga, y ningún proyecto del tablero se puede usar como juego hoy."
         }
       ]
     }

@@ -253,7 +253,7 @@ async function handleApi(request, env, ctx) {
       return apiResponse({ error: "email_invalid" }, 400, env);
     }
     if (!env.DB) return apiResponse({ error: "storage_unavailable" }, 503, env);
-    if (await rateLimited(env, "shipsite_contact_messages", "created_at", visitor, 60, 5)) {
+    if (await rateLimited(env, "shipsite_contact_messages", "created_at", visitor, 60, 12)) {
       return apiResponse({ error: "rate_limited" }, 429, env);
     }
     const id = requestId("msg");

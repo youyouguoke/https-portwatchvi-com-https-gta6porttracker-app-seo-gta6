@@ -157,6 +157,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             if (section.id === "answer" || section.id === "status-board") return null;
             return <SectionBlock key={section.id} section={section} first={index === 2} t={t} config={config} />;
           })}
+          <p>
+            <a className="quiet-link" href="/methodology/">{t.methodologyLink}</a>
+          </p>
 
           <figure className="heroimage">
             <img
