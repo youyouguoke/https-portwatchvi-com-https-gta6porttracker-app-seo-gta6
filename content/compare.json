@@ -2,7 +2,7 @@
   "title": "Compare GTA 6 PC Port Projects Side by Side | GTA 6 Port Radar",
   "description": "Compare GTA 6 PC port projects field by field: stage, evidence level, furthest verified point and reported FPS — not a ranking.",
   "h1": "Compare projects",
-  "heroText": "The [gta 6 port tracker](/) lists every project; this page puts them side by side. Put up to three tracked projects side by side. Every field comes from the same canonical data as the board; FPS figures describe each project's own record and are never compared across columns.",
+  "heroText": "This is the site's [GTA 6 port comparison](/compare/): all 8 tracked projects with their furthest confirmed progress, reported frame rate and hardware, evidence level and check date, and every name linking back to its project page. To compare GTA 6 port projects field by field, pick up to three below. Every field comes from the same canonical data as the [gta 6 port tracker](/); FPS figures describe each project's own record and are never compared across columns.",
   "ctas": [
     {
       "label": "Back to the project list",
@@ -10,5 +10,46 @@
       "primary": false
     }
   ],
-  "sections": []
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read this table",
+      "body": "Read down the columns, not across the frame-rate row. Each column is one project and each cell is what its own evidence shows on the date in the last row; nothing on this page is a ranking.\n\nStart with the **confirmed stage** (how far the project verifiably gets), then the **evidence level** (how much that claim can be trusted), then the **reported FPS**. A project further up the stage ladder with weaker evidence is not ahead of one slightly lower with an independent test. How the ladder and the evidence levels are defined is on [the methodology](/methodology/)."
+    },
+    {
+      "id": "side-by-side",
+      "title": "All 8 projects side by side: progress, frame rate, hardware",
+      "body": "The table is the live board. Each project name opens its full record: dated changes, the tests behind its numbers and its takedown history, if any."
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence levels: how far each row can be trusted",
+      "body": "Every row carries one of five evidence levels, and the level applies to the furthest point claimed, not to the project in general.\n\n**E1, primary evidence** is the author's own build, repository or statement, checked directly. **E2, independent test** is a frame rate or a result measured by someone other than the author. **E3, author-reported** is a claim the author published that no independent test has reproduced. **E4, community report** is a screenshot, a video or a post by a third party without a reproducible setup. **E5, unconfirmed** is a claim with no linkable source yet.\n\nA row's level can go down as well as up: when a source disappears or a claim is walked back, the row keeps its history and its level drops."
+    },
+    {
+      "id": "frame-rate",
+      "title": "Frame rates only count next to the test scene and the machine",
+      "body": "No two projects share a test scene, a machine, a resolution and a settings preset, so the FPS cells on this page are not comparable across columns and are never sorted as a leaderboard.\n\nRead each figure with its own conditions: the scene (prologue, open world, a specific mission), the machine (CPU and graphics card), the resolution and the settings (ray tracing on or off), and whether the number was measured or reported. The [GPU database](/gpu-database/) lists every frame rate this site measured by graphics card, with its scene and resolution, and [can I run it](/can-i-run-it/) explains what those tests mean for your own machine."
+    },
+    {
+      "id": "repository-status",
+      "title": "Repository status and check dates",
+      "body": "A project is only on the board while its source can be opened. The table below shows, for each project, whether its code is public or private, whether the project is active or delisted, and the date its record was last checked against that source."
+    },
+    {
+      "id": "vs-other-boards",
+      "title": "What this board adds over other dashboards",
+      "body": "Most GTA 6 PC port lists show a name, a progress bar and a download link. This board is built differently.\n\n**An evidence level on every row.** A claim is marked as measured, author-reported, heard from the community or unconfirmed, so a confident post and an independent test never look the same.\n\n**A check date on every row.** Each record says when it was last compared against its source, and the [changelog](/changelog/) keeps the dated history, including delistings and takedowns.\n\n**A source you can open.** Every row links to the original it cites: the repository, its README or the official statement.\n\n**No downloads and no percentages of our own.** The site is independent, is not affiliated with Rockstar Games or Take-Two Interactive, and offers no files."
+    },
+    {
+      "id": "verify-yourself",
+      "title": "Every row can be checked yourself",
+      "body": "You do not have to take this site's word for any cell. Open the project page from the table, follow its source link, and compare what the repository or statement says today with what the row recorded on its check date.\n\nIf a source has changed, a project is gone, or a number no longer matches, the [methodology](/methodology/) page explains how records are corrected and how a delisted project keeps its history."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "**Is this a ranking of the best GTA 6 PC port?** No. Columns are ordered by confirmed stage, then evidence level, then most recent check, and the frame rates are not comparable across projects.\n\n**Are these GTA 6 PC port projects compared like for like?** Only the fields that mean the same thing in every column: stage, evidence level, code availability and check date. Frame rate is shown with its own machine and scene and is read one column at a time.\n\n**Does the site offer any of these builds?** No. The site tracks public, linkable evidence and provides no downloads.\n\n**Is there an official GTA 6 PC version?** That is tracked separately from community projects on the [PC release date](/pc-release-date/) page, with the official statements behind each entry."
+    }
+  ]
 }
