@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { dataAsOf, projects } from "@/lib/tracker-data";
 import { Breadcrumb } from "./tracker-ui.tsx";
 import CompareTool from "./CompareTool.tsx";
+import { CompareBoard, CompareStatus } from "./CompareBoard.tsx";
 
 /** /compare/ — side-by-side project comparison over the canonical data
  * snapshot. Field-level only; FPS columns carry the non-comparability rule. */
@@ -26,6 +27,22 @@ export default function ComparePage({ route, content, config, locale }: NativeRo
             <p className="lede">{renderCopy(content.heroText)}</p>
           </section>
           <CompareTool projects={projects} />
+          {content.sections.map((section) => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`}>
+              <h2 id={`${section.id}-h`}>{section.title}</h2>
+              {section.body.split(/\n\n+/).map((para, i) => (
+                <p key={i}>{renderCopy(para)}</p>
+              ))}
+              {section.items?.map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{renderCopy(item.body)}</p>
+                </div>
+              ))}
+              {section.id === "side-by-side" ? <CompareBoard /> : null}
+              {section.id === "repository-status" ? <CompareStatus /> : null}
+            </section>
+          ))}
         </div>
       </main>
       <SiteFooter config={config} />
