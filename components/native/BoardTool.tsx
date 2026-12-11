@@ -133,6 +133,11 @@ export function BoardTool({
   const [checkedAt, setCheckedAt] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [evidence, setEvidence] = useState("all");
+  // "More options" folds the evidence chips (a setting most visitors never
+  // touch) beside the copy and clock toggles; it opens itself the moment a
+  // filter is in force, so a setting that is on is always in sight.
+  const [moreOpen, setMoreOpen] = useState(false);
+  useEffect(() => { if (evidence !== "all") setMoreOpen(true); }, [evidence]);
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 } | null>(null);
   const [detailKey, setDetailKey] = useState<string | null>(null);
   const [compareKeys, setCompareKeys] = useState<string[]>([]);
@@ -556,8 +561,27 @@ export function BoardTool({
             ? formatMessage(t.boardStart, { shown: displayed.length, total: table.rows.length })
             : formatMessage(t.countOf, { shown: displayed.length, total: table.rows.length })}
         </span>
-        <details className="tool-more">
+        <details className="tool-more" open={moreOpen} onToggle={(event) => setMoreOpen(event.currentTarget.open)}>
+        
           <summary>{t.moreOptions}</summary>
+          <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
+          {evidenceOptions.map((option) => (
+            <label
+              key={option.value}
+              className={`chip${evidence === option.value ? " is-selected" : ""}`}
+              data-value={option.value}
+            >
+              <input
+                type="radio"
+                name="evidence"
+                value={option.value}
+                checked={evidence === option.value}
+                onChange={() => onEvidenceChange(option.value)}
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
           <button type="button" className="quiet-link" onClick={() => void copyLink("results")}>
             {copied === "results" ? t.copied : t.copyResultsLink}
           </button>
@@ -585,24 +609,6 @@ export function BoardTool({
         </p>
       </div>
       </form>
-      <div className="chiprow" role="radiogroup" aria-label={t.evidenceLegend} data-input-id="evidence" data-tool-input="evidence">
-        {evidenceOptions.map((option) => (
-          <label
-            key={option.value}
-            className={`chip${evidence === option.value ? " is-selected" : ""}`}
-            data-value={option.value}
-          >
-            <input
-              type="radio"
-              name="evidence"
-              value={option.value}
-              checked={evidence === option.value}
-              onChange={() => onEvidenceChange(option.value)}
-            />
-            {option.label}
-          </label>
-        ))}
-      </div>
 
       {state === "empty" ? (
         <div className="board-feedback" data-board-empty="true">
