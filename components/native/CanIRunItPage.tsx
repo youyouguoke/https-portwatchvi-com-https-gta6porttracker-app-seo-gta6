@@ -2,6 +2,7 @@ import type { NativeRouteProps } from "./registry";
 import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import RequirementsBoard from "./RequirementsBoard";
 import { mdInline, Prose } from "./Prose";
 
 /** /can-i-run-it/ — "Can Your PC Run a GTA 6 Port?".
@@ -48,6 +49,7 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
                 <section id={section.id} key={section.id}>
                   <h2>{section.title}</h2>
                   <Prose text={section.body} />
+                  {section.id === "by-graphics-card" ? <RequirementsBoard /> : null}
                   {section.items?.map((item) => (
                     <div key={item.title}>
                       <h3>{item.title}</h3>

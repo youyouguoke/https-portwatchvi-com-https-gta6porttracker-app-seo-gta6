@@ -143,6 +143,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       <a key={cta.href} className="quiet-link" href={cta.href}>{cta.label}</a>
                     ),
                   )}
+                  <a className="quiet-link" href="/can-i-run-it/">can i run a gta 6 port</a>
                 </div>
               </div>
               <div className="answer-aside">

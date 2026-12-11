@@ -16,6 +16,82 @@
   ],
   "sections": [
     {
+      "id": "can-you-run-a-gta-6-port-now",
+      "title": "Can you run a GTA 6 port right now?",
+      "body": "For the search that brought you here — can I run GTA 6 port, can my PC run GTA 6 port, can my PC run a GTA 6 port — the short answer is the same for every machine: not to play it. The question has two halves. Whether your PC can start an unofficial port at all depends on a graphics card and a Windows setup the projects have been tested on, and the board below shows exactly which cards those are. Whether it can run the game at a speed worth playing does not depend on your PC at all, because no public build gets there on any card, including the RTX 5090.",
+      "items": [
+        {
+          "title": "What 'run' means on a board row",
+          "body": "A row means the project reached its furthest confirmed scene — menus, a cutscene, the first mission — at the frame rate shown. It does not mean the game is playable from start to finish, and the board never presents it that way."
+        },
+        {
+          "title": "Starting is not playing",
+          "body": "The furthest public efforts get into the open world at roughly 3 to 25 frames per second depending on the project, the card and the settings. The strongest reported result, about 25 fps in a prologue session, comes from a private build nobody outside the project can download."
+        },
+        {
+          "title": "The honest GTA 6 port PC requirements today",
+          "body": "There is no requirement to meet, because there is no release to require it. What exists is a short list of cards that public tests have been run on — the RTX 4070, the RX 7900 XTX and the RTX 5090 — and the frame rates those tests reported, which you can read by card below."
+        }
+      ]
+    },
+    {
+      "id": "official-requirements-vs-port",
+      "title": "Official requirements and what a port actually needs: the difference",
+      "body": "An official system requirement is a promise tied to a product: the publisher names a minimum and a recommended configuration, ships the game, and anyone who buys it can check the claim. Rockstar has not announced a PC version, so no such promise exists for GTA 6. A port's needs are the opposite kind of statement: whatever machine the project's own testers happen to own, running unreleased code that changes week to week.",
+      "items": [
+        {
+          "title": "A requirement is a floor; a port's needs are a sample",
+          "body": "Minimum specs tell you the slowest machine that will run the shipped game. A port figure only tells you what one person's machine did, on one build, in one scene. A card that appears in a row was available to a tester; it was not chosen as a floor."
+        },
+        {
+          "title": "The bottleneck is the build, not the card",
+          "body": "When an RTX 5090 and an RTX 4070 both sit in single digits, the limiting factor is the state of the software. No purchase changes that, which is why nothing on this page is a buying recommendation."
+        },
+        {
+          "title": "Why the board grades instead of specifying",
+          "body": "Official requirements would be primary evidence. Port figures arrive as independent tests, author reports or community reports, and the board labels each at its evidence level so you can weigh it. A number no outsider can re-run stays a report."
+        }
+      ]
+    },
+    {
+      "id": "by-graphics-card",
+      "title": "By graphics card: RTX 4070, RX 7900 XTX and RTX 5090",
+      "body": "These are the cards the tracked projects have published frame rates for. Use the card filter to see the rows measured on yours, or switch on Compare to set two rows side by side — the table carries the board's frame-rate, hardware and evidence-level columns exactly as the live board does.",
+      "items": [
+        {
+          "title": "NVIDIA GeForce RTX 4070",
+          "body": "victory-fork, paired with an i7-14700KF, reports 7.5–8.5 fps past the first boat mission (author-reported, E3). VIctory itself was tuned on an RTX 4070 12 GB, with the opening running at 2–4 fps."
+        },
+        {
+          "title": "AMD Radeon RX 7900 XTX",
+          "body": "AvatarManz (VIctory 7900XTX) reports 9–10 fps with ray tracing on and 16–25 fps with it off, in control of the world (community report, E4). Turning ray tracing off is the one setting that visibly moves the figure."
+        },
+        {
+          "title": "NVIDIA GeForce RTX 5090",
+          "body": "XCL's NVIDIA branch, running the Xbox Series code path, reports about 5 fps in the world (community report, E4). The fastest consumer card on the board changes nothing while the build is the limit."
+        }
+      ]
+    },
+    {
+      "id": "check-your-own-pc",
+      "title": "How to check a GTA 6 port against your own PC",
+      "body": "Since no specification exists to pass or fail, checking your machine is a three-step read of the rows above rather than a score.",
+      "steps": [
+        {
+          "title": "Find your graphics card",
+          "body": "On Windows, open Task Manager, go to Performance and read the GPU name (or press Win+R and run dxdiag). Then choose that card in the filter above."
+        },
+        {
+          "title": "Read the rows for that card as a range, not a verdict",
+          "body": "If your card appears, the frame rates shown are the best public evidence of what that build did on it — with the settings and scene named in the row. If it does not appear, no public test exists for it, and that is the honest answer: unknown, not 'will not run'."
+        },
+        {
+          "title": "Weigh the evidence before the number",
+          "body": "Check the evidence-level column. An independent observed session and a project's own README are labelled differently for a reason; the [methodology page](/methodology/) sets out the ladder. For what you can change once a build is running, see [the performance guide](/performance/)."
+        }
+      ]
+    },
+    {
       "id": "what-the-numbers-say",
       "title": "What the verified numbers say about hardware",
       "body": "Every performance figure on the board is checked daily against its source, which makes these the port numbers this site can stand behind. What they show is consistent: the verified tests still sit well under playable speed even on high-end GPUs — single digits in demanding scenes, up to the mid-20s with ray tracing off. The discipline matters as much as the number — each figure is tied to its exact machine and its exact test scene, because those two facts change what the figure means. For what you can actually change on your side while a build is this early — settings, drivers and fixes — [the performance guide](/performance/) collects what the public evidence supports.",
@@ -108,6 +184,14 @@
     {
       "question": "Is it worth trying an unofficial port on my PC instead of waiting?",
       "answer": "For actually playing the game, no: even the furthest builds sit far below playable speed, and the strongest one is private and cannot be tested. Unofficial builds also carry risks the official PC release will not — unverified code running on your machine, and projects that can vanish overnight: one DMCA notice in November 2026 disabled a port project along with 3,007 repositories. [Whether running one of them is illegal](/is-running-a-gta-6-port-illegal/) is its own question: the legality guide reads the law and the takedown record separately from the risk question this answer covers. [Is the GTA 6 PC port safe?](/is-it-safe/) collects what is actually known about those risks, and [the changelog](/changelog/) logs every dated change on the board."
+    },
+    {
+      "question": "Can my PC run a GTA 6 port?",
+      "answer": "It can probably start one if you own one of the tested cards — an RTX 4070, an RX 7900 XTX or an RTX 5090 — but it will not run it at playable speed, and no card does. Filter the board above by your card to see the exact figures and the evidence behind them."
+    },
+    {
+      "question": "What are the GTA 6 port PC requirements?",
+      "answer": "There are none in the official sense. The closest thing is the list of cards the projects have published tests on and the frame rates those tests reported; this page's board shows them by card. When Rockstar announces real requirements, this page will carry them."
     }
   ]
 }
