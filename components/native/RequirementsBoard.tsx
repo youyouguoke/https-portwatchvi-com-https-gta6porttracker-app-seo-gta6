@@ -67,11 +67,11 @@ export default function RequirementsBoard() {
       {compare && chosen.length === 2 ? (
         <p className="ciri-verdict" data-tool-output role="status">
           {chosen[0].hardware} — {chosen[0].projectName}: {chosen[0].fps_text} ({chosen[0].test_scene}).{" "}
-          {chosen[1].hardware} — {chosen[1].projectName}: {chosen[1].fps_text} ({chosen[1].test_scene}). Neither
-          reaches playable speed, so neither card is a requirement.
+          {chosen[1].hardware} — {chosen[1].projectName}: {chosen[1].fps_text} ({chosen[1].test_scene}). Each figure
+          is one build in one scene; the card with the higher frame rate is not a requirement for the other.
         </p>
       ) : null}
-      <div className="table-wrap">
+      <div className="tablebox">
         <table>
           <caption>Frame rate reported on each card, with the evidence level behind it</caption>
           <thead>
