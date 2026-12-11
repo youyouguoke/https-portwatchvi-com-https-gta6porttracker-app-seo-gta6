@@ -76,7 +76,11 @@ export default function CompareTool({ projects }: Props) {
                 <tr style={{ textAlign: "left", color: "var(--text-quiet)", fontSize: 14 }}>
                   <th style={{ padding: "12px 16px" }}></th>
                   {chosen.map((project) => (
-                    <th key={project.id} style={{ padding: "12px 16px", color: "var(--text)", fontSize: 16 }}>
+                    <th
+                      key={project.id}
+                      scope="col"
+                      style={{ padding: "12px 16px", color: "var(--text)", fontSize: 16, whiteSpace: "nowrap", minWidth: 200 }}
+                    >
                       {project.name}
                     </th>
                   ))}
