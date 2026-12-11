@@ -77,7 +77,7 @@
     },
     {
       "question": "Do title updates affect the unofficial PC ports?",
-      "answer": "They can: a port verified against one console build may need work after the build changes. What each project says about the current build is tracked on [the board](/), row by row, with the project's own statement as the source."
+      "answer": "They can: a port verified against one console build may need work after the build changes. What each project says about the current build is tracked on [gta 6 port tracker](/), row by row, with the project's own statement as the source."
     }
   ]
 }
