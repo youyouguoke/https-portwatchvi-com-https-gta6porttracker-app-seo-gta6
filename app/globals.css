@@ -810,3 +810,11 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    the trigger) is part of the <=1199 header block near the top of the sheet. */
 
 .page-root p, .page-root li, .page-root td, .page-root dd { overflow-wrap: anywhere; }
+
+/* One measure for reading text across the pages that use .page-root (home,
+   compare, GPU directory, GPU and project pages): the lede and every paragraph
+   in a section stop at the same right edge (1090px, the width the record cards
+   already set), and headings keep the container's full width. ch units are not
+   used here because ch follows each element's font size and made these blocks
+   differ. */
+.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 1090px; }
