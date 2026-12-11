@@ -121,7 +121,7 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
                   </div>
                   <p style={{ margin: "8px 0 4px" }}>
                     <strong>{bench.project?.name ?? bench.project_id}</strong>
-                    {bench.gpu ? ` on ${bench.gpu.model}` : ""} — {bench.fps_text ?? "figure not recorded"} ({bench.test_scene})
+                    {bench.gpu ? ` on ${bench.gpu.model}` : ""} — {bench.fps_text ?? "figure not recorded"} ({bench.test_scene}{bench.graphics_settings ? ` · ${bench.graphics_settings}` : ""})
                   </p>
                   <a href={bench.source_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>
                     Source

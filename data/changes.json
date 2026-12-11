@@ -61,7 +61,7 @@
       "project_id": "project-avatarmanz",
       "event_type": "new_benchmark",
       "previous_value": null,
-      "new_value": "In control of the world: 9–10 fps with ray tracing on, 16–25 fps off (RX 7900 XTX)",
+      "new_value": "In control of the world scene reached, with ray tracing on and off, on an i9-12900K and RX 7900 XTX with 64 GB RAM; the reported frame rates sit in the overview above",
       "event_date": "2026-11-27",
       "evidence_level": "E4",
       "source_url": "https://github.com/avatarmanz/VIctory-7900XTX",

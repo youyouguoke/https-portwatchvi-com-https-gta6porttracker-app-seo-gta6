@@ -57,7 +57,7 @@
     },
     {
       "question": "Are the port projects themselves illegal?",
-      "answer": "Their authors argue they are not; Take-Two's DMCA notice treats them as infringing. Whether a specific project is lawful is a contested legal question that only a court could settle — and the dated public record so far shows the rights holder acting on the position that they are not. This tracker reports that record; it does not adjudicate it."
+      "answer": "Their authors argue they are not. Whether a specific project is lawful is a contested legal question that only a court could settle, and no port author has yet had that day in court. This tracker reports the dated public record; it does not adjudicate it."
     },
     {
       "question": "Why do port repositories get taken down so fast?",

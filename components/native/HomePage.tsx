@@ -2,7 +2,11 @@ import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "@/lib/content";
 import { uiStringsFor, formatMessage, type UiStrings } from "@/lib/ui-strings";
 
+// Frozen-section anchors whose job now lives in another section.
+const ANCHOR_ALIASES: Record<string, string[]> = { answer: ["expectations"], about: ["reading", "sources"] };
+
 // Change-feed event types → their translated labels (lib/ui-strings.ts).
+
 const EVENT_LABELS: Record<string, keyof UiStrings> = {
   taken_down: "evTakenDown",
   stage_changed: "evStageChanged",
@@ -284,6 +288,9 @@ function SectionBlock({
     case "technical":
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="section-head">
             <h2>{section.title}</h2>
             <p className="section-intro">{mdInline(section.body)}</p>
@@ -304,6 +311,9 @@ function SectionBlock({
     case "reading":
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="section-head">
             <h2>{section.title}</h2>
             <p className="section-intro">{mdInline(section.body)}</p>
@@ -321,6 +331,9 @@ function SectionBlock({
     case "standings":
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="section-head">
             <h2>{section.title}</h2>
             <p className="section-intro">{mdInline(section.body)}</p>
@@ -338,6 +351,9 @@ function SectionBlock({
     case "sources":
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="section-head">
             <h2>{section.title}</h2>
             <p className="section-intro">{mdInline(section.body)}</p>
@@ -361,6 +377,9 @@ function SectionBlock({
     case "expectations":
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="section-head">
             <h2>{section.title}</h2>
           </div>
@@ -380,6 +399,9 @@ function SectionBlock({
     default:
       return (
         <section id={section.id} className="section">
+          {ANCHOR_ALIASES[section.id]?.map((alias) => (
+            <span key={alias} id={alias} />
+          ))}
           <div className="proseblock">
             <h2>{section.title}</h2>
             <Prose text={section.body} />
