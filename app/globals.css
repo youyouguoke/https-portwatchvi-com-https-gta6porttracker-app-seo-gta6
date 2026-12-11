@@ -311,6 +311,7 @@ html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
 /* The board's utility controls (link to results, clock mode) sit behind one
    quiet disclosure, so the tool's first row asks for search and filter only. */
 .tool-more { font-size: 14px; color: var(--text-quiet); }
+.tool-more[open] > .chiprow { margin-top: 4px; margin-bottom: 8px; }
 .tool-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; }
 .tool-more > summary::-webkit-details-marker { display: none; }
 .tool-more > summary::before { content: "+"; font-weight: 700; }
