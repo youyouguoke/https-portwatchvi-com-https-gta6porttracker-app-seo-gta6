@@ -66,7 +66,7 @@
       "items": [
         {
           "title": "The evidence levels",
-          "body": "Every row carries two marks: a level chip — official statement, verifiable repo, author claim or community rumor — saying what kind of source its claim rests on, and a state stamp — Verified, Reported, Unconfirmed or Expired — saying whether we could re-check it ourselves. Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note. A statement on this page that carries no level beside it is context, not status."
+          "body": "Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note, a project page. A statement on this page that carries no level beside it is context, not status. The state stamp beside a level can also contradict what you expect: a community-rumor row we could re-open is still only a rumor, and an official statement nobody can re-check any more is marked Expired, not Verified."
         }
       ]
     },
