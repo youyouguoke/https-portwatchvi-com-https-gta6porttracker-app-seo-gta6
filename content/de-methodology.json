@@ -52,6 +52,55 @@
       "body": "Eine Framerate für sich genommen ist Rauschen: Dieselbe Szene erreicht auf unterschiedlicher Hardware unterschiedliche Werte, und dieselbe Hardware erreicht von Szene zu Szene unterschiedliche Werte. Deshalb meldet das Board niemals einen nackten Wert — jede Framerate erscheint zusammen mit der Hardware, auf der sie gemessen wurde, und der Szene, in der sie gemessen wurde. Die Kehrseite ist genauso wichtig: Zeilen sind über unterschiedliche Maschinen hinweg nicht vergleichbar. Eine Zahl von einem Rig beschreibt dieses Rig, nicht deins — nutze sie im Kontext ihrer Hardware und Szene, oder gar nicht."
     },
     {
+      "id": "reading",
+      "title": "Wie man das Board liest",
+      "body": "Zwei Minuten Einführung, und die Zeilen oben hören auf, eine Wand aus Zahlen zu sein.",
+      "items": [
+        {
+          "title": "Die Belegstufen",
+          "body": "Stufen begleiten die Aussage überall: Tabellenzeile, Timeline-Eintrag, Meilenstein-Notiz. Eine Aussage auf dieser Seite ohne Stufe daneben ist Kontext, kein Status."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Was wir jeden Tag lesen",
+      "body": "Das Board ist nur so gut wie seine Eingaben — also werden die Eingaben benannt.",
+      "items": [
+        {
+          "title": "Die Projekte selbst",
+          "body": "READMEs, Commit-Historien und Änderungsprotokolle aus öffentlichen Repositories. Ein Meilenstein kommt mit seinem eigenen Datum und Wortlaut aufs Board, bevor er eine Stufe von uns bekommt."
+        },
+        {
+          "title": "Aufgezeichnete Sessions",
+          "body": "Öffentliche Streams und aufgezeichnetes Material — das ist es, was eine Behauptung in eine verifizierte Zahl verwandelt. Eine Bildrate ohne Szene und Maschine kommt nicht in die Tabelle."
+        },
+        {
+          "title": "Was wir nicht zählen",
+          "body": "Gerüchte-Threads, Prognose-Posts und Screenshots aus zweiter Hand sind Kontext, kein Status. Sie bewegen niemals eine Zeile, und ein Meilenstein, der nur darauf beruht, bleibt unbestätigt, bis eine prüfbare Quelle auftaucht."
+        }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "Könnte ein Port Rockstar auf dem PC schlagen?",
+      "body": "Ehrliche Antwort: Die Community ist schneller als jeder offizielle Port-Fahrplan bisher, aber spielbar ist noch weit weg, und die Ziellinie ist enger, als Schlagzeilen vermuten lassen.",
+      "items": [
+        {
+          "title": "Was spielbar tatsächlich erfordert",
+          "body": "Stabiles Gameplay bedeutet: Missionen laufen ohne Abstürze, Saves bleiben erhalten, und das Spiel hält sein Frame-Pacing auf gewöhnlicher Hardware, nicht nur auf einem Flaggschiff in einer kuratierten Szene. Kein öffentlicher Build erfüllt diese Messlatte heute."
+        },
+        {
+          "title": "Was die offizielle Historie nahelegt",
+          "body": "Jedes frühere Grand-Theft-Auto-Spiel erreichte den PC nach seinem Konsolen-Release, Jahre bevor ein Community-Vorhaben diese Art von Übersetzungsarbeit überhaupt versuchen konnte. Das Muster spricht fürs Warten, aber es ist ein Muster, kein Fahrplan."
+        },
+        {
+          "title": "Was du mit dieser Seite anfängst",
+          "body": "Prüfe die Daten, lies die Belegstufe, und warte auf eine verifizierte Zahl, bevor du einer Schlagzeile glaubst. Nichts hier erfordert einen Download, und kein Projekt auf dem Board ist heute als Spiel nutzbar."
+        }
+      ]
+    },
+    {
       "id": "corrections",
       "title": "Korrekturen werden am selben Tag geprüft und veröffentlicht",
       "body": "Besucher finden Dinge, die ein täglicher Durchgang übersieht, und die Methode behandelt das als Teil der Prüfung statt als Ausnahme. Melde ein Problem, und es wird noch am selben Tag geprüft; wenn es sich bestätigt, wird die Korrektur mit einem datierten Korrektur-Eintrag veröffentlicht. Der Eintrag bleibt erhalten, statt still überschrieben zu werden, sodass die Historie dessen, was wann geändert wurde, überprüfbar bleibt. [Korrektur einreichen](/contact/) — es ist derselbe Weg, ob du ein Spieler bist, der eine veraltete Zeile entdeckt hat, oder ein Projekt-Autor, der eine Fehlinterpretation richtigstellt."

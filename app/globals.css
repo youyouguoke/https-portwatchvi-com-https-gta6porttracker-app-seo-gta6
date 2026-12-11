@@ -308,6 +308,14 @@ html[data-theme="light"] .proj-compare:hover { color: var(--accent-deep); }
 .quiet-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 10px; color: var(--text); font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent); border-radius: 6px; }
 .quiet-link:hover { color: var(--accent-text); }
 .toolrow .quiet-link { min-height: 44px; }
+/* The board's utility controls (link to results, clock mode) sit behind one
+   quiet disclosure, so the tool's first row asks for search and filter only. */
+.tool-more { font-size: 14px; color: var(--text-quiet); }
+.tool-more > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; }
+.tool-more > summary::-webkit-details-marker { display: none; }
+.tool-more > summary::before { content: "+"; font-weight: 700; }
+.tool-more[open] > summary::before { content: "–"; }
+.tool-more > summary:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
 .detail-title { font-size: 14px; margin: 0 0 4px; }
 .faq-item { margin-top: 16px; }
 .faq-item h3 { font-size: 17px; }
@@ -340,7 +348,7 @@ figure.media img { width: 100%; border-radius: var(--radius); display: block; fi
 figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-height: 1.45; }
 
 .media-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; margin-top: 16px; }
-.proseblock { max-width: 74ch; margin-inline: auto; }
+.proseblock { max-width: 72ch; margin-inline: 0; }
 .proseblock h2 { margin: 0; }
 .proseblock h3 { font-size: 17px; margin-top: 24px; }
 .proseblock p { margin-top: 10px; }
@@ -800,3 +808,5 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 
 /* The drawer arrangement of this dropdown (full-width row, inline list under
    the trigger) is part of the <=1199 header block near the top of the sheet. */
+
+.page-root p, .page-root li, .page-root td, .page-root dd { overflow-wrap: anywhere; }

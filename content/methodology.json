@@ -60,6 +60,55 @@
       "body": "A frame rate on its own is noise: the same scene scores differently on different hardware, and the same hardware scores differently scene to scene. So the board never reports a figure bare — every frame rate appears together with the hardware it was measured on and the scene it was measured in. The corollary matters just as much: rows are not comparable across different machines. A number from one rig describes that rig, not yours — use it scoped to its hardware and scene, or not at all."
     },
     {
+      "id": "reading",
+      "title": "How to read the board",
+      "body": "Two minutes of orientation, and the rows above stop being a wall of numbers.",
+      "items": [
+        {
+          "title": "The evidence levels",
+          "body": "Every row carries two marks: a level chip — official statement, verifiable repo, author claim or community rumor — saying what kind of source its claim rests on, and a state stamp — Verified, Reported, Unconfirmed or Expired — saying whether we could re-check it ourselves. Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note. A statement on this page that carries no level beside it is context, not status."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "What we read every day",
+      "body": "The board is only as good as its inputs, so the inputs are named.",
+      "items": [
+        {
+          "title": "The projects themselves",
+          "body": "READMEs, commit histories and changelogs from public repositories. A milestone enters the board with its own date and wording before it gets any label from us."
+        },
+        {
+          "title": "Recorded sessions",
+          "body": "Public streams and captured footage, which is what turns a claim into a verified number. A frame rate without a scene and a machine attached to it does not enter the table."
+        },
+        {
+          "title": "What we do not count",
+          "body": "Rumour threads, prediction posts and second-hand screenshots are context, not status. They never move a row, and a milestone based only on them stays unconfirmed until a source that can be checked appears."
+        }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "Could a port beat Rockstar to PC?",
+      "body": "Honest answer: the community moves faster than any official port schedule has, but playable is still far away, and the finish line is narrower than headlines suggest.",
+      "items": [
+        {
+          "title": "What playable actually requires",
+          "body": "Stable gameplay means missions run without crashes, saves persist and the game holds its frame pacing on ordinary hardware, not just on a flagship in a curated scene. No public build meets that bar today."
+        },
+        {
+          "title": "What official history suggests",
+          "body": "Every previous Grand Theft Auto release reached PC after its console launch, years before any community effort could attempt this kind of translation work. The pattern favours waiting, but it is a pattern, not a schedule."
+        },
+        {
+          "title": "What to do with this page",
+          "body": "Check the dates, read the evidence level, and wait for a verified number before believing a headline. Nothing here requires a download, and no project on the board is usable as a game today."
+        }
+      ]
+    },
+    {
       "id": "corrections",
       "title": "Corrections are checked the same day and published",
       "body": "Visitors find things a daily pass can miss, and the method treats that as part of the check rather than an exception. Report a problem and it is reviewed the same day; if it holds, the fix is published with a dated correction record. The record is kept rather than quietly overwritten, so the history of what changed and when stays auditable. [Submit a correction](/contact/) — it is the same route whether you are a player who spotted a stale row or a project author correcting a misread."

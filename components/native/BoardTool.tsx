@@ -550,19 +550,26 @@ export function BoardTool({
           />
         </div>
         <span className="search-count" aria-live="polite">
-          {formatMessage(t.countOf, { shown: displayed.length, total: table.rows.length })}
+          {/* Before any search or filter the list is the whole board, not an
+              answer: the line says what lands here once the visitor searches. */}
+          {runCount === 0 && !appliedQuery && evidence === "all"
+            ? formatMessage(t.boardStart, { shown: displayed.length, total: table.rows.length })
+            : formatMessage(t.countOf, { shown: displayed.length, total: table.rows.length })}
         </span>
-        <button type="button" className="quiet-link" onClick={() => void copyLink("results")}>
-          {copied === "results" ? t.copied : t.copyResultsLink}
-        </button>
-        <button
-          type="button"
-          className="quiet-link time-toggle"
-          aria-pressed={local}
-          onClick={() => setLocal((value) => !value)}
-        >
-          {local ? t.showUtcTime : t.showLocalTime}
-        </button>
+        <details className="tool-more">
+          <summary>{t.moreOptions}</summary>
+          <button type="button" className="quiet-link" onClick={() => void copyLink("results")}>
+            {copied === "results" ? t.copied : t.copyResultsLink}
+          </button>
+          <button
+            type="button"
+            className="quiet-link time-toggle"
+            aria-pressed={local}
+            onClick={() => setLocal((value) => !value)}
+          >
+            {local ? t.showUtcTime : t.showLocalTime}
+          </button>
+        </details>
       </div>
       <div className="capability-actions">
         <button
