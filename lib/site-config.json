@@ -1104,6 +1104,17 @@
       "navLabel": "Patch notes",
       "lastModified": "2026-12-09",
       "canonical": "/gta-6-patch-notes/"
+    },
+    {
+      "path": "/gta-vi-game-awards/",
+      "contentKey": "gta-vi-game-awards",
+      "role": "article",
+      "title": "GTA VI Game Awards: Nominations & Winners Tracker | Port Radar",
+      "description": "GTA VI at The Game Awards: nominations by category, winners and results, with sourced facts only. Unannounced items marked TBA and updated as officials confirm.",
+      "index": true,
+      "navLabel": "Game Awards",
+      "lastModified": "2026-12-12",
+      "canonical": "/gta-vi-game-awards/"
     }
   ],
   "nav": [
@@ -1134,6 +1145,10 @@
     {
       "label": "Changelog",
       "href": "/changelog/"
+    },
+    {
+      "label": "Game Awards",
+      "href": "/gta-vi-game-awards/"
     },
     {
       "label": "Patch notes",
@@ -2064,6 +2079,10 @@
         {
           "label": "Patch notes",
           "href": "/gta-6-patch-notes/"
+        },
+        {
+          "label": "Game Awards",
+          "href": "/gta-vi-game-awards/"
         },
         {
           "label": "About",

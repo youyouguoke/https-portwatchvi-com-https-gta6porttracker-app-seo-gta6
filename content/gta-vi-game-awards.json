@@ -1,0 +1,107 @@
+{
+  "title": "GTA VI Game Awards: Nominations & Winners Tracker | Port Radar",
+  "description": "GTA VI at The Game Awards: nominations by category, winners and results, with sourced facts only. Unannounced items marked TBA and updated as officials confirm.",
+  "h1": "GTA VI at The Game Awards: Nominations & Winners",
+  "heroText": "The verified state of GTA VI's nominations and wins at The Game Awards, checked 26 November 2026. Nothing is listed here without a source, and anything not yet announced is marked TBA until officials confirm it.",
+  "ctas": [
+    {
+      "label": "PC release date status",
+      "href": "/pc-release-date/",
+      "primary": true
+    },
+    {
+      "label": "Changelog",
+      "href": "/changelog/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "current-status",
+      "title": "Current verified state",
+      "body": "As of our last check on 26 November 2026, no GTA VI nomination at The Game Awards has been confirmed by an official source. Every category below is therefore listed as TBA. We do not guess at nominees, predict wins, or report rumors as fact: this page changes only when an official announcement publishes, and each change is logged in the changelog."
+    },
+    {
+      "id": "how-to-watch",
+      "title": "The Game Awards 2026: date and how to watch",
+      "body": "The ceremony date and official livestream channels for The Game Awards 2026 are TBA. We will publish them here only when the official source confirms, with a link to that source. Until then, treat any date circulating on social media as unverified."
+    },
+    {
+      "id": "nominations",
+      "title": "GTA VI nominations by category",
+      "body": "The nominations list is published by The Game Awards organizers ahead of the ceremony. GTA VI's entries will appear here, each with its source link, once that announcement is official.",
+      "items": [
+        {
+          "title": "Game of the Year",
+          "body": "TBA — nominations not yet announced by the official source."
+        },
+        {
+          "title": "Best Game Direction",
+          "body": "TBA — nominations not yet announced by the official source."
+        },
+        {
+          "title": "Best Narrative",
+          "body": "TBA — nominations not yet announced by the official source."
+        },
+        {
+          "title": "Best Score/Soundtrack",
+          "body": "TBA — nominations not yet announced by the official source."
+        },
+        {
+          "title": "Best Audio Design",
+          "body": "TBA — nominations not yet announced by the official source."
+        },
+        {
+          "title": "Best Performance",
+          "body": "TBA — nominations not yet announced by the official source."
+        }
+      ]
+    },
+    {
+      "id": "winners-tracker",
+      "title": "Winners tracking table",
+      "body": "This table is updated as official results publish. Last verified: 26 November 2026.",
+      "items": [
+        {
+          "title": "Won",
+          "body": "TBA — no official results have been published for this cycle."
+        },
+        {
+          "title": "Not won",
+          "body": "TBA — no official results have been published for this cycle."
+        },
+        {
+          "title": "Pending",
+          "body": "All categories remain pending until the official results are announced."
+        }
+      ]
+    },
+    {
+      "id": "release-and-pc-context",
+      "title": "Release window and PC version context",
+      "body": "Awards recognition does not change the facts on our status board. For the console release window and everything verified about the official PC version, see the home status board and our dedicated PC release date page at /pc-release-date/ — that is where we track the official statements, with sources and evidence levels."
+    },
+    {
+      "id": "changelog-note",
+      "title": "How this page relates to the changelog",
+      "body": "Every confirmed nomination, result or correction on this page is also logged, with its date and source, in the changelog at /changelog/. If a result changes after publication — a correction, a retraction or an updated list — the record of that change lives there, so you can always see what was said, when, and on what evidence."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is GTA 6 nominated at The Game Awards?",
+      "answer": "TBA. No nomination has been confirmed by an official source as of our last check on 26 November 2026. This page will list each confirmed nomination with its source link the moment it is announced."
+    },
+    {
+      "question": "When do the results come out?",
+      "answer": "TBA. The official ceremony date for The Game Awards 2026 has not been confirmed by an official source at our last check. We will publish it here, with the source, when it is."
+    },
+    {
+      "question": "Where can I watch The Game Awards?",
+      "answer": "The official livestream channels for this cycle are TBA. We only list channels confirmed by the official source, so check back here once the announcement publishes."
+    },
+    {
+      "question": "Do awards affect the GTA 6 PC port or release date?",
+      "answer": "No official statement connects award results to the release window or the PC version, so we make no such claim. For the verified facts on both — sources, dates and evidence levels — see the home status board and /pc-release-date/."
+    }
+  ]
+}
