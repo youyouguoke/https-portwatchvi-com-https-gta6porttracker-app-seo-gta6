@@ -18,7 +18,7 @@
     {
       "id": "current-status",
       "title": "Current verified state",
-      "body": "As of our last check on 26 November 2026, no GTA VI nomination at The Game Awards has been confirmed by an official source. Every category below is therefore listed as TBA. We do not guess at nominees, predict wins, or report rumors as fact: this page changes only when an official announcement publishes, and each change is logged in the changelog."
+      "body": "As of our last check on 26 November 2026, no GTA VI nomination at The Game Awards has been confirmed by an official source. Every category below is therefore listed as TBA. We do not guess"
     },
     {
       "id": "how-to-watch",
@@ -28,31 +28,11 @@
     {
       "id": "nominations",
       "title": "GTA VI nominations by category",
-      "body": "The nominations list is published by The Game Awards organizers ahead of the ceremony. GTA VI's entries will appear here, each with its source link, once that announcement is official.",
+      "body": "The nominations list is published by The Game Awards organizers ahead of the ceremony on [The Game Awards' official site](https://www.thegameawards.com/). At our last check that page carried no GTA VI entry in any category; once the list is official, each entry will appear here with a link to that announcement.",
       "items": [
         {
-          "title": "Game of the Year",
-          "body": "TBA — nominations not yet announced by the official source."
-        },
-        {
-          "title": "Best Game Direction",
-          "body": "TBA — nominations not yet announced by the official source."
-        },
-        {
-          "title": "Best Narrative",
-          "body": "TBA — nominations not yet announced by the official source."
-        },
-        {
-          "title": "Best Score/Soundtrack",
-          "body": "TBA — nominations not yet announced by the official source."
-        },
-        {
-          "title": "Best Audio Design",
-          "body": "TBA — nominations not yet announced by the official source."
-        },
-        {
-          "title": "Best Performance",
-          "body": "TBA — nominations not yet announced by the official source."
+          "title": "Game of the Year, Best Game Direction, Best Narrative, Best Score/Soundtrack, Best Audio Design, Best Performance",
+          "body": "TBA in all six categories — no nomination is on the official site yet."
         }
       ]
     },
@@ -62,11 +42,7 @@
       "body": "This table is updated as official results publish. Last verified: 26 November 2026.",
       "items": [
         {
-          "title": "Won",
-          "body": "TBA — no official results have been published for this cycle."
-        },
-        {
-          "title": "Not won",
+          "title": "Won / not won",
           "body": "TBA — no official results have been published for this cycle."
         },
         {
@@ -89,7 +65,7 @@
   "faq": [
     {
       "question": "Is GTA 6 nominated at The Game Awards?",
-      "answer": "TBA. No nomination has been confirmed by an official source as of our last check on 26 November 2026. This page will list each confirmed nomination with its source link the moment it is announced."
+      "answer": "TBA. See the current verified state at the top of this page for what the official site showed at our last check; this page will list each confirmed nomination with its source link the moment it is announced."
     },
     {
       "question": "When do the results come out?",
