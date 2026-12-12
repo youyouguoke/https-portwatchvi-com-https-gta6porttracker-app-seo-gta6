@@ -81,6 +81,11 @@ export default function ChangelogPage({ route, content, config }: NativeRoutePro
               </a>
             </p>
             <p className="legal-back">
+              <a className="quiet-link" href="/gta-vi-game-awards/">
+                GTA VI at The Game Awards: nominations and winners
+              </a>
+            </p>
+            <p className="legal-back">
               <a className="quiet-link" href="/about/">
                 {t.aboutLink}
               </a>

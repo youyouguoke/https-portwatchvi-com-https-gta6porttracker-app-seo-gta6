@@ -90,6 +90,11 @@ export default function PcReleaseDatePage({ route, content, config }: NativeRout
               </a>
             </p>
             <p className="legal-back">
+              <a className="quiet-link" href="/gta-vi-game-awards/">
+                GTA VI at The Game Awards: nominations and winners
+              </a>
+            </p>
+            <p className="legal-back">
               <a className="quiet-link" href="/performance/">
                 {t.performanceGuideLink}
               </a>
