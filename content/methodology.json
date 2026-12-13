@@ -18,7 +18,7 @@
     {
       "id": "how-the-board-works",
       "title": "How this board works",
-      "body": "The board is the [homepage tracker](/#status-board), one row per project with its progress, evidence level and last verified date. How to read a row is explained there; this page covers how each value is produced."
+      "body": "This page only covers how each value on the [homepage board](/#status-board) is produced; for how to read a row, see [How to read the board](/#reading) on the homepage."
     },
     {
       "id": "evidence-levels",
@@ -32,15 +32,15 @@
       "items": [
         {
           "title": "Repository commits and file contents",
-          "body": "Public repository contents are primary evidence (E1), because anyone can open them. What the author writes in a README about their own progress is E3 until someone else repeats it."
+          "body": "Public repository contents are primary evidence (E1). What the author writes in a README about their own progress is E3 until someone else repeats it. [Leonida Continued](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) shows what E1 looks like in practice: its row rests on Take-Two's takedown notice, a primary public document that anyone can open."
         },
         {
           "title": "Build records",
-          "body": "A dated build log or release artifact shows a build exists and when. It proves the date, not the frame rate: the number on a row comes from a test, never from a build note."
+          "body": "A dated build log or release artifact counts only toward the date: it proves a build exists and when, not the frame rate. The number on a row comes from a test, never from a build note."
         },
         {
           "title": "Footage",
-          "body": "A recorded session that an outside party observed and can be re-checked is E2, the strongest grade a gameplay claim gets here. Footage the author posts of their own build is E3, and a clip forwarded without its original is E5. [Leonida Continued](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) shows what E1 looks like in practice: its row rests on Take-Two's takedown notice, a primary public document that anyone can open."
+          "body": "A recorded session that an outside party observed and can be re-checked is E2, the strongest grade a gameplay claim gets here. Footage the author posts of their own build is E3, and a clip forwarded without its original is E5."
         }
       ]
     },
@@ -57,7 +57,7 @@
     {
       "id": "not-evidence",
       "title": "What does not count as evidence",
-      "body": "Rumour threads, prediction posts and second-hand screenshots with no original are not evidence, and no row moves on them. A claim with no checkable source is held at **Unconfirmed (E5)** until one appears, which is what the ZETTROX row shows: its [status report](https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html) carries no repository and no footage, so the row stays at E5."
+      "body": "The kinds of claim this site leaves out of the board are listed under [What we do not count](/#sources) on the homepage; here it is enough that a claim with no checkable source is held at **Unconfirmed (E5)** until one appears, which is what the ZETTROX row shows: its [status report](https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html) carries no repository and no footage, so the row stays at E5."
     },
     {
       "id": "corrections",
@@ -66,10 +66,6 @@
     }
   ],
   "faq": [
-    {
-      "question": "What is the GTA 6 port tracker methodology?",
-      "answer": "One row per project, graded by the best public evidence for its furthest confirmed stage, re-checked daily by hand, with every value linked to its source. That is how we track GTA 6 PC port progress: the source link on a row is the page the row's values come from, and a row whose source cannot be opened is held at E5."
-    },
     {
       "question": "Why do evidence levels matter more than frame rates?",
       "answer": "A frame rate without hardware, settings and scene says nothing, and most figures come from the projects' own authors. The evidence level tells you who checked the claim."
