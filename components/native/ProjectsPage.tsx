@@ -3,6 +3,7 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose.tsx";
+import { BoardRowsTable, UsabilityLists, RecentChangesList } from "./TrackerExhibits.tsx";
 import { projects, gpus } from "@/lib/tracker-data";
 import { splitLocalePath } from "@/lib/site-config";
 
@@ -50,6 +51,9 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 <section id={section.id} key={section.id}>
                   <h2>{section.title}</h2>
                   <p>{mdInline(section.body)}</p>
+                  {section.id === "board-overview" ? <BoardRowsTable /> : null}
+                  {section.id === "by-usability" ? <UsabilityLists /> : null}
+                  {section.id === "recent-changes" ? <RecentChangesList /> : null}
                   {section.items?.map((item) => (
                     <div key={item.title}>
                       <h3>{item.title}</h3>
