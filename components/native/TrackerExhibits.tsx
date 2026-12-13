@@ -37,6 +37,16 @@ function Table({ caption, head, children }: { caption: string; head: string[]; c
 
 const day = (iso: string) => formatDay(iso, locale);
 
+/** The page a row's values come from, named by its host: a reader can tell a
+ * repository from a news page before clicking. */
+function hostOf(url: string) {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
 const STATUS_TEXT: Record<string, string> = {
   active: "Active",
   inactive: "Inactive",
@@ -158,7 +168,7 @@ export function EvidenceLevelTable() {
     .map((level) => ({ level, example: leaderboard.find((p) => p.evidence_level === level) }))
     .filter((row) => row.example);
   return (
-    <Table caption="Evidence levels with a tracked example for each" head={["Level", "What it takes", "Example on this board"]}>
+    <Table caption="Evidence levels with a tracked example for each" head={["Level", "What it takes", "Example on this board", "Source"]}>
       {rows.map(({ level, example }) => (
         <tr key={level}>
           <td>
@@ -171,6 +181,15 @@ export function EvidenceLevelTable() {
             <a href={`/projects/${example?.slug}/`}>{example?.name}</a>
             <br />
             {example?.furthest_confirmed}
+          </td>
+          <td>
+            {example?.source_url ? (
+              <a href={example.source_url} target="_blank" rel="noopener noreferrer">
+                {hostOf(example.source_url)}
+              </a>
+            ) : (
+              "No source yet"
+            )}
           </td>
         </tr>
       ))}
