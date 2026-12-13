@@ -183,10 +183,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
           {content.faq?.length ? (
             <section className="section faq">
-              <div className="proseblock">
+              <div className="section-head">
                 <h2>{t.faqHeading}</h2>
+              </div>
+              <div className="cards two faq-grid">
                 {content.faq.map((qa) => (
-                  <div className="faq-item" key={qa.question}>
+                  <div className="faq-item card" key={qa.question}>
                     <h3>{qa.question}</h3>
                     <p>{qa.answer}</p>
                   </div>
@@ -231,6 +233,16 @@ function QaTable({ table }: { table: NonNullable<PageSection["table"]> }) {
   );
 }
 
+/** A long body as scannable paragraphs: sentences grouped two at a time, so
+    every fact stays and each block is short enough to be read. Markdown links
+    inside a sentence are untouched. */
+function paragraphs(text: string): string[] {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z\[])/);
+  const out: string[] = [];
+  for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(" "));
+  return out;
+}
+
 function SectionBlock({
   section,
   first,
@@ -267,13 +279,12 @@ function SectionBlock({
     case "timeline":
       return (
         <section id={section.id} className={"section" + (first ? " first" : "")}>
-          <div className="split-head">
-            <div className="section-head">
-              <h2>{section.title}</h2>
-              <p className="section-intro">{mdInline(section.body)}</p>
-            </div>
-            {figure("timeline-night-city", t.figTimelineCaption)}
+          <div className="section-head">
+            <h2>{section.title}</h2>
+            <p className="section-intro">{mdInline(section.body)}</p>
           </div>
+          <div className="media-grid">
+          {figure("timeline-night-city", t.figTimelineCaption)}
           <div className="steps">
             {(section.steps ?? section.items ?? []).map((step, index) => (
               <div className="step" key={step.title}>
@@ -284,6 +295,7 @@ function SectionBlock({
                 </div>
               </div>
             ))}
+          </div>
           </div>
         </section>
       );
@@ -405,15 +417,21 @@ function SectionBlock({
           {ANCHOR_ALIASES[section.id]?.map((alias) => (
             <span key={alias} id={alias} />
           ))}
-          <div className="proseblock">
-            <h2>{section.title}</h2>
-            <Prose text={section.body} />
-            {section.items?.map((item) => (
-              <div className="mini-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{mdInline(item.body)}</p>
-              </div>
-            ))}
+          <div className="media-grid">
+            <div className="proseblock">
+              <h2>{section.title}</h2>
+              {paragraphs(section.body).map((part, i) => (
+                <p key={i}>{mdInline(part)}</p>
+              ))}
+            </div>
+            <div className="cards stack">
+              {section.items?.map((item) => (
+                <div className="mini-card" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{mdInline(item.body)}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       );
