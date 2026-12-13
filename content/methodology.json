@@ -40,14 +40,14 @@
         },
         {
           "title": "Footage",
-          "body": "A recorded session that an outside party observed and can be re-checked is E2, the strongest grade a gameplay claim gets here. Footage the author posts of their own build is E3, and a clip forwarded without its original is E5."
+          "body": "A recorded session that an outside party observed and can be re-checked is E2, the strongest grade a gameplay claim gets here. Footage the author posts of their own build is E3, and a clip forwarded without its original is E5. [Leonida Continued](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) publishes its builds from a public repository, which is why its row reads as it does."
         }
       ]
     },
     {
       "id": "progress-figures",
       "title": "How the progress figure is derived",
-      "body": "There is no percentage. Progress is the **furthest confirmed stage** on a fixed ladder (research, boot, menu, gameplay, playable, stable), and a row takes a stage only when a source at E1 to E4 shows it. A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. A project such as CGBJ rates its own story-mode progress at 80%; that is the owner's figure and is reported as such, not adopted."
+      "body": "There is no percentage. Progress is the **furthest confirmed stage** on a fixed ladder (research, boot, menu, gameplay, playable, stable), and a row takes a stage only when a source at E1 to E4 shows it. A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. A project such as CGBJ rates its own story-mode progress at 80%; that is the owner's figure and is reported as such, not adopted. The 80% is in [CGBJ's own progress note](https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game), linked beside the figure."
     },
     {
       "id": "cadence",
@@ -57,7 +57,7 @@
     {
       "id": "not-evidence",
       "title": "What does not count as evidence",
-      "body": "Rumour threads, prediction posts and second-hand screenshots with no original are not evidence, and no row moves on them. A claim with no checkable source is held at **Unconfirmed (E5)** until one appears, which is what the ZETTROX row shows."
+      "body": "Rumour threads, prediction posts and second-hand screenshots with no original are not evidence, and no row moves on them. A claim with no checkable source is held at **Unconfirmed (E5)** until one appears, which is what the ZETTROX row shows: its [status report](https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html) carries no repository and no footage, so the row stays at E5."
     },
     {
       "id": "corrections",
@@ -68,7 +68,7 @@
   "faq": [
     {
       "question": "What is the GTA 6 port tracker methodology?",
-      "answer": "One row per project, graded by the best public evidence for its furthest confirmed stage, re-checked daily by hand, with every value linked to its source."
+      "answer": "One row per project, graded by the best public evidence for its furthest confirmed stage, re-checked daily by hand, with every value linked to its source. That is how we track GTA 6 PC port progress: the source link on a row is the page the row's values come from, and a row whose source cannot be opened is held at E5."
     },
     {
       "question": "Why do evidence levels matter more than frame rates?",
@@ -80,7 +80,7 @@
     },
     {
       "question": "Do you test the builds yourselves?",
-      "answer": "Only a session that an outside party observed and that can be re-checked is recorded as E2. This site reports such tests; it does not adopt an author's own figure as its own."
+      "answer": "Not as a lab. This site reports tests that an outside party observed and records who ran them, on what hardware, and where the recording can be re-checked. An author's own figure is quoted as the author's, with the evidence level that belongs to it, and never adopted as this site's measurement."
     }
   ]
 }

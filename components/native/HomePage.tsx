@@ -21,6 +21,7 @@ import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
 import { capabilityById } from "@/lib/capabilities";
 import { Prose, mdInline } from "./Prose";
+import { EvidenceLevelTable } from "./TrackerExhibits";
 
 type PlanEntry = { path?: string; alt?: string };
 
@@ -327,6 +328,7 @@ function SectionBlock({
               </div>
             ))}
           </div>
+          <EvidenceLevelTable />
         </section>
       );
     case "standings":

@@ -230,7 +230,7 @@ details.fold > .collapse-inner { padding-top: 8px; min-width: 0; }
 
 .tool-section { margin-top: 24px; }
 .section-head h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0; }
-.section-intro { color: var(--text-quiet); max-width: 75ch; margin-top: 8px; }
+.section-intro { color: var(--text-quiet); max-width: 75ch; margin-top: 8px; text-wrap: pretty; }
 
 .toolcard { margin-top: 24px; background: var(--surface); border-radius: 14px; padding: 24px; }
 .toolrow { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
@@ -820,8 +820,15 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 
 /* One measure for reading text across the pages that use .page-root (home,
    compare, GPU directory, GPU and project pages): the lede and every paragraph
-   in a section stop at the same right edge (1090px, the width the record cards
-   already set), and headings keep the container's full width. ch units are not
-   used here because ch follows each element's font size and made these blocks
-   differ. */
-.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 1090px; }
+   in a section stop at a measure of about 80 characters, and headings keep
+   the container's full width. */
+.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 80ch; }
+
+/* Data tables (lib tracker exhibits in .ss-scroll): rule lines, padding and
+   alternating row shading, so wide cells never run together. */
+.ss-scroll > table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 15px; }
+.ss-scroll > table caption { text-align: left; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 16px; padding: 14px 16px 10px; }
+.ss-scroll > table th { text-align: left; font-size: 13px; font-weight: 600; color: var(--text-quiet); padding: 10px 16px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+.ss-scroll > table td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ss-scroll > table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--line) 45%, transparent); }
+@media (max-width: 640px) { .ss-scroll > table th, .ss-scroll > table td { padding: 9px 10px; } }
