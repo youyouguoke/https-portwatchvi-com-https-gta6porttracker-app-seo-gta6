@@ -822,7 +822,19 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    compare, GPU directory, GPU and project pages): the lede and every paragraph
    in a section stop at a measure of about 80 characters, and headings keep
    the container's full width. */
-.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 80ch; }
+.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 72ch; }
+
+/* Balanced wrapping: titles and leads break between phrases (no orphan last
+   line), body text avoids a lone word on its last line. Leads get a measure
+   that fits their words. */
+.page-root :is(h1, h2, h3), .page-root .unofficial-note, .page-root .section-intro, .page-root .lede { text-wrap: balance; }
+.page-root :is(p, li) { text-wrap: pretty; }
+.unofficial-note, .section-intro { max-width: 880px; }
+/* A link's words (a long repository name) never push the page wide. */
+.page-root a { overflow-wrap: anywhere; }
+/* Two short Q/A cards side by side, so the section fills the container. */
+.faq-grid { margin-top: 16px; }
+@media (max-width: 800px) { .faq-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Data tables (lib tracker exhibits in .ss-scroll): rule lines, padding and
    alternating row shading, so wide cells never run together. */
@@ -832,3 +844,6 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 .ss-scroll > table td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .ss-scroll > table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--line) 45%, transparent); }
 @media (max-width: 640px) { .ss-scroll > table th, .ss-scroll > table td { padding: 9px 10px; } }
+/* The wrapper itself scrolls on every page and width (a table wider than the
+   screen scrolls inside its own box; the page never does). */
+.ss-scroll { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }

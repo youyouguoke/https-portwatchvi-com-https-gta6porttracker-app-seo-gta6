@@ -14,6 +14,15 @@ import {
 import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui.tsx";
 import CopyButton from "./CopyButton.tsx";
 
+/** The host a benchmark's own source link points at (its repository, README or report). */
+function sourceName(url: string): string {
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return "source";
+  }
+}
+
 /** Project detail (PRD §5): one traceable data file per public project —
  * current state, evidence, benchmark records, full change history and the
  * sources behind every claim. All data from data/*.json at build time. */
@@ -149,6 +158,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                       <th style={{ padding: "12px 16px" }}>FPS</th>
                       <th style={{ padding: "12px 16px" }}>Evidence</th>
                       <th style={{ padding: "12px 16px" }}>Verified</th>
+                      <th style={{ padding: "12px 16px" }}>Source</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -169,6 +179,11 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                           <EvidenceChip level={bench.evidence_level} />
                         </td>
                         <td style={{ padding: "12px 16px", ...numStyle }}>{fd(bench.verified_at)}</td>
+                        <td style={{ padding: "12px 16px" }}>
+                          <a href={bench.source_url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13 }}>
+                            {sourceName(bench.source_url)}
+                          </a>
+                        </td>
                       </tr>
                     ))}
                   </tbody>

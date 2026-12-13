@@ -20,7 +20,7 @@
     {
       "id": "answer",
       "title": "Is GTA 6 playable on PC yet?",
-      "body": "No. Nothing runs the game at playable speed. The furthest efforts get into the game's open world at 3–25 fps depending on the project and settings, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings. This GTA 6 PC port tracker links every row to the page its values come from, so you can check the standings yourself.",
+      "body": "No. Nothing runs the game at playable speed. The furthest efforts get into the game's open world at frame rates from single digits to the mid-20s depending on the project and settings, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings. This GTA 6 PC port tracker links every row to the page its values come from, so you can check the standings yourself.",
       "items": [
         {
           "title": "What the community has actually built",
@@ -50,7 +50,7 @@
           {
             "cells": [
               "Does any community build play the game?",
-              "Into the open world, at 3–25 fps depending on the project. Not playable."
+              "Into the open world, at single-digit to mid-20s fps depending on the project. Not playable."
             ],
             "status": "working",
             "recordKey": "answer-community",
@@ -310,7 +310,7 @@
           "title": "At the menus and cutscenes"
         },
         {
-          "body": "CGBJ's private build sits at roughly 25 fps in an observed session, the deepest reported claim anywhere on the board. Because its code is closed, no visitor can reproduce the session, so the row stays labelled at the highest level its evidence supports and no higher.",
+          "body": "CGBJ's private build plays the prologue at the frame rate quoted in “What the community has actually built” above, in an observed session, the deepest reported claim anywhere on the board. Because its code is closed, no visitor can reproduce the session, so the row stays labelled at the highest level its evidence supports and no higher.",
           "title": "Private and unverifiable"
         }
       ]
