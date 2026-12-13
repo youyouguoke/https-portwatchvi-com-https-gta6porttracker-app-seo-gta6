@@ -1,8 +1,8 @@
 {
   "title": "How We Track GTA 6 PC Port Progress | GTA 6 Port Radar",
-  "description": "How Port Radar verifies GTA 6 PC port progress: evidence levels, daily source checks, dated rows, hardware-scoped frame rates and same-day corrections.",
+  "description": "How this GTA 6 PC port tracker measures progress: the four evidence levels with real examples from tracked projects, which sources count, how progress figures are derived and how corrections are made.",
   "h1": "How We Track GTA 6 PC Port Progress",
-  "heroText": "Every conclusion on the board comes from one routine: a daily human check of public sources, graded against a single shared scale, published with its evidence label and check date attached. This page walks through each piece of that method — and everything it describes is already running on the [gta 6 port tracker](/), one click away.",
+  "heroText": "This page explains the method behind the [homepage GTA 6 PC port tracker](/#status-board): what each evidence level needs, which sources count, and how the progress figure on every row is derived.",
   "ctas": [
     {
       "label": "Open the live board",
@@ -16,122 +16,71 @@
   ],
   "sections": [
     {
+      "id": "how-the-board-works",
+      "title": "How this board works",
+      "body": "The board is the [homepage tracker](/#status-board), one row per project with its progress, evidence level and last verified date. How to read a row is explained there; this page covers how each value is produced."
+    },
+    {
       "id": "evidence-levels",
-      "title": "Four evidence levels, one scale",
-      "body": "Every row carries two marks. The level chip names the kind of source its claim rests on: official statement, verifiable repo, author claim or community rumor. The state stamp beside it — Verified, Reported, Unconfirmed or Expired — answers a single question: could we open that source and re-check it ourselves? You can run that same test on any row, because the evidence behind it is reachable from the row itself.",
-      "items": [
-        {
-          "title": "Official statement",
-          "body": "Said in an official record: Rockstar, Take-Two, or a platform's own log such as GitHub's DMCA processing. We quote what the record says and link the record itself."
-        },
-        {
-          "title": "Verifiable repo",
-          "body": "The claim's proof sits in a public repository anyone can open: the code, the README figures, the commit dates. A number read from a repo is checked against the repo itself."
-        },
-        {
-          "title": "Author claim",
-          "body": "The project's own words — its README, post or demo. These are real statements by real people, and they are reported as claims: an author's word is never presented as a measured result."
-        },
-        {
-          "title": "Community rumor",
-          "body": "Third-party reports only — forum chatter, archived claims, nothing primary left to open. Rumors stay at the weakest state until verifiable proof appears."
-        }
-      ]
-    },
-    {
-      "id": "progress-ladder",
-      "title": "One ladder, so rows can be compared",
-      "body": "Progress is graded against the site's shared progress ladder: one common scale, applied to every project row the same way. That is what makes rows comparable — \"further along\" means the same rung of the same ladder whichever project you are reading, instead of each project grading itself. A row's grade is drawn from its public evidence: repository status, latest update, test environment and stated limitations."
-    },
-    {
-      "id": "daily-check",
-      "title": "The daily check",
-      "body": "Once a day, a person reads the public sources in full: official statements, public project repositories, and project authors' public posts. What changed is updated; what didn't stays. Every row and every number carries the date of the check that last confirmed it, so freshness is visible on the row rather than implied. Times on the board are shown in your local time — the board converts them from our clock to yours.",
-      "items": [
-        {
-          "title": "What a dated row looks like",
-          "body": "Its evidence label, its check date, a link to the source that earned the label, its grade on the progress ladder, and its test environment — every claim on the row traceable without leaving the page."
-        }
-      ]
-    },
-    {
-      "id": "hardware-scoped-frame-rates",
-      "title": "Frame rates always name their machine and their scene",
-      "body": "A frame rate on its own is noise: the same scene scores differently on different hardware, and the same hardware scores differently scene to scene. So the board never reports a figure bare — every frame rate appears together with the hardware it was measured on and the scene it was measured in. The corollary matters just as much: rows are not comparable across different machines. A number from one rig describes that rig, not yours — use it scoped to its hardware and scene, or not at all."
-    },
-    {
-      "id": "reading",
-      "title": "How to read the board",
-      "body": "Two minutes of orientation, and the rows above stop being a wall of numbers.",
-      "items": [
-        {
-          "title": "The evidence levels",
-          "body": "Levels travel with the claim everywhere: a table row, a timeline entry, a milestone note, a project page. A statement on this page that carries no level beside it is context, not status. The state stamp beside a level can also contradict what you expect: a community-rumor row we could re-open is still only a rumor, and an official statement nobody can re-check any more is marked Expired, not Verified."
-        }
-      ]
+      "title": "The four evidence levels, defined",
+      "body": "Each level states what must exist before a row earns it, with a real example from the projects this site tracks. The examples are the same text as the row's progress on the board."
     },
     {
       "id": "sources",
-      "title": "What we read every day",
-      "body": "The board is only as good as its inputs, so the inputs are named.",
+      "title": "Sources: repository commits, build records, footage",
+      "body": "Three kinds of source are read, and each is weighed differently.",
       "items": [
         {
-          "title": "The projects themselves",
-          "body": "READMEs, commit histories and changelogs from public repositories. A milestone enters the board with its own date and wording before it gets any label from us."
+          "title": "Repository commits and file contents",
+          "body": "Public repository contents are primary evidence (E1), because anyone can open them. What the author writes in a README about their own progress is E3 until someone else repeats it."
         },
         {
-          "title": "Recorded sessions",
-          "body": "Public streams and captured footage, which is what turns a claim into a verified number. A frame rate without a scene and a machine attached to it does not enter the table."
+          "title": "Build records",
+          "body": "A dated build log or release artifact shows a build exists and when. It proves the date, not the frame rate: the number on a row comes from a test, never from a build note."
         },
         {
-          "title": "What we do not count",
-          "body": "Rumour threads, prediction posts and second-hand screenshots are context, not status. They never move a row, and a milestone based only on them stays unconfirmed until a source that can be checked appears."
+          "title": "Footage",
+          "body": "A recorded session that an outside party observed and can be re-checked is E2, the strongest grade a gameplay claim gets here. Footage the author posts of their own build is E3, and a clip forwarded without its original is E5."
         }
       ]
     },
     {
-      "id": "expectations",
-      "title": "Could a port beat Rockstar to PC?",
-      "body": "Honest answer: the community moves faster than any official port schedule has, but playable is still far away, and the finish line is narrower than headlines suggest.",
-      "items": [
-        {
-          "title": "What playable actually requires",
-          "body": "Stable gameplay means missions run without crashes, saves persist and the game holds its frame pacing on ordinary hardware, not just on a flagship in a curated scene. No public build meets that bar today."
-        },
-        {
-          "title": "What official history suggests",
-          "body": "Every previous Grand Theft Auto release reached PC after its console launch, years before any community effort could attempt this kind of translation work. The pattern favours waiting, but it is a pattern, not a schedule."
-        },
-        {
-          "title": "What to do with this page",
-          "body": "Check the dates, read the evidence level, and wait for a verified number before believing a headline. Nothing here requires a download, and no project on the board is usable as a game today."
-        }
-      ]
+      "id": "progress-figures",
+      "title": "How the progress figure is derived",
+      "body": "There is no percentage. Progress is the **furthest confirmed stage** on a fixed ladder (research, boot, menu, gameplay, playable, stable), and a row takes a stage only when a source at E1 to E4 shows it. A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. A project such as CGBJ rates its own story-mode progress at 80%; that is the owner's figure and is reported as such, not adopted."
+    },
+    {
+      "id": "cadence",
+      "title": "How often sources are re-checked, and where the date shows",
+      "body": "Sources are checked daily by hand. The result shows in three places: the **Last verified** column of each board row, the board's last-updated stamp, and the dated change history on each project page."
+    },
+    {
+      "id": "not-evidence",
+      "title": "What does not count as evidence",
+      "body": "Rumour threads, prediction posts and second-hand screenshots with no original are not evidence, and no row moves on them. A claim with no checkable source is held at **Unconfirmed (E5)** until one appears, which is what the ZETTROX row shows."
     },
     {
       "id": "corrections",
-      "title": "Corrections are checked the same day and published",
-      "body": "Visitors find things a daily pass can miss, and the method treats that as part of the check rather than an exception. Report a problem and it is reviewed the same day; if it holds, the fix is published with a dated correction record. The record is kept rather than quietly overwritten, so the history of what changed and when stays auditable. [Submit a correction](/contact/) — it is the same route whether you are a player who spotted a stale row or a project author correcting a misread."
-    },
-    {
-      "id": "what-the-board-leaves-out",
-      "title": "What the board deliberately leaves out",
-      "body": "The board reports only public, linkable facts — if a claim cannot be checked by following a link, it does not become a row. Three things are left out on purpose: private builds, which nobody outside the project can open or verify; expired projects, which no longer describe a state you can act on today (they stay in the history records, not on the live board); and repositories removed after takedowns, which are recorded as removals rather than carried as if still running. What is absent from the board is recorded, not hidden. The [full projects list](/projects/) is where each project keeps its own entry — current state, evidence, and the delisted history when the public trail has gone quiet."
-    },
-    {
-      "id": "related-pages",
-      "title": "Related pages",
-      "body": "The same evidence ladder answers the safety question: [Is the GTA 6 PC port safe? What the evidence shows](/is-it-safe/) applies it to the fake-download and malware claims around the PC port. It answers the hardware question too: [Can Your PC Run a GTA 6 Port?](/can-i-run-it/) reads the board's per-machine, per-scene figures as the honest answer to the will-it-run question. And it answers the tuning question: [GTA 6 PC Port Performance: Settings, Drivers and Fixes](/performance/) gathers the practical changes the evidence supports for those low frame rates. When you want the dated history of the board itself — what changed, and when the daily check confirmed it — [the changelog](/changelog/) keeps that record, newest first. And if you want to know who stands behind that routine — the site's independence, its scope limits, and that it is not affiliated with Rockstar Games — [who runs GTA 6 Port Radar](/about/) is the short answer."
+      "title": "How a correction is made",
+      "body": "When a row is wrong, the fix is a dated change event with the previous value, the new value and its source, added to the [changelog](/changelog/) and shown on the project's page. To report an error, use the [contact page](/contact/) with the link to the source."
     }
   ],
   "faq": [
     {
-      "question": "Why is this a daily human check rather than a live feed?",
-      "answer": "Because a live feed can aggregate but cannot judge — it would pass along whatever its sources claim, at whatever speed they post it, and we do not present automated refreshing as human verification. The daily pass is slower on purpose: every conclusion that reaches the board has had a person read the source behind it."
+      "question": "What is the GTA 6 port tracker methodology?",
+      "answer": "One row per project, graded by the best public evidence for its furthest confirmed stage, re-checked daily by hand, with every value linked to its source."
     },
     {
-      "question": "How can this method page be cited or challenged?",
-      "answer": "Cite it by linking here — the method is public and describes every row on the board, so a link to this page explains how any conclusion on it was produced. To challenge it, use the same door as a factual correction: [tell us](/contact/) what the method gets wrong, and a challenge that holds up is published like any other correction."
+      "question": "Why do evidence levels matter more than frame rates?",
+      "answer": "A frame rate without hardware, settings and scene says nothing, and most figures come from the projects' own authors. The evidence level tells you who checked the claim."
+    },
+    {
+      "question": "Can a project move up a level?",
+      "answer": "Yes, when a stronger source appears. Evidence upgrades are dated change events, listed on the project page and in the changelog."
+    },
+    {
+      "question": "Do you test the builds yourselves?",
+      "answer": "Only a session that an outside party observed and that can be re-checked is recorded as E2. This site reports such tests; it does not adopt an author's own figure as its own."
     }
   ]
 }

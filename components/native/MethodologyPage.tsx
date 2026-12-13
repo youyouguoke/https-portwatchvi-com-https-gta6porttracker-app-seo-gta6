@@ -3,6 +3,12 @@ import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline } from "./Prose";
+import { EvidenceLevelTable } from "./TrackerExhibits";
+
+const CLOSING = {
+  title: "Now check the projects",
+  body: "That is the whole method. Take it back to the [homepage tracker](/#status-board) and read the projects row by row: the progress stage tells you how far a project gets, the evidence level tells you how much to trust it, and the verified date tells you how fresh it is. From there, open a [project page](/projects/#project-pages) for the evidence behind one row.",
+};
 
 /** /methodology/ — the approved copy of content/methodology.json, rendered
  * in the same reading column as the legal pages: dated h1, lede, the two
@@ -45,6 +51,7 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                 <section id={section.id} key={section.id}>
                   <h2>{section.title}</h2>
                   <p>{mdInline(section.body)}</p>
+                  {section.id === "evidence-levels" ? <EvidenceLevelTable /> : null}
                   {section.items?.map((item) => (
                     <div key={item.title}>
                       <h3>{item.title}</h3>
@@ -64,6 +71,10 @@ export default function MethodologyPage({ route, content, config }: NativeRouteP
                   ))}
                 </section>
               ) : null}
+              <section id="check-projects">
+                <h2>{CLOSING.title}</h2>
+                <p>{mdInline(CLOSING.body)}</p>
+              </section>
             </div>
             <p className="legal-back">
               <a className="quiet-link" href="/">

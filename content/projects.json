@@ -1,8 +1,8 @@
 {
   "title": "GTA 6 PC Port Projects: Every Tracked Project & Status",
-  "description": "Every public GTA 6 PC port project with its current state, furthest confirmed progress, evidence level and date last seen — including taken-down projects.",
+  "description": "Every tracked GTA 6 PC port project with its progress, evidence level and last verified date, the projects other lists name that this board does not track, and the status changes of the last two weeks.",
   "h1": "GTA 6 PC Port Projects: The Full Tracked List",
-  "heroText": "One entry for every public GTA 6 PC port project the daily check tracks, each in exactly one of four states — active, expired or taken down, or unconfirmed — so you can scan straight to the one you came for. Each entry shows enough to judge it on the spot: furthest confirmed point, reported frame rate with the hardware it ran on, evidence level, date last seen. And nothing that happens to a project gets quietly erased — removals are recorded, not hidden.",
+  "heroText": "The board below is the [homepage GTA 6 PC port tracker](/#status-board), one row per project: how far it gets, what evidence backs that, and when it was last checked. Open a project's name to read its evidence.",
   "ctas": [
     {
       "label": "Open the live board",
@@ -16,103 +16,85 @@
   ],
   "sections": [
     {
-      "id": "the-tracked-list",
-      "title": "One entry per project, four possible states",
-      "body": "This page holds one entry for every public GTA 6 PC port project — nothing merged into a roundup, nothing dropped — and every entry sits in exactly one of four states. Scan to your group first: if a project you have heard of isn't here at all, the private-builds section below explains where it went. Entries only move between states when the daily check confirms the change.",
+      "id": "board-rows",
+      "title": "Every project at a glance: progress, evidence level, last verified date",
+      "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels)). **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page."
+    },
+    {
+      "id": "missing-projects",
+      "title": "Projects other lists name that this board does not track yet",
+      "body": "Other GTA 6 PC port project lists carry names this site holds no checkable record for. They are **unverified as of 28 November 2026** and are not on the board until a source is checked; nothing below is a progress claim.",
       "items": [
         {
-          "title": "Active",
-          "body": "There is public evidence of current work: the project's repository or author is publicly active, and its furthest confirmed point describes something you can still go and check today."
+          "title": "CNF/LARP",
+          "body": "Named by competitor lists. This site's data holds no repository, build or footage record for it, so its status is unknown."
         },
         {
-          "title": "Expired or taken down",
-          "body": "The public trail has gone quiet, or the repository was removed after a takedown. The entry stays — these projects are part of the record, not erased from it; the delisted section below covers what a takedown entry carries."
+          "title": "Leonida Continued",
+          "body": "Appears on other lists as a continuation of the taken-down Leonida original (which this board tracks). No checked source yet."
         },
         {
-          "title": "Unconfirmed",
-          "body": "The project itself is still a claim — a name or an announcement circulating publicly — rather than something we can open and verify. It gets an entry because it is public, and the label only changes when proof does."
+          "title": "omonkey / xbox-emulator",
+          "body": "Listed by other trackers, with a reported shader result in the opening prison sequence. Not yet re-checked here, so it is unverified."
+        },
+        {
+          "title": "Xbox2Windows, AnyXboxX, VItoriaBr, PercyScarlett, Five Star Recomp, TuxBox",
+          "body": "All appear on competitor lists. None has a verified record on this site as of 28 November 2026."
         }
       ]
     },
     {
-      "id": "what-every-entry-shows",
-      "title": "What every entry shows",
-      "body": "Four fields, on every entry, so you can choose without opening anything else. Together they answer the four questions that matter: how far has this verifiably got, is the reported performance relevant to a machine like mine, how solid is the proof, and how fresh is all of it. Where a field can't be filled from public evidence, the entry records that rather than guessing.",
+      "id": "by-usability",
+      "title": "Projects by how far you can actually use them",
+      "body": "Sorted by what a visitor can do today. No tracked project is a playable public download yet: the builds that reach the game are private, and the public repositories do not get into gameplay."
+    },
+    {
+      "id": "delisted-stale",
+      "title": "Deleted and stalled projects: why they stay, and how they are marked",
+      "body": "A project never disappears from the board when its repository goes. The row becomes the record.",
       "items": [
         {
-          "title": "Furthest confirmed point",
-          "body": "The furthest rung of the shared progress ladder the project's public evidence actually supports — the same ladder every row on the board is graded against, so \"further along\" means the same thing on every entry."
+          "title": "Leonida original: taken down",
+          "body": "Marked **taken down**, at the highest evidence level (E1), verified 26 November 2026. It stays because a [Take-Two DMCA notice of 24 November 2026](/changelog/) disabled it with 3,007 repositories, which is a dated fact about the project, not a rumour."
         },
         {
-          "title": "Reported frame rate and hardware",
-          "body": "A frame rate never appears bare: it is shown together with the hardware it was reported on, because the same number describes different machines differently. A scoped figure describes the rig it came from — not yours."
-        },
-        {
-          "title": "Evidence level",
-          "body": "Graded on the four-level ladder defined on the [methodology page](/methodology/) — from evidence we can open and re-check ourselves, such as official statements and public repositories, down to author self-reports and community reports, which are carried as claims. That label is how far the entry can be trusted before you read its sources."
-        },
-        {
-          "title": "Date last seen",
-          "body": "The date of the daily check that last confirmed the entry — freshness carried on the row instead of implied."
+          "title": "ZETTROX: status unknown",
+          "body": "The repository is gone and no replacement has been checked. The row keeps its place marked **Unconfirmed (E5)**, last verified 27 November 2026, with no stage and no frame-rate figure. That is a statement about missing evidence, not a claim that work stopped."
         }
       ]
     },
     {
-      "id": "private-builds",
-      "title": "Private builds are counted, not listed",
-      "body": "Some known builds stay private. If nobody outside the project can open it, nothing about it can be checked, graded or dated — so it earns no entry. It is still counted: an honest count of the landscape includes what exists, and honesty stops where verification starts. Private builds sit in the tracking totals and in no list — the same rule that keeps them off the live board.",
-      "items": [
-        {
-          "title": "Why our public count won't match PortWatch's snapshot",
-          "body": "PortWatch's snapshot lists 16 projects at one point in time. This page's public count is the current output of the daily check, and it only admits projects with a public, linkable source. Different moment, different rule — so the two numbers will not match, and neither is wrong. Judge either list by whether you can follow its entries to evidence."
-        }
-      ]
+      "id": "recent-changes",
+      "title": "Status changes in the last two weeks",
+      "body": "Only the change and its date are listed here; the evidence for each is on the project's page."
     },
     {
-      "id": "delisted",
-      "title": "Delisted: projects removed after a Take-Two DMCA notice",
-      "body": "Some listed projects have received a Take-Two DMCA notice, and those entries move to the delisted group instead of disappearing. Deleting them would hide the removal; keeping them keeps the history checkable. Every delisted entry carries a dated public source for its notice, so you can read the takedown yourself instead of taking our word for it.",
-      "items": [
-        {
-          "title": "What a delisted entry shows",
-          "body": "The dated public source for the notice, and the project's last confirmed state before its public trail was removed. A takedown doesn't leave much to verify — the entry records exactly what it left, no more."
-        }
-      ]
+      "id": "read-the-evidence",
+      "title": "How to read one project's evidence",
+      "body": "Open the project from the table above. Its page shows the dated change history, every benchmark record with its GPU, resolution, settings and scene, and the source link for each claim. Judge the row by its worst link, not its best sentence: an **E2** row was observed by someone outside the project, an **E3** row is the author's own word."
     },
     {
-      "id": "how-the-list-has-changed",
-      "title": "How the landscape has changed since tracking began",
-      "body": "The list is not a frozen snapshot — it is re-checked every day, and the landscape it describes has moved since the board started tracking. Every shift is dated to the same standard as any row: the date the daily check confirmed it.",
-      "items": [
-        {
-          "title": "The short version",
-          "body": "Since the board started tracking, the list has grown to span all four states, not just active ones — and every addition, promotion and removal since is dated in the change log the daily check keeps."
-        },
-        {
-          "title": "How to read the change log",
-          "body": "Each line names the project, the change — state, progress grade, evidence level or removal — and the date the daily check confirmed it, shown in your local time. That dating is deliberate: the list's own history should be as auditable as any single row on it. The [changelog](/changelog/) is where every dated line is kept, newest first."
-        }
-      ]
-    },
-    {
-      "id": "report-a-project",
-      "title": "Missing a project? Spot something wrong?",
-      "body": "The list is only as complete as its sources, so gaps and errors are treated as part of the check, not an exception to it. If a public project is missing, a state is stale or a field reads wrong, [report it on the contact page](/contact/) — the same door players and project authors use. Reports are reviewed the same day, and a correction that holds is published with a dated record, so the fix stays on the record too."
-    },
-    {
-      "id": "related-pages",
-      "title": "Related pages",
-      "body": "Every entry here is the detail behind a row on the [gta 6 port tracker](/). If the next question is when the official version arrives, the [gta 6 pc release date](/pc-release-date/) page holds every dated statement. If the next question is whether downloading one of these ports is safe, [Is the GTA 6 PC port safe? What the evidence shows](/is-it-safe/) collects the fake-download and malware evidence in one place. If it is hardware instead — what a given machine actually runs — [Can Your PC Run a GTA 6 Port?](/can-i-run-it/) explains what the board's per-machine, per-scene figures can and cannot answer about your PC."
+      "id": "frame-rates",
+      "title": "Want frame rates? Use the PC check and the hardware library",
+      "body": "This page does not repeat benchmark figures. For a specific machine, go to [Can my PC run a GTA 6 port?](/can-i-run-it/). For the records behind each GPU, use the [GPU database](/gpu-database/)."
     }
   ],
   "faq": [
     {
-      "question": "Does any entry here link to a download?",
-      "answer": "No. Entries link to public evidence — official statements, public repositories, dated reports — so every claim can be verified at its source. The list never hosts or links game files, executables, mirrors or magnet links; its job is verifying port claims, not distributing anything. Treat any file offered as a \"GTA 6 PC download\" as the kind of claim this page exists to check, not to click."
+      "question": "Is this the full list of GTA 6 PC port projects?",
+      "answer": "It is every project this site can back with a public, linkable source. The section above names the projects other lists carry that are not tracked here yet."
     },
     {
-      "question": "How is this list different from the live board?",
-      "answer": "The board shows the rows you can act on today. This page is the full tracked list: it also keeps the entries the board leaves off — expired projects and repositories removed after takedowns — so nothing that happened to the landscape disappears from the record. Same daily check, same evidence grading; the list is simply the wider of the two views."
+      "question": "Which GTA 6 PC port project is furthest along?",
+      "answer": "The board order answers that: furthest confirmed progress first, then evidence level, then date checked. See the [tracker](/#status-board)."
+    },
+    {
+      "question": "Why does a deleted project still appear?",
+      "answer": "Because its removal is a dated, sourced fact. The row is marked taken down and stays as the record."
+    },
+    {
+      "question": "How current is this list?",
+      "answer": "Each row carries its own last verified date, and the board is checked daily by hand."
     }
   ],
   "schema": {
