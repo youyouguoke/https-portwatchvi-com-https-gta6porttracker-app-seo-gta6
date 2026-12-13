@@ -1115,6 +1115,17 @@
       "navLabel": "Game Awards",
       "lastModified": "2026-12-12",
       "canonical": "/gta-vi-game-awards/"
+    },
+    {
+      "path": "/gta-6-pc-requirements/",
+      "contentKey": "gta-6-pc-requirements",
+      "role": "guide",
+      "title": "GTA 6 System Requirements (PC): Official vs Reported | Port Radar",
+      "description": "GTA 6 PC system requirements: official Rockstar specs vs reported figures vs what community port builds need — sources and check dates.",
+      "index": true,
+      "navLabel": "PC Requirements",
+      "lastModified": "2026-12-13",
+      "canonical": "/gta-6-pc-requirements/"
     }
   ],
   "nav": [
@@ -1137,6 +1148,10 @@
     {
       "label": "Can I Run It",
       "href": "/can-i-run-it/"
+    },
+    {
+      "label": "PC Requirements",
+      "href": "/gta-6-pc-requirements/"
     },
     {
       "label": "PC release date",
@@ -2046,6 +2061,10 @@
         {
           "label": "Can your PC run a GTA 6 port?",
           "href": "/can-i-run-it/"
+        },
+        {
+          "label": "GTA 6 PC system requirements",
+          "href": "/gta-6-pc-requirements/"
         },
         {
           "label": "When is GTA 6 coming to PC?",

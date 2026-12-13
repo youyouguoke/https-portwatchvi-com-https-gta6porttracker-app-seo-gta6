@@ -1,0 +1,91 @@
+{
+  "title": "GTA 6 System Requirements (PC): Official vs Reported | Port Radar",
+  "description": "GTA 6 PC system requirements: official Rockstar specs vs reported figures vs what community port builds need — sources and check dates.",
+  "h1": "GTA 6 System Requirements for PC",
+  "heroText": "Checked 15 January 2027: Rockstar has not published official PC system requirements for GTA 6. No minimum, no recommended, no storage figure — nothing you can point at as the company's own word. Every 'GTA 6 PC specs' list you have seen is either a reported leak or an estimate for unofficial port builds, and this page keeps those categories strictly apart, with a source and a check date on every row. Where nothing is documented, we say so rather than fill the gap.",
+  "ctas": [
+    {
+      "label": "Check if your PC can run it",
+      "href": "/can-i-run-it/",
+      "primary": true
+    },
+    {
+      "label": "Compare measured GPU results",
+      "href": "/gpu-database/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "official-status",
+      "title": "The official position, as of the check date",
+      "body": "Rockstar has announced and shipped GTA 6 on consoles. It has not announced a PC version, and it has not published PC requirements. That is the whole official record, and it is the answer to the search query this page exists for: there are no official GTA 6 PC system requirements, and any page presenting a spec list as 'Rockstar's requirements' is mislabeling its source. When official specs appear, they will come as a dated statement from Rockstar itself — the top of this site's four-level evidence scale — and this page will be updated the same day, with the record of the change in the [changelog](/changelog/)."
+    },
+    {
+      "id": "spec-table",
+      "title": "Minimum and recommended specs, by evidence level",
+      "body": "The table below uses the site's evidence scale: official statements, repository-verifiable facts, author self-reports, and community reports. Nothing on this page is graded above its source. Read each row's label before you read its number.",
+      "items": [
+        {
+          "title": "Minimum — official: no source",
+          "body": "Rockstar has published no minimum PC specification. Any 'minimum' figure labelled official is mislabeled by whoever published it."
+        },
+        {
+          "title": "Minimum — reported-leaked: no source",
+          "body": "We currently track no reported or leaked minimum-specification figures that resolve to a linkable, dated source. If one appears, it will be listed here with its evidence grade and check date — never upgraded to a fact."
+        },
+        {
+          "title": "Minimum — port-community estimate: see the projects board",
+          "body": "Community port projects sometimes state the hardware their own builds were tested on. Those are test environments for unofficial builds, not requirements for the game, and they live on the project rows — [browse the tracked projects](/projects/) for each project's stated test setup and limitations."
+        },
+        {
+          "title": "Recommended — all three levels: no source",
+          "body": "No source at any evidence level documents a 'recommended' PC specification for GTA 6. We leave the row blank rather than estimate it."
+        },
+        {
+          "title": "What each tier targets",
+          "body": "Because no tier has a sourced specification, no resolution, settings or frame-rate target can be attributed to one. Where a port project documents what its own test run achieved, that record is shown on the project row and in the [GPU database](/gpu-database/) — as that build's measured result, not as a target anyone promised."
+        }
+      ]
+    },
+    {
+      "id": "port-vs-official",
+      "title": "Why port builds need different hardware than an official build would",
+      "body": "An unofficial port is not the game running the way a PC version would run. Where tracked test records or project sources support it, two overheads explain the difference. First, recompilation: console code is translated to run on PC hardware rather than compiled natively for it, and that translation costs performance the same silicon would not pay running a native build. Second, shader translation: the console version's shaders must be reprocessed on the fly, which adds work — and often stutter — that an official PC build would not have. The practical consequence is documented on the project rows themselves: a port's test-environment notes describe what that build needed, not what GTA 6 on PC will need. When official requirements arrive, expect them to be lower than what today's port tests imply — and check that claim against this page rather than against it."
+    },
+    {
+      "id": "common-misreadings",
+      "title": "Two common misreadings",
+      "body": "",
+      "items": [
+        {
+          "title": "Console specs are not PC requirements",
+          "body": "The hardware inside PS5 and Xbox Series X|S tells you what the game was built for, not what a PC needs to run it. Architecture, drivers and translation overhead all differ; a console's spec sheet cannot be read as a PC minimum by matching numbers."
+        },
+        {
+          "title": "A port's 'runs on' list is not a requirements spec",
+          "body": "When a port repository lists hardware it has been seen running on, that is a report of successful tests in specific environments — the lowest bar of evidence for other machines. It describes the past, not a promise, and it says nothing about any build but that project's own."
+        }
+      ]
+    },
+    {
+      "id": "check-your-hardware",
+      "title": "Check your own hardware",
+      "body": "The useful question today is not 'what will GTA 6 need?' but 'where does my machine stand?' The [can I run it guide](/can-i-run-it/) walks you through checking your hardware against what the tracked records actually document, and the [GPU database](/gpu-database/) lets you compare measured results by hardware and test scenario, with the conditions of each measurement shown alongside."
+    },
+    {
+      "id": "last-checked",
+      "title": "Last checked and what happens next",
+      "body": "This page was last checked on 15 January 2027. It makes no prediction about when — or whether — Rockstar will publish PC requirements or announce a PC release. What it does promise: when requirements change at any evidence level, the dated record of the change appears in the [changelog](/changelog/), and this page is updated to match."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why don't you just publish the leaked GTA 6 PC specs everyone is sharing?",
+      "answer": "Because a figure without a linkable, dated source cannot be graded, and a spec list that cannot be graded cannot be trusted or corrected. We list reported figures only when they resolve to a source we can link and date — and right now, none do."
+    },
+    {
+      "question": "If a port runs GTA 6 on my GPU, does that mean the official PC version will too?",
+      "answer": "No — and the honest reading cuts the other way. Port builds carry recompilation and shader-translation overhead, so an official build, if one comes, would likely run better on the same hardware, not worse. But that is reasoning from documented overhead, not a sourced requirement; treat it as expectation, not spec."
+    }
+  ]
+}
