@@ -9,6 +9,7 @@ import {
   STAGE_LABELS,
   dataAsOf,
   type EvidenceLevel,
+  type Stage,
 } from "@/lib/tracker-data";
 import { formatDay } from "@/lib/format";
 import type { ReactNode } from "react";
@@ -116,6 +117,63 @@ export function UsabilityLists() {
       <h3>Code only, or nothing public left</h3>
       <ul>{code.map(line)}</ul>
     </>
+  );
+}
+
+const STAGE_ORDER: Stage[] = ["research", "boot", "menu", "gameplay", "playable", "stable"];
+
+/** The board as a stage ladder: every stage in board order, from the earliest
+ * confirmed point to the furthest, each rung naming the projects confirmed
+ * there. A rung nobody has reached stays visible as an empty one. */
+export function StageLadder() {
+  const noStage = projects.filter((p) => !p.stage);
+  const rows = STAGE_ORDER.map((stage) => ({
+    stage,
+    label: STAGE_LABELS[stage],
+    members: projects.filter((p) => p.stage === stage),
+  })).reverse();
+  return (
+    <ul className="stage-ladder" aria-label="Tracked projects by the furthest stage confirmed">
+      {rows.map(({ stage, label, members }) => (
+        <li key={stage} className={members.length ? "" : "empty"}>
+          <span className="rung">
+            {label}
+            {members.length ? (
+              <small>
+                {members.length === 1 ? "1 project" : `${members.length} projects`}
+              </small>
+            ) : null}
+          </span>
+          {members.length ? (
+            <ul className="rung-projects">
+              {members.map((p) => (
+                <li key={p.id}>
+                  <a href={`/projects/${p.slug}/`}>{p.name}</a>
+                  {p.furthest_confirmed ? ` — ${p.furthest_confirmed}` : ""}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span>No tracked project has confirmed this stage.</span>
+          )}
+        </li>
+      ))}
+      {noStage.length ? (
+        <li className="empty">
+          <span className="rung">
+            No stage confirmed
+            <small>{noStage.length === 1 ? "1 project" : `${noStage.length} projects`}</small>
+          </span>
+          <ul className="rung-projects">
+            {noStage.map((p) => (
+              <li key={p.id}>
+                <a href={`/projects/${p.slug}/`}>{p.name}</a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ) : null}
+    </ul>
   );
 }
 

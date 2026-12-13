@@ -21,7 +21,7 @@ import { Collapse, LedeMore } from "./Collapse";
 import { BoardTool, type EvidenceOption } from "./BoardTool";
 import { capabilityById } from "@/lib/capabilities";
 import { Prose, mdInline } from "./Prose";
-import { EvidenceLevelTable } from "./TrackerExhibits";
+import { EvidenceLevelTable, StageLadder } from "./TrackerExhibits";
 
 type PlanEntry = { path?: string; alt?: string };
 
@@ -361,10 +361,10 @@ function SectionBlock({
               </div>
             ))}
           </div>
+          <StageLadder />
         </section>
       );
-    case "sources":
-      return (
+    case "sources": return (
         <section id={section.id} className="section">
           {ANCHOR_ALIASES[section.id]?.map((alias) => (
             <span key={alias} id={alias} />

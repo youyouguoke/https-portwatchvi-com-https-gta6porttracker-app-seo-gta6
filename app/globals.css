@@ -822,14 +822,26 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    compare, GPU directory, GPU and project pages): the lede and every paragraph
    in a section stop at a measure of about 80 characters, and headings keep
    the container's full width. */
-.page-root .lede, .page-root p:not([class*="legal"]):not(.footer-note) { max-width: 72ch; }
+.page-root .lede, .page-root p:not(.unofficial-note):not(.section-intro):not([class*="legal"]):not(.footer-note) { max-width: 72ch; }
 
 /* Balanced wrapping: titles and leads break between phrases (no orphan last
-   line), body text avoids a lone word on its last line. Leads get a measure
-   that fits their words. */
+   line), body text avoids a lone word on its last line. Leads (the lede, the
+   unofficial note, a section's intro) get a measure of about 880px that fits
+   their words; this rule follows the 72ch one on purpose. */
 .page-root :is(h1, h2, h3), .page-root .unofficial-note, .page-root .section-intro, .page-root .lede { text-wrap: balance; }
 .page-root :is(p, li) { text-wrap: pretty; }
-.unofficial-note, .section-intro { max-width: 880px; }
+.page-root .lede, .page-root .unofficial-note, .page-root .section-intro { max-width: 880px; }
+
+/* The stage ladder (a diagram drawn in code, from the board's own rows):
+   one rung per stage in board order, each naming the projects confirmed
+   there. Empty rungs stay, so a reader sees the gap a project has to cross. */
+.stage-ladder { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; }
+.stage-ladder li { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.stage-ladder li.empty { border-style: dashed; color: var(--text-quiet); }
+.stage-ladder .rung { font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; }
+.stage-ladder .rung small { display: block; font-family: inherit; font-weight: 500; font-size: 12px; color: var(--text-quiet); }
+.stage-ladder .rung-projects { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 640px) { .stage-ladder li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 /* A link's words (a long repository name) never push the page wide. */
 .page-root a { overflow-wrap: anywhere; }
 /* Two short Q/A cards side by side, so the section fills the container. */
