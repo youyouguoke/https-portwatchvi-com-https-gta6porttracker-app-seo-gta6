@@ -355,6 +355,9 @@ figure.media img { width: 100%; border-radius: var(--radius); display: block; fi
 figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-height: 1.45; }
 
 .media-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; margin-top: 16px; }
+/* A short list beside a tall figure leaves an empty column: the steps lead full width above it. */
+@media (min-width: 801px) { .media-grid:has(> .steps) { grid-template-columns: minmax(0, 1fr); }
+  .media-grid:has(> .steps) > .steps { order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
 .proseblock { max-width: 72ch; margin-inline: 0; }
 .proseblock h2 { margin: 0; }
 .proseblock h3 { font-size: 17px; margin-top: 24px; }
@@ -830,7 +833,8 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    their words; this rule follows the 72ch one on purpose. */
 .page-root :is(h1, h2, h3), .page-root .unofficial-note, .page-root .section-intro, .page-root .lede { text-wrap: balance; }
 .page-root :is(p, li) { text-wrap: pretty; }
-.page-root .lede, .page-root .unofficial-note, .page-root .section-intro { max-width: 880px; }
+.page-root .lede, .page-root .unofficial-note { max-width: 880px; }
+.page-root .section-intro { max-width: min(880px, 80ch); }
 
 /* The stage ladder (a diagram drawn in code, from the board's own rows):
    one rung per stage in board order, each naming the projects confirmed
@@ -838,6 +842,7 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
 .stage-ladder { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; }
 .stage-ladder li { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .stage-ladder li.empty { border-style: dashed; color: var(--text-quiet); }
+.stage-ladder li.empty-note { border: 0; background: none; padding: 4px 12px 0; color: var(--text-quiet); font-size: 14px; }
 .stage-ladder .rung { font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; }
 .stage-ladder .rung small { display: block; font-family: inherit; font-weight: 500; font-size: 12px; color: var(--text-quiet); }
 .stage-ladder .rung-projects { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
