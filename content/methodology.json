@@ -18,7 +18,7 @@
     {
       "id": "how-the-board-works",
       "title": "How this board works",
-      "body": "This page only covers how each value on the [homepage board](/#status-board) is produced; for how to read a row, see [How to read the board](/#reading) on the homepage."
+      "body": "This page only covers how we track GTA 6 PC port progress: how each value on the [homepage board](/#status-board) is produced; for how to read a row, see [How to read the board](/#reading) on the homepage."
     },
     {
       "id": "evidence-levels",
@@ -28,7 +28,7 @@
     {
       "id": "sources",
       "title": "Sources: repository commits, build records, footage",
-      "body": "Three kinds of source are read, and each is weighed differently.",
+      "body": "Three kinds of source are read, and each is weighed differently. They are the raw input of how we track GTA 6 PC port progress.",
       "items": [
         {
           "title": "Repository commits and file contents",
@@ -47,7 +47,7 @@
     {
       "id": "progress-figures",
       "title": "How the progress figure is derived",
-      "body": "There is no percentage. Progress is the **furthest confirmed stage** on a fixed ladder (research, boot, menu, gameplay, playable, stable), and a row takes a stage only when a source at E1 to E4 shows it. A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. A project such as CGBJ rates its own story-mode progress at 80%; that is the owner's figure and is reported as such, not adopted. The 80% is in [PortWatch's report on CGBJ's own progress note](https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game), linked beside the figure."
+      "body": "There is no percentage. Progress is the **furthest confirmed stage** on a fixed ladder (research, boot, menu, gameplay, playable, stable), and a row takes a stage only when a source at E1 to E4 shows it. A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. A project such as CGBJ rates its own story-mode progress at 80%; that is the owner's figure and is reported as such, not adopted. The 80% is in [PortWatch's report on CGBJ's own progress note](https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game), linked beside the figure.\n\nOnce a figure is derived it is kept until a dated source replaces it, which is the other half of how we track GTA 6 PC port progress."
     },
     {
       "id": "cadence",

@@ -18,12 +18,12 @@
     {
       "id": "board-rows",
       "title": "Every project at a glance: progress, evidence level, last verified date",
-      "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels)). **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page."
+      "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels), as on the [Leonida repository](https://github.com/ubiquitarianism/leonida)). **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page.\n\nThe GTA 6 PC port projects in the table are ordered by furthest confirmed progress."
     },
     {
       "id": "missing-projects",
       "title": "Projects other lists name that this board does not track yet",
-      "body": "Other GTA 6 PC port project lists carry names this site holds no checkable record for. They are **unverified as of 28 November 2026** and are not on the board until a source is checked; nothing below is a progress claim.",
+      "body": "Other GTA 6 PC port project lists carry names this site holds no checkable record for. They are **unverified as of 28 November 2026** and are not on the board until a source is checked; nothing below is a progress claim.\n\nThey are GTA 6 PC port projects this site may add once a source is checked.",
       "items": [
         {
           "title": "CNF/LARP",
@@ -51,11 +51,11 @@
     {
       "id": "delisted-stale",
       "title": "Deleted and stalled projects: why they stay, and how they are marked",
-      "body": "A project never disappears from the board when its repository goes. The row becomes the record.",
+      "body": "A project never disappears from the board when its repository goes. The row becomes the record.\n\nSo the list of GTA 6 PC port projects here includes taken-down and stalled work, marked as such.",
       "items": [
         {
           "title": "Leonida original: taken down",
-          "body": "Marked **taken down**, at the highest evidence level (E1), verified 26 November 2026. It stays because a [Take-Two DMCA notice of 24 November 2026](/changelog/) disabled it with 3,007 repositories, which is a dated fact about the project, not a rumour."
+          "body": "Marked **taken down**, at the highest evidence level (E1), verified 26 November 2026. It stays because a [Take-Two DMCA notice of 24 November 2026](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) disabled it with 3,007 repositories, which is a dated fact about the project, not a rumour."
         },
         {
           "title": "ZETTROX: status unknown",
