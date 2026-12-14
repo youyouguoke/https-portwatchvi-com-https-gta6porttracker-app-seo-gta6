@@ -18,7 +18,7 @@
     {
       "id": "can-you-run-a-gta-6-port-now",
       "title": "Can you run a GTA 6 port right now?",
-      "body": "For the search that brought you here — can I run GTA 6 port, can my PC run GTA 6 port, can my PC run a GTA 6 port — the short answer is the same for every machine: not to play it. The question has two halves. Whether your PC can start an unofficial port at all depends on a graphics card and a Windows setup the projects have been tested on, and the board below shows exactly which cards those are. Whether it can run the game at a speed worth playing does not depend on your PC at all, because no public build gets there on any card, including the RTX 5090.",
+      "body": "For the search that brought you here — can I run GTA 6 port, can my PC run GTA 6 port, can my PC run a GTA 6 port — the short answer is the same for every machine: not to play it. The question has two halves. Whether your PC can start an unofficial port at all depends on a graphics card and a Windows setup the projects have been tested on, and the board below shows exactly which cards those are. Whether it can run the game at a speed worth playing does not depend on your PC at all, because no public build gets there on any card, including the RTX 5090.\n\nSo when people ask can my PC run GTA 6, the honest answer is that no public build runs it well on anything yet.",
       "items": [
         {
           "title": "What 'run' means on a board row",
@@ -37,7 +37,7 @@
     {
       "id": "official-requirements-vs-port",
       "title": "Official requirements and what a port actually needs: the difference",
-      "body": "An official system requirement is a promise tied to a product: the publisher names a minimum and a recommended configuration, ships the game, and anyone who buys it can check the claim. Rockstar has not announced a PC version, so no such promise exists for GTA 6. A port's needs are the opposite kind of statement: whatever machine the project's own testers happen to own, running unreleased code that changes week to week.",
+      "body": "An official system requirement is a promise tied to a product: the publisher names a minimum and a recommended configuration, ships the game, and anyone who buys it can check the claim. Rockstar has not announced a PC version, so no such promise exists for GTA 6. A port's needs are the opposite kind of statement: whatever machine the project's own testers happen to own, running unreleased code that changes week to week. This page answers 'can my PC run GTA 6' with dated figures, not a score.",
       "items": [
         {
           "title": "A requirement is a floor; a port's needs are a sample",
@@ -56,7 +56,7 @@
     {
       "id": "by-graphics-card",
       "title": "By graphics card: RTX 4070, RX 7900 XTX and RTX 5090",
-      "body": "These are the cards the tracked projects have published frame rates for. Use the card filter to see the rows measured on yours, or switch on Compare to set two rows side by side — the table carries the board's frame-rate, hardware and evidence-level columns exactly as the live board does.",
+      "body": "These are the cards the tracked projects have published frame rates for. Use the card filter to see the rows measured on yours, or switch on Compare to set two rows side by side — the table carries the board's frame-rate, hardware and evidence-level columns exactly as the live board does.\n\nThe card tables below answer can my PC run GTA 6 the only way that means anything: a dated frame rate on named hardware.",
       "items": [
         {
           "title": "NVIDIA GeForce RTX 4070",
@@ -75,7 +75,7 @@
     {
       "id": "check-your-own-pc",
       "title": "How to check a GTA 6 port against your own PC",
-      "body": "Since no specification exists to pass or fail, checking your machine is a three-step read of the rows above rather than a score.",
+      "body": "Since no specification exists to pass or fail, checking your machine is a three-step read of the rows above rather than a score. These three steps are the whole of how to answer can my PC run GTA 6 today.",
       "steps": [
         {
           "title": "Find your graphics card",
@@ -132,7 +132,7 @@
     {
       "id": "when-rockstar-announces",
       "title": "What changes the day Rockstar announces PC requirements",
-      "body": "This page is built to be superseded. The day Rockstar announces an official PC version with system requirements, the honest answer above gives way to something better: real minimum and recommended specs, from the one source accountable for them. That announcement will be a dated, linkable statement — the top grade of evidence — and the board will carry it the day it is verifiable, so this page's job shifts from explaining an absence to reading real numbers. No date for that announcement exists yet; [gta 6 pc release date](/pc-release-date/) tracks every dated official statement until then.",
+      "body": "This page is built to be superseded. The day Rockstar announces an official PC version with system requirements, the honest answer above gives way to something better: real minimum and recommended specs, from the one source accountable for them. That announcement will be a dated, linkable statement — the top grade of evidence — and the board will carry it the day it is verifiable, so this page's job shifts from explaining an absence to reading real numbers. No date for that announcement exists yet; [gta 6 pc release date](/pc-release-date/) tracks every dated official statement until then.\n\nUntil that day, can my PC run GTA 6 stays a question about unofficial builds, not about Rockstar's game.",
       "items": [
         {
           "title": "The answer flips, not fades",
@@ -167,7 +167,7 @@
   "faq": [
     {
       "question": "Can my PC run GTA 6 now?",
-      "answer": "No — and today the answer has nothing to do with your machine. No public build reaches playable speed on any hardware, so no upgrade changes the result. Hardware starts to matter again on the day official requirements exist, and the [live status board](/)'s dated answer will show when that happens."
+      "answer": "No — and today the answer to can my PC run GTA 6 has nothing to do with your machine. No public build reaches playable speed on any hardware, so no upgrade changes the result. Hardware starts to matter again on the day official requirements exist, and the [live status board](/)'s dated answer will show when that happens."
     },
     {
       "question": "What specs will the GTA 6 PC port need?",

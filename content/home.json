@@ -3,7 +3,7 @@
   "description": "Is GTA 6 playable on PC yet? GTA 6 Port Radar tracks every unofficial GTA 6 PC port project, with frame rates, evidence levels and sources checked daily.",
   "h1": "GTA 6 PC port tracker",
   "unofficial": "Unofficial fan-made tracker — not affiliated with, sponsored or endorsed by Rockstar Games or Take-Two.",
-  "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself.",
+  "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself. The GTA 6 PC port tracker below is re-checked by hand, daily.",
   "ctas": [
     {
       "label": "Check today's board",
@@ -82,7 +82,7 @@
     {
       "id": "status-board",
       "title": "Every GTA 6 PC port project, today",
-      "body": "The table below is the board. Each row names the furthest confirmed point a build has reached, the frame rate and hardware it was reported on, and the date it was last seen. Frame rates are not comparable across rows: each comes from a different machine and scene, which is exactly why we keep the hardware next to the number. Found a row that is wrong, stale, or missing a project? [Report a correction](/contact/) and it gets checked the same day. Verified numbers carry their source: the [Take-Two DMCA notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) is public in GitHub's own log.",
+      "body": "This GTA 6 PC port tracker table is the board. Each row names the furthest confirmed point a build has reached, the frame rate and hardware it was reported on, and the date it was last seen. Frame rates are not comparable across rows: each comes from a different machine and scene, which is exactly why we keep the hardware next to the number. Found a row that is wrong, stale, or missing a project? [Report a correction](/contact/) and it gets checked the same day. Verified numbers carry their source: the [Take-Two DMCA notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) is public in GitHub's own log.",
       "items": [
         {
           "title": "What the rows cover",
@@ -245,7 +245,7 @@
     {
       "id": "timeline",
       "title": "How the race started",
-      "body": "The board is as old as the game is. These are the dated events that built today's standings, each traceable to a public source.",
+      "body": "The board is as old as the game is. These are the dated events that built today's standings, each traceable to a public source.\n\nThese are the dated events behind today's standings on the GTA 6 PC port tracker above.",
       "steps": [
         {
           "title": "25–26 November: first in-game results",
@@ -256,7 +256,7 @@
     {
       "id": "technical",
       "title": "What the port work involves",
-      "body": "A GTA 6 PC port is not one breakthrough. Each of its pieces advances on its own calendar, and a build can render a world long before it plays a game. Here is what those pieces are.",
+      "body": "A GTA 6 PC port is not one breakthrough. Each of its pieces advances on its own calendar, and a build can render a world long before it plays a game. Here is what those pieces are.\n\nThis is also why the GTA 6 PC port tracker names stages rather than quoting percentages.",
       "items": [
         {
           "title": "The system calls",
@@ -275,7 +275,7 @@
     {
       "id": "reading",
       "title": "How to read the board",
-      "body": "Two minutes of orientation, and the rows above stop being a wall of numbers.",
+      "body": "Two minutes of orientation, and the rows above stop being a wall of numbers. The GTA 6 PC port tracker puts the evidence level and the date on the same line as every number, which is why this section is short.",
       "items": [
         {
           "title": "The evidence levels",
@@ -286,7 +286,7 @@
     {
       "id": "about",
       "title": "How this board works, and who runs it",
-      "body": "GTA 6 Port Radar is an independent site run by its owner. It exists for one job: telling you, on any given day, how far the GTA 6 PC port projects actually are, and letting you verify every line yourself. The board is checked daily by hand against project READMEs, public livestreams and community reports, and each row keeps the date it was checked so old claims visibly age. What the site does with your data is the short version in our [privacy policy](/privacy/), and what you may do with the board is in our [terms](/terms/).",
+      "body": "GTA 6 Port Radar is an independent site run by its owner. It exists for one job: telling you, on any given day, how far the GTA 6 PC port projects actually are, and letting you verify every line yourself. The board is checked daily by hand against project READMEs, public livestreams and community reports, and each row keeps the date it was checked so old claims visibly age. What the site does with your data is the short version in our [privacy policy](/privacy/), and what you may do with the board is in our [terms](/terms/).\n\nIt publishes one GTA 6 PC port tracker in five languages, with the same dated rows in each edition.",
       "items": [
         {
           "title": "Not an emulator, not a crack",
@@ -303,7 +303,7 @@
     {
       "id": "standings",
       "title": "Where every project actually gets to",
-      "body": "Named stages beat progress bars. Grouped by the furthest point each effort has confirmed, the field looks like this.",
+      "body": "Named stages beat progress bars. Grouped by the furthest point each effort has confirmed, the field looks like this.\n\nSo the GTA 6 PC port tracker groups projects by the furthest point each has confirmed instead of showing percentages.",
       "items": [
         {
           "body": "This group is defined by scripted missions running past the prologue, which victory-fork is the public leader of. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim.",
@@ -318,7 +318,7 @@
     {
       "id": "sources",
       "title": "What we read every day",
-      "body": "The board is only as good as its inputs, so the inputs are named.",
+      "body": "The board is only as good as its inputs, so the inputs are named.\n\nNone of them move a row on the GTA 6 PC port tracker.",
       "items": [
         {
           "title": "The projects themselves",
@@ -361,7 +361,7 @@
     },
     {
       "question": "How is this tracker different from the other boards?",
-      "answer": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and every row carries a direct link to the public source it stands on, so any claim can be checked in one click. Where another board claims more projects, ours shows only the ones you can verify."
+      "answer": "Three concrete differences: every status line names its evidence level instead of leaving you to guess; rows whose source disappeared stay on the board as history rather than vanishing; and every row carries a direct link to the public source it stands on, so any claim can be checked in one click. Where another board claims more projects, this GTA 6 PC port tracker shows only the ones you can verify."
     }
   ],
   "schema": {
