@@ -1,8 +1,8 @@
 {
-  "title": "GeForce RTX 5090 — GTA 6 Port Test Records | GTA 6 Port Radar",
-  "description": "GeForce RTX 5090 in GTA 6 PC port testing: 1 published record with project, scene and evidence level. Conditions differ between records; no ranking implied.",
+  "title": "RTX 5090 GTA 6 Port FPS: Measured Frame Rates by Day | GTA 6 Port Radar",
+  "description": "RTX 5090 GTA 6 port fps from the site's own verified test records: the current frame rate in each port project, the dated measurements with resolution and settings, and the Can I run it check. No estimates.",
   "h1": "GeForce RTX 5090",
-  "heroText": "1 published test record naming this GPU. Named in the XCL NVIDIA-branch board row.",
+  "heroText": "RTX 5090 GTA 6 port performance, from verified test records only. Current figure: XCL at ~5 fps in the world scene (NVIDIA branch), verified 27 Nov 2026. One published record names this GPU; no other port project has published an RTX 5090 figure, and nothing here is an estimate.",
   "ctas": [
     {
       "label": "All GPUs",
