@@ -30,7 +30,8 @@ type PlanEntry = { path?: string; alt?: string };
  * that explain the standings, exactly in the order the approved copy lists
  * them. The explanation sits under the tool so the first screen reads
  * headline → verdict → tool, and the tool's own loop stays on one screen. */
-export default function HomePage({ route, content, config }: NativeRouteProps) {
+export default function HomePage({ route, content, config, locale }: NativeRouteProps) {
+  const pageLocale = locale ?? config.language;
   const t = uiStringsFor(config.language);
   const answer = content.sections.find((section) => section.id === "answer") ?? content.sections[0];
   const board = content.sections.find((section) => section.id === "status-board" && section.table);
@@ -161,7 +162,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
           {content.sections.map((section, index) => {
             if (section.id === "answer" || section.id === "status-board") return null;
-            return <SectionBlock key={section.id} section={section} first={index === 2} t={t} config={config} />;
+            return <SectionBlock key={section.id} section={section} first={index === 2} t={t} config={config} locale={locale} />;
           })}
           <p>
             <a className="quiet-link" href="/methodology/">{t.methodologyLink}</a>
@@ -248,10 +249,12 @@ function SectionBlock({
   first,
   t,
   config,
+  locale,
 }: {
   section: PageSection;
   first: boolean;
   t: UiStrings;
+  locale?: NativeRouteProps["locale"];
   config: NativeRouteProps["config"];
 }) {
   const plan = ((config as { assetPlan?: PlanEntry[] }).assetPlan ?? []) as PlanEntry[];
@@ -361,7 +364,7 @@ function SectionBlock({
               </div>
             ))}
           </div>
-          <StageLadder />
+          <StageLadder locale={locale ?? config.language} />
         </section>
       );
     case "sources": return (

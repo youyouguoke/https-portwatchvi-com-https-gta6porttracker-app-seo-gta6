@@ -268,7 +268,7 @@
         },
         {
           "title": "Why private builds move differently",
-          "body": "The strongest reported build is private, and its numbers cannot be checked the way a public repository's can. We list it with its evidence level and note that no independent session has confirmed it. A claim that cannot be checked never gets promoted to verified on this board."
+          "body": "A private build changes when its author says it has changed, so there is no commit log to date a claim by. We list such a result with its evidence level and the date it was last reported, and it never moves to verified until a public session repeats it."
         }
       ]
     },
@@ -286,7 +286,7 @@
     {
       "id": "about",
       "title": "How this board works, and who runs it",
-      "body": "GTA 6 Port Radar is an independent site run by its owner. It exists for one job: telling you, on any given day, how far the GTA 6 PC port projects actually are, and letting you verify every line yourself. The board is checked daily by hand against project READMEs, public livestreams and community reports, and each row keeps the date it was checked so old claims visibly age. What the site does with your data is the short version in our [privacy policy](/privacy/), and what you may do with the board is in our [terms](/terms/). GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive.",
+      "body": "GTA 6 Port Radar is an independent site run by its owner. It exists for one job: telling you, on any given day, how far the GTA 6 PC port projects actually are, and letting you verify every line yourself. The board is checked daily by hand against project READMEs, public livestreams and community reports, and each row keeps the date it was checked so old claims visibly age. What the site does with your data is the short version in our [privacy policy](/privacy/), and what you may do with the board is in our [terms](/terms/).",
       "items": [
         {
           "title": "Not an emulator, not a crack",

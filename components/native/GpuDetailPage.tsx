@@ -155,8 +155,6 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
                       {bench.graphics_settings ? ` · ${bench.graphics_settings}` : ""}
                     </div>
                     <div style={{ fontSize: 14, color: "var(--text-quiet)", marginTop: 8 }}>
-                      <EvidenceChip level={bench.evidence_level} /> · Verified{" "}
-                      <time dateTime={bench.verified_at}>{fd(bench.verified_at)}</time> ·{" "}
                       <a href={bench.source_url} target="_blank" rel="noopener noreferrer">
                         Source
                       </a>
@@ -164,6 +162,13 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
                   </div>
                 ))}
               </div>
+            ) : null}
+            {records.length > 1 &&
+            records.every((r) => r.evidence_level === records[0].evidence_level && r.verified_at === records[0].verified_at) ? (
+              <p style={{ color: "var(--text-quiet)", fontSize: 14 }}>
+                Both records: <EvidenceChip level={records[0].evidence_level} /> · Verified{" "}
+                <time dateTime={records[0].verified_at}>{fd(records[0].verified_at)}</time>
+              </p>
             ) : (
               <div style={cardStyle}>
                 <p style={{ margin: 0, color: "var(--text-quiet)" }}>
@@ -223,14 +228,16 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
               about how the project runs on this card; it only says nobody has published a test.
             </p>
             {untestedProjects.length > 0 ? (
-              <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8 }}>
-                {untestedProjects.map((project) => (
-                  <li key={project.id}>
-                    <a href={`/projects/${project.slug}/`}>{project.name}</a> — no measured {short} figure
-                    {project.fps_text ? ` (its published figure is on other hardware: ${project.fps_text})` : ""}.
-                  </li>
+              <p style={{ margin: 0 }}>
+                {untestedProjects.map((project, i) => (
+                  <span key={project.id}>
+                    {i > 0 && (i === untestedProjects.length - 1 ? " and " : ", ")}
+                    <a href={`/projects/${project.slug}/`}>{project.name}</a>
+                    {project.fps_text ? ` (published figure on other hardware: ${project.fps_text})` : ""}
+                  </span>
                 ))}
-              </ul>
+                {untestedProjects.length === 1 ? " has" : " have"} published no measured {short} figure.
+              </p>
             ) : (
               <p style={{ margin: 0 }}>Every tracked project has at least one {short} record.</p>
             )}

@@ -354,7 +354,7 @@
       "code": "es",
       "label": "Español",
       "ogLocale": "es_ES",
-      "footerNote": "Sitio independiente de seguimiento. Sin afiliación con Rockstar Games ni Take-Two Interactive. Rastreamos el progreso; no alojamos descargas.",
+      "footerNote": "Sitio independiente de seguimiento. Rastreamos el progreso; no alojamos descargas.",
       "footerGroups": [
         {
           "title": "El tablero",
@@ -537,7 +537,7 @@
       "code": "ru",
       "label": "Русский",
       "ogLocale": "ru_RU",
-      "footerNote": "Независимый трекинговый сайт. Не связан с Rockstar Games и Take-Two Interactive. Мы следим за прогрессом; загрузок здесь нет.",
+      "footerNote": "Независимый трекинговый сайт. Мы следим за прогрессом; загрузок здесь нет.",
       "footerGroups": [
         {
           "title": "Доска",
@@ -2135,7 +2135,7 @@
       ]
     }
   ],
-  "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Not affiliated with, sponsored, or endorsed by Rockstar Games or Take-Two Interactive. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
+  "footerNote": "GTA 6 Port Radar is an unofficial fan-made tracker. Statuses are third-party estimates checked on the dates shown, not measurements by this site.",
   "attribution": false,
   "ads": {
     "scriptUrl": "https://abscloud.org/1/5ad4dac1fd85f5ff969e031642a8ef9e",

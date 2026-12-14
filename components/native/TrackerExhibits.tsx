@@ -13,6 +13,8 @@ import {
 } from "@/lib/tracker-data";
 import { formatDay } from "@/lib/format";
 import type { ReactNode } from "react";
+import type { SiteLocale } from "@/lib/site-config";
+import { ns } from "@/lib/native-i18n";
 
 const locale = "en";
 
@@ -125,7 +127,8 @@ const STAGE_ORDER: Stage[] = ["research", "boot", "menu", "gameplay", "playable"
 /** The board as a stage ladder: every stage in board order, from the earliest
  * confirmed point to the furthest, each rung naming the projects confirmed
  * there. A rung nobody has reached stays visible as an empty one. */
-export function StageLadder() {
+export function StageLadder({ locale }: { locale?: SiteLocale | string }) {
+  const note = ns(locale).dashboard.ladderEmpty;
   const noStage = projects.filter((p) => !p.stage);
   const rows = STAGE_ORDER.map((stage) => ({
     stage,
@@ -154,7 +157,7 @@ export function StageLadder() {
               ))}
             </ul>
           ) : (
-            <span>No tracked project has confirmed this stage.</span>
+            <span aria-hidden="true">—</span>
           )}
         </li>
       ))}
@@ -171,6 +174,11 @@ export function StageLadder() {
               </li>
             ))}
           </ul>
+        </li>
+      ) : null}
+      {rows.some((row) => row.members.length === 0) ? (
+        <li className="empty-note">
+          <span>{note}</span>
         </li>
       ) : null}
     </ul>

@@ -41,6 +41,7 @@ export type NativeStrings = {
     updates30: string;
     dataAsOf: string; // "Data as of {date}"
     ladderTitle: string;
+    ladderEmpty: string;
     projectsAtStage: string; // "{count} projects at {stage}"
     offLadderOne: string;
     offLadderOther: string;
@@ -172,6 +173,7 @@ const en: NativeStrings = {
     updates30: "Updates, last 30 days",
     dataAsOf: "Data as of {date}",
     ladderTitle: "Where projects stand on the ladder",
+    ladderEmpty: "No tracked project has confirmed the dashed stages yet.",
     projectsAtStage: "{count} projects at {stage}",
     offLadderOne: "{count} further project has no publicly confirmed rung ({names}) — a takedown or a vanished repository is not a stage.",
     offLadderOther: "{count} further projects have no publicly confirmed rung ({names}) — a takedown or a vanished repository is not a stage.",
@@ -303,6 +305,7 @@ const es: NativeStrings = {
     updates30: "Actualizaciones, últimos 30 días",
     dataAsOf: "Datos al {date}",
     ladderTitle: "Dónde están los proyectos en la escalera",
+    ladderEmpty: "Ningún proyecto rastreado ha confirmado todavía las etapas con línea discontinua.",
     projectsAtStage: "{count} proyectos en {stage}",
     offLadderOne: "{count} proyecto más no tiene un peldaño confirmado públicamente ({names}) — una retirada o un repositorio desaparecido no es una etapa.",
     offLadderOther: "{count} proyectos más no tienen un peldaño confirmado públicamente ({names}) — una retirada o un repositorio desaparecido no es una etapa.",
@@ -434,6 +437,7 @@ const ru: NativeStrings = {
     updates30: "Обновления за 30 дней",
     dataAsOf: "Данные на {date}",
     ladderTitle: "Где проекты стоят на лестнице",
+    ladderEmpty: "Ни один отслеживаемый проект пока не подтвердил ступени, обведённые пунктиром.",
     projectsAtStage: "{count} проектов на этапе «{stage}»",
     offLadderOne: "Ещё {count} проект не имеет публично подтверждённой ступени ({names}) — удаление или исчезнувший репозиторий не являются этапом.",
     offLadderOther: "Ещё {count} проектов не имеют публично подтверждённой ступени ({names}) — удаление или исчезнувший репозиторий не являются этапом.",
@@ -565,6 +569,7 @@ const zh: NativeStrings = {
     updates30: "近 30 天更新",
     dataAsOf: "数据截至 {date}",
     ladderTitle: "项目所处阶段分布",
+    ladderEmpty: "尚无项目确认虚线标出的阶段。",
     projectsAtStage: "{count} 个项目处于「{stage}」",
     offLadderOne: "另有 {count} 个项目没有公开确认的阶段（{names}）——下架或仓库消失并不等于阶段。",
     offLadderOther: "另有 {count} 个项目没有公开确认的阶段（{names}）——下架或仓库消失并不等于阶段。",
@@ -696,6 +701,7 @@ const de: NativeStrings = {
     updates30: "Updates, letzte 30 Tage",
     dataAsOf: "Datenstand {date}",
     ladderTitle: "Wo die Projekte auf der Leiter stehen",
+    ladderEmpty: "Kein verfolgtes Projekt hat die gestrichelt markierten Stufen bisher bestätigt.",
     projectsAtStage: "{count} Projekte bei «{stage}»",
     offLadderOne: "{count} weiteres Projekt hat keine öffentlich bestätigte Stufe ({names}) — eine Entfernung oder ein verschwundenes Repository ist keine Phase.",
     offLadderOther: "{count} weitere Projekte haben keine öffentlich bestätigte Stufe ({names}) — eine Entfernung oder ein verschwundenes Repository ist keine Phase.",
