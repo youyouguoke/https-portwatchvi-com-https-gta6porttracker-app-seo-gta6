@@ -356,9 +356,9 @@ figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-
 
 .media-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; margin-top: 16px; }
 /* A short list beside a tall figure leaves an empty column: the steps lead full width above it. */
-@media (min-width: 801px) { .media-grid:has(> .steps) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 801px) { .media-grid:not(:has(> figure)):has(> .steps) { grid-template-columns: minmax(0, 1fr); }
   .media-grid:has(> .steps) > .steps { order: -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
-.proseblock { max-width: 72ch; margin-inline: 0; }
+.proseblock { max-width: min(72ch, 620px); margin-inline: 0; }
 .proseblock h2 { margin: 0; }
 .proseblock h3 { font-size: 17px; margin-top: 24px; }
 .proseblock p { margin-top: 10px; }
@@ -458,7 +458,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 /* Running measure for prose set across the container's width. */
 .section-intro { max-width: 72ch; }
 .answer-body { max-width: 72ch; }
-.proseblock p { max-width: 72ch; }
+.proseblock p { max-width: min(72ch, 620px); }
 
 /* Phone: the header is one short row (brand + Menu; the drawer rules in the
    <=1199 block carry the nav); the checked date sits in the answer stamp. */
@@ -703,7 +703,7 @@ html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
 .fold.always-open > .collapse-heading { margin: 0 0 2px; padding: 2px 0 0; min-height: 32px; font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; line-height: 32px; }
 
 /* Running measure everywhere: caps for blocks outside the prose column. */
-footer p, figure figcaption, .steps p { max-width: 72ch; }
+footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
 
 
 
@@ -825,7 +825,7 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    compare, GPU directory, GPU and project pages): the lede and every paragraph
    in a section stop at a measure of about 80 characters, and headings keep
    the container's full width. */
-.page-root .lede, .page-root p:not(.unofficial-note):not(.section-intro):not([class*="legal"]):not(.footer-note) { max-width: 72ch; }
+.page-root .lede, .page-root p:not(.unofficial-note):not(.section-intro):not([class*="legal"]):not(.footer-note) { max-width: min(72ch, 620px); }
 
 /* Balanced wrapping: titles and leads break between phrases (no orphan last
    line), body text avoids a lone word on its last line. Leads (the lede, the
@@ -840,13 +840,12 @@ footer p, figure figcaption, .steps p { max-width: 72ch; }
    one rung per stage in board order, each naming the projects confirmed
    there. Empty rungs stay, so a reader sees the gap a project has to cross. */
 .stage-ladder { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; }
-.stage-ladder li { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.stage-ladder li { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .stage-ladder li.empty { border-style: dashed; color: var(--text-quiet); }
 .stage-ladder li.empty-note { border: 0; background: none; padding: 4px 12px 0; color: var(--text-quiet); font-size: 14px; }
 .stage-ladder .rung { font-weight: 700; font-family: "Sora", system-ui, sans-serif; font-size: 14px; }
 .stage-ladder .rung small { display: block; font-family: inherit; font-weight: 500; font-size: 12px; color: var(--text-quiet); }
 .stage-ladder .rung-projects { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
-@media (max-width: 640px) { .stage-ladder li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 /* A link's words (a long repository name) never push the page wide. */
 .page-root a { overflow-wrap: anywhere; }
 /* Two short Q/A cards side by side, so the section fills the container. */
