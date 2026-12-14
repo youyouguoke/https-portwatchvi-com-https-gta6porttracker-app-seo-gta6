@@ -4,7 +4,7 @@ import { formatDay, localeTag } from "@/lib/format";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { mdInline, Prose } from "./Prose";
 
-/** /is-running-a-gta-6-port-illegal/ — "Is Running a GTA 6 PC Port Illegal?".
+/** /is-running-a-gta-6-port-illegal/ — "Is It Illegal to Run a GTA 6 Port?".
  * The same article family as /is-it-safe/: one dated article in the site's
  * reading column, the approved copy rendered exactly as written —
  * multi-paragraph section bodies through Prose, the copy's own [links]
