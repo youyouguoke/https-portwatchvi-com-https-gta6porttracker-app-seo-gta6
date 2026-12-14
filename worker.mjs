@@ -114,6 +114,61 @@ export function domainRedirectFor(requestUrl, env) {
   return target.toString();
 }
 
+// - In production a request that arrives on the twin of the canonical host
+//   (www. when the canonical is the apex, or the apex when it is www.) is
+//   moved to the canonical host with a 308, so one page has one address.
+//   Only a plain public page path is moved: /api, sign-in, checkout,
+//   payment and admin paths, and any request carrying an OAuth code, token
+//   or session, are served where they arrive. The preview, a canonical host
+//   that is not a plain https domain, or any other host is left alone.
+export function publicHostRedirect(request, env) {
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A page of a new deploy can ask for a hashed stylesheet that an older
+//   HTML (a tab opened before the deploy, a cached page) still names, and
+//   the asset layer answers 404: the page renders unstyled. In production
+//   every public hashed stylesheet that is served is kept in the edge Cache
+//   API (marked X-Shipsite-Style), and a later 404 on the same URL answers
+//   the kept copy. Only exactly that cached public CSS is restored; the
+//   request must be a plain GET with no query, Authorization or Range, and
+//   the preview never restores or keeps. The context is the Worker's: the
+//   keep runs in waitUntil, so it never delays the response.
+const RETAINED_STYLE_PATH = /^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i;
+function isCss(response) { return /^text\/css\b/i.test(response?.headers?.get?.("Content-Type") ?? ""); }
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (!env || env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") || !RETAINED_STYLE_PATH.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && isCss(old)) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && isCss(response) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control") ?? "")) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -315,7 +370,13 @@ export default {
     }
     const apiResponse = await handleApi(request, env, ctx);
     if (apiResponse) return apiResponse;
-    const response = await env.ASSETS.fetch(request);
+    const hostUrl = publicHostRedirect(request, env);
+    if (hostUrl) {
+      return new Response(null, { status: 308, headers: { Location: hostUrl, "Cache-Control": "public, max-age=3600" } });
+    }
+    const assetResponse = await env.ASSETS.fetch(request);
+    // Awaited before the headers are read, so a restored stylesheet carries its own.
+    const response = await retainedStyle(request, assetResponse, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
