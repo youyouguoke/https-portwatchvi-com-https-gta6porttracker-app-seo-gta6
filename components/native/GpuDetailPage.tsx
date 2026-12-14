@@ -48,6 +48,11 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
   const short = gpu.model.replace(/^GeForce\s+/, "");
   const testedIds = new Set(records.map((bench) => bench.project_id));
   const untestedProjects = projects.filter((project) => !testedIds.has(project.id));
+  // Records on other cards inside a project this card also appears in: the
+  // nearest thing to a cross-card comparison when no scene matches.
+  const sameProjectOthers = benchmarksWithContext.filter(
+    (bench) => bench.gpu_id !== gpu.id && testedIds.has(bench.project_id ?? ""),
+  );
   const otherGpus = gpus.filter((entry) => entry.id !== gpu.id);
   const crumbs = [
     { label: "Tracker", href: "/" },
@@ -459,13 +464,25 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
             ) : (
               <div style={cardStyle} data-gpu-compare="none">
                 <p style={{ margin: 0 }}>
-                  No same-project, same-scene comparison between the {short} and another card exists yet.{" "}
-                  {otherGpus.length > 0 ? (
+                  {sameProjectOthers.length > 0 ? (
+                    <>
+                      The nearest cross-card evidence sits in the same project but in other scenes:{" "}
+                      {sameProjectOthers.map((bench, i) => (
+                        <span key={bench.id}>
+                          {i > 0 && (i === sameProjectOthers.length - 1 ? " and " : ", ")}
+                          {gpus.find((g) => g.id === bench.gpu_id)?.model ?? "another card"} in {bench.test_scene.toLowerCase()} at{" "}
+                          <strong>{bench.fps_text ?? "no figure"}</strong>
+                        </span>
+                      ))}
+                      . A card-to-card difference needs the same scene and resolution, so those figures are not placed
+                      beside the {short}'s here.
+                    </>
+                  ) : (
                     <>
                       The {otherGpus.map((g) => g.model).join(" and ")} records come from other projects or scenes, so
                       their figures are not placed beside the {short}'s here.
                     </>
-                  ) : null}
+                  )}
                 </p>
               </div>
             )}
@@ -473,9 +490,11 @@ export default function GpuDetailPage({ route, content, config, locale }: Native
 
           <DetailSection id="gpu-no-data" title="Which projects have no data for this card yet">
             <p>
-              Most tracked GTA 6 port projects have published no {short} figure at all. For each project below there is
-              no measured {short} GTA 6 port frame rate on record — not a low one, none. A missing figure says nothing
-              about how the project runs on this card; it only says nobody has published a test.
+              {testedIds.size} of {projects.length} tracked projects have a {short} record. A figure reaches this page
+              only when a published test names its scene, resolution and frame rate together, and the{" "}
+              <a href="/methodology/">methodology</a> page explains how such a record is verified and dated. A missing
+              figure therefore says nothing about how the project runs on this card; it only says nobody has published
+              a test.
             </p>
             {untestedProjects.length > 0 ? (
               <p style={{ margin: 0 }}>
