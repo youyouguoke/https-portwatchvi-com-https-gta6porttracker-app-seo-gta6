@@ -286,11 +286,16 @@ async function handleApi(request, env, ctx) {
   if (await rateLimited(env, "shipsite_events", "occurred_at", visitor, 60, 120)) {
     return apiResponse({ error: "rate_limited" }, 429, env);
   }
+  // The visit id the page sends (sid, only where the plan's mode links one); stored beside the count.
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
   const id = requestId("evt");
-  await env.DB
-    .prepare("INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, name, path, JSON.stringify(props), visitor, new Date().toISOString())
-    .run();
+  const stored = await insertWithRetry(
+    env,
+    "INSERT INTO shipsite_events (id, name, path, props, visitor, sid, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    [id, name, path, JSON.stringify(props), visitor, sid, new Date().toISOString()],
+  );
+  // A count nobody stored is a count lost: answer 503 so the kit keeps its record and nothing reads as measured.
+  if (!stored) return apiResponse({ error: "storage_unavailable" }, 503, env);
   if (Math.random() < 0.05 && ctx && ctx.waitUntil) ctx.waitUntil(pruneOld(env));
   return apiResponse({ ok: true }, 200, env);
 }

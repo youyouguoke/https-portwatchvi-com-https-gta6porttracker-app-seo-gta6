@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
 import type { SiteConfig } from "@/lib/site-config";
+import { reportEvent } from "@/lib/telemetry";
 
 type ClarityWindow = Window & {
   clarity: ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -107,7 +108,11 @@ export function AnalyticsTags() {
       socialBarScriptUrl?: string;
     };
     const ads = (siteConfig as SiteConfig & { ads?: AdsterraShape }).ads;
-    if (ads?.scriptUrl) appendTag(ads.scriptUrl);
+    // ad_view (the plan's Events list): one per zone as its script is placed on the page.
+    if (ads?.scriptUrl) {
+      appendTag(ads.scriptUrl);
+      reportEvent("ad_view", { network: "adsterra", format: "popunder" });
+    }
     if (ads?.nativeBannerScriptUrl && ads.nativeBannerContainerId) {
       if (!document.getElementById(ads.nativeBannerContainerId)) {
         const container = document.createElement("div");
@@ -115,8 +120,12 @@ export function AnalyticsTags() {
         document.body.appendChild(container);
       }
       appendTag(ads.nativeBannerScriptUrl);
+      reportEvent("ad_view", { network: "adsterra", format: "native_banner" });
     }
-    if (ads?.socialBarScriptUrl) appendTag(ads.socialBarScriptUrl);
+    if (ads?.socialBarScriptUrl) {
+      appendTag(ads.socialBarScriptUrl);
+      reportEvent("ad_view", { network: "adsterra", format: "social_bar" });
+    }
   }, []);
 
   return null;
