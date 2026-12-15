@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes, type NativeRouteProps } from "./native/registry";
+import { AdSlots } from "./site/AdSlots";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -439,7 +440,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             Authored JSX may not carry raw script tags (the platform's
             js_admission check refuses them), so the one tag this file cannot
             carry as JSX — the theme pre-paint, and on production builds the
-            owner's Adsterra popunder beside it — is stamped into the built
+            inline scripts beside it — is stamped into the built
             HTML by scripts/stamp-owner-analytics.mjs as a postbuild step,
             and generate-csp-manifest.mjs runs after it and hashes the
             stamped pre-paint per route so the served CSP admits it. */}
@@ -448,10 +449,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in and checkout are the site's own code (owner
             2026-11-20); QA measures each outcome. On production builds only,
-            the build stamps the owner's Adsterra zones before </body>
-            (scripts/stamp-owner-analytics.mjs); analytics load from the
-            config through the layout's AnalyticsTags component. */}
+            the layout's AnalyticsTags component appends the Adsterra loaders
+            (scripts/stamp-owner-analytics.mjs stamps only inline scripts), and
+            AdSlots places the 728x90 banner and the Smartlink once in the body. */}
         {Native ? <Native route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        <AdSlots />
       </body>
     </html>
   );

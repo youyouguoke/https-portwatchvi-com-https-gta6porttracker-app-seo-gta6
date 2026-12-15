@@ -1,10 +1,10 @@
-import type { NativeRouteProps } from "./registry.tsx";
+import type { NativeRouteProps } from "./registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { ns } from "@/lib/native-i18n";
 import { formatDay } from "@/lib/format";
 import { benchmarksWithContext, dataAsOf, gpus, projects } from "@/lib/tracker-data";
-import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui.tsx";
+import { Breadcrumb, cardStyle, DetailSection, EvidenceChip, numStyle } from "./tracker-ui";
 
 /** GPU database index (PRD §6): the GPU models named in published port test
  * records, every record with its conditions and evidence. Records, never a
@@ -56,6 +56,10 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
               })}
             </div>
           </DetailSection>
+          <p>
+            For frame-rate ranges by graphics card and settings, see our{" "}
+            <a className="quiet-link" href="/performance/">gta 6 pc port performance</a> guide.
+          </p>
 
           <DetailSection id="all-records" title="All GPU-attributed records">
             {gpuBenchmarks.length > 0 ? (

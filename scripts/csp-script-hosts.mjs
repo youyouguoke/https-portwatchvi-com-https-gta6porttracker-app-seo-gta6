@@ -32,7 +32,7 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
   // The owner's Adsterra zones, stamped postbuild site-wide (orq_r6ziz9m9wz / orq_m1j51u):
-  // popunder, social bar and native banner load from these origins by the owner's own code.
+  // 728x90 banner, social bar and native banner load from these origins by the owner's own code.
   "https://abscloud.org/1/",
   "https://bauval.org/14/",
   "https://bauval.org/21/",
@@ -57,8 +57,8 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
-  // Owner-configured Adsterra zone loaders (abscloud.org popunder,
-  // bauval.org social bar + native banner), stamped onto production builds
+  // Owner-configured Adsterra zone loaders (abscloud.org,
+  // bauval.org social bar + native banner + 728x90 banner), stamped onto production builds
   // by stamp-owner-analytics.mjs since 2026-12-01.
   "https://abscloud.org",
   "https://bauval.org",
@@ -74,7 +74,7 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
  * any owner-configured rotating-domain ad zone loader (Adsterra/Monetag)
  * found in the site config. Deterministic (sorted, deduplicated) so the
  * emitted csp.json is byte-stable across rebuilds of the same inputs.
- * @param {{ ads?: { scriptUrl?: string } | null, analyticsTags?: { plausible?: { src?: string } | null } | null } | null | undefined} siteConfig
+ * @param {{ ads?: { nativeBannerScriptUrl?: string, socialBarScriptUrl?: string, banner728ScriptUrl?: string } | null, analyticsTags?: { plausible?: { src?: string } | null } | null } | null | undefined} siteConfig
  * @returns {string[]}
  */
 export function cspScriptSrcHosts(siteConfig) {
@@ -96,13 +96,21 @@ export function cspScriptSrcHosts(siteConfig) {
       // An unparseable address simply contributes no host.
     }
   }
-  const zoneScriptUrl = siteConfig?.ads?.scriptUrl;
-  if (typeof zoneScriptUrl === "string" && zoneScriptUrl) {
-    try {
-      const origin = new URL(zoneScriptUrl).origin;
-      if (origin.startsWith("https://")) hosts.add(origin);
-    } catch {
-      // An unparseable owner-configured URL simply contributes no host.
+  // Every ad zone script the site loads: native banner, social bar and the
+  // 728x90 banner (the popunder is gone, owner request orq_r1u21l2v12).
+  const zoneScriptUrls = [
+    siteConfig?.ads?.nativeBannerScriptUrl,
+    siteConfig?.ads?.socialBarScriptUrl,
+    siteConfig?.ads?.banner728ScriptUrl,
+  ];
+  for (const zoneScriptUrl of zoneScriptUrls) {
+    if (typeof zoneScriptUrl === "string" && zoneScriptUrl) {
+      try {
+        const origin = new URL(zoneScriptUrl).origin;
+        if (origin.startsWith("https://")) hosts.add(origin);
+      } catch {
+        // An unparseable owner-configured URL simply contributes no host.
+      }
     }
   }
   return [...hosts].sort((left, right) => left.localeCompare(right, "en"));

@@ -15,7 +15,8 @@ type ClarityWindow = Window & {
  * exists in lib/site-config.json — which Shipsite keeps current from the
  * owner's settings, so a new key never needs a code change and no id is
  * ever written here. GTM (orq_r1aa1fsu1h), GA4 (orq_rqgnpe91ev) and the
- * Adsterra zones (orq_r6ziz9m9wz: popunder, native banner, social bar) load
+ * Adsterra zones (orq_r6ziz9m9wz: native banner, social bar; 728x90 banner
+ * orq_rshi96a10d) load
  * here too since 2026-12-06: the pages check blocks an external script src
  * in the served markup of every route, so these loaders must be appended at
  * run time, not stamped into the built HTML.
@@ -98,20 +99,22 @@ export function AnalyticsTags() {
     }
 
     // Adsterra (owner request orq_r6ziz9m9wz), each zone exactly one
-    // instance per page: the popunder, the native banner (its container div
-    // is created here, since the served markup must stay free of the zone
-    // script) and the social bar.
+    // instance per page: the 728x90 banner (its container is the one
+    // components/site/AdSlots.tsx renders in the page body, orq_rshi96a10d),
+    // the native banner (its container div is created here, since the served
+    // markup must stay free of the zone script) and the social bar. The
+    // popunder is gone at the owner's request (orq_r1u21l2v12).
     type AdsterraShape = {
-      scriptUrl?: string;
+      banner728ScriptUrl?: string;
       nativeBannerScriptUrl?: string;
       nativeBannerContainerId?: string;
       socialBarScriptUrl?: string;
     };
     const ads = (siteConfig as SiteConfig & { ads?: AdsterraShape }).ads;
     // ad_view (the plan's Events list): one per zone as its script is placed on the page.
-    if (ads?.scriptUrl) {
-      appendTag(ads.scriptUrl);
-      reportEvent("ad_view", { network: "adsterra", format: "popunder" });
+    if (ads?.banner728ScriptUrl && document.getElementById("adsterra-728x90")) {
+      appendTag(ads.banner728ScriptUrl);
+      reportEvent("ad_view", { network: "adsterra", format: "banner_728x90" });
     }
     if (ads?.nativeBannerScriptUrl && ads.nativeBannerContainerId) {
       if (!document.getElementById(ads.nativeBannerContainerId)) {

@@ -208,7 +208,10 @@ export type SiteConfig = {
    *  loads only when its key is here, on the production build only, appended
    *  to <head> at run time by components/site/AnalyticsTags.tsx (GTM
    *  orq_r1aa1fsu1h, GA4 orq_rqgnpe91ev; Clarity, Cloudflare, Plausible, and
-   *  the Adsterra popunder / native banner / social bar of orq_r6ziz9m9wz).
+   *  the Adsterra native banner / social bar of orq_r6ziz9m9wz; the popunder
+   *  was taken off at the owner's request orq_r1u21l2v12, the 728x90 banner
+   *  (orq_rshi96a10d) and the Smartlink (orq_rpvtp781uk) live in the ads
+   *  table and load from components/site/AdSlots.tsx).
    *  Nothing external may sit in the served markup itself — QA's pages check
    *  blocks an external src on every route — so scripts/stamp-owner-analytics.mjs
    *  stamps only inline pre-paint scripts. scripts/csp-script-hosts.mjs keeps
@@ -221,8 +224,10 @@ export type SiteConfig = {
     plausible?: { src: string; domain: string };
   };
   ads?: {
-    /** Adsterra popunder (orq_r6ziz9m9wz). */
-    scriptUrl?: string;
+    /** Adsterra 728x90 banner loader (orq_rshi96a10d); placed once in the page body. */
+    banner728ScriptUrl?: string;
+    /** Adsterra Smartlink (orq_rpvtp781uk): a plain hyperlink in the page body. */
+    smartlinkUrl?: string;
     /** Adsterra native banner: its container div id + the loader script. */
     nativeBannerContainerId?: string;
     nativeBannerScriptUrl?: string;
