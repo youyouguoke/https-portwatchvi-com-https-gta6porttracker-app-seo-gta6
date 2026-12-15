@@ -83,7 +83,7 @@ export default function NotFound() {
             built under the same root layout, whose
             components/site/AnalyticsTags.tsx appends the config's tags on
             the production build. The theme pre-paint (and, on production
-            builds, the owner's Adsterra popunder) is stamped onto the built
+            builds, the owner's inline scripts) is stamped onto the built
             HTML by scripts/stamp-owner-analytics.mjs — authored JSX may not
             carry raw script tags; platform js_admission. */}
       </head>

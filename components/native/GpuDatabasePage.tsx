@@ -56,6 +56,10 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
               })}
             </div>
           </DetailSection>
+          <p>
+            For frame-rate ranges by graphics card and settings, see our{" "}
+            <a className="quiet-link" href="/performance/">gta 6 pc port performance</a> guide.
+          </p>
 
           <DetailSection id="all-records" title="All GPU-attributed records">
             {gpuBenchmarks.length > 0 ? (

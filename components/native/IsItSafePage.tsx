@@ -68,6 +68,10 @@ export default function IsItSafePage({ route, content, config }: NativeRouteProp
                 </section>
               ) : null}
             </div>
+            <p>
+              Once a build is verified, see what frame rates each GPU reaches in our{" "}
+              <a className="quiet-link" href="/performance/">gta 6 pc port performance</a> guide.
+            </p>
             <p className="legal-back">
               <a className="quiet-link" href="/">
                 {t.backToBoard}
