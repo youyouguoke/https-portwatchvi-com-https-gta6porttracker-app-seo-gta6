@@ -46,7 +46,7 @@
     {
       "id": "by-usability",
       "title": "Projects by how far you can actually use them",
-      "body": "Sorted by what a visitor can do today. No tracked project is a playable public download yet: the builds that reach the game are private, and the public repositories do not get into gameplay."
+      "body": "Sorted by what a visitor can do today. No tracked project is a playable public download yet: the builds that reach the game are private, and the public repositories do not get into gameplay. Each of the GTA 6 PC port projects in it is named with the one thing it has actually shown in public, not with what it promises."
     },
     {
       "id": "delisted-stale",
@@ -66,12 +66,12 @@
     {
       "id": "recent-changes",
       "title": "Status changes in the last two weeks",
-      "body": "Only the change and its date are listed here; the evidence for each is on the project's page."
+      "body": "Only the change and its date are listed here; the evidence for each is on the project's page. Each dated change here belongs to one of the GTA 6 PC port projects in the table above, and the project's own page shows the source behind it."
     },
     {
       "id": "read-the-evidence",
       "title": "How to read one project's evidence",
-      "body": "Open the project from the table above. Its page shows the dated change history, every benchmark record with its GPU, resolution, settings and scene, and the source link for each claim. Judge the row by its worst link, not its best sentence: an **E2** row was observed by someone outside the project, an **E3** row is the author's own word."
+      "body": "Open the project from the table above. Its page shows the dated change history, every benchmark record with its GPU, resolution, settings and scene, and the source link for each claim. Judge the row by its worst link, not its best sentence: an **E2** row was observed by someone outside the project, an **E3** row is the author's own word. Two GTA 6 PC port projects can show the same progress word and still differ by a full evidence grade, so read both columns before trusting a row."
     },
     {
       "id": "frame-rates",
@@ -82,7 +82,7 @@
   "faq": [
     {
       "question": "Is this the full list of GTA 6 PC port projects?",
-      "answer": "It is every project this site can back with a public, linkable source. The section above names the projects other lists carry that are not tracked here yet."
+      "answer": "It is every one of the GTA 6 PC port projects this site can back with a public, linkable source. The section above names the projects other lists carry that are not tracked here yet."
     },
     {
       "question": "Which GTA 6 PC port project is furthest along?",
