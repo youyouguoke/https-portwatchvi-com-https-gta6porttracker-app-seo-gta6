@@ -24,6 +24,11 @@
       ]
     },
     {
+      "id": "gta-5-context",
+      "title": "The GTA 5 gap is context, not a countdown",
+      "body": "The expectation has a real basis in history. GTA 5 launched on home consoles in 2013 and reached PC only in 2015 — a wait long enough that \"is it coming to PC?\" was, back then, this same standing question. Rockstar has released its biggest titles console-first and brought them to PC afterwards, which is the honest reason a PC version of GTA 6 is widely expected rather than dismissed. What that history cannot do is become a date: it binds Rockstar to nothing, and any \"PC in X months\" figure you see elsewhere is arithmetic stacked on an absence. This site records announcements; it does not extrapolate gaps into forecasts."
+    },
+    {
       "id": "fake-downloads",
       "title": "Public beta: there is no official GTA 6 PC beta",
       "body": "There is no official GTA 6 PC open beta. No beta sign-up, no tester recruitment, no closed or public build exists in any statement from Rockstar Games or Take-Two. Until an official version exists, every \"GTA 6 PC download\" is fake — and that follows from the record: there is no official GTA 6 PC version, so there is nothing official to download.",
@@ -39,14 +44,15 @@
       ]
     },
     {
+      "id": "official-vs-unofficial",
+      "title": "The official version and the unofficial ports are different questions",
+      "body": "Keep the two tracks apart, because they answer different questions and are judged by different standards. This page follows the official PC version: a thing that does not exist yet, that only a dated statement from Rockstar can bring into being, and whose only honest current status is not announced. The unofficial ports are the opposite — projects that exist right now — and the enforcement activity around that scene, the DMCA notice above included, belongs to that track's story, never to this one."
+    },
+    {
       "id": "cancellation-rumors",
       "title": "Cancellation rumors: no \"GTA 6 PC cancelled\" statement exists",
       "body": "\"GTA 6 PC cancelled\" is a headline, not a fact. Neither Rockstar Games nor Take-Two has ever said a PC version is cancelled, shelved or not planned. There is no statement to cancel: a PC version was never announced, and silence is not a cancellation.",
       "items": [
-        {
-          "title": "The official version and the unofficial ports are different questions",
-          "body": "Keep the two tracks apart, because they answer different questions and are judged by different standards. This page follows the official PC version: a thing that does not exist yet, that only a dated statement from Rockstar can bring into being, and whose only honest current status is not announced. The unofficial ports are the opposite — projects that exist right now — and the enforcement activity around that scene, the DMCA notice above included, belongs to that track's story, never to this one."
-        },
         {
           "title": "Neither track moves the other",
           "body": "No unofficial progress, however impressive a clip looks, shifts the official date by a single day; no silence on this page slows a repository down. If what you actually want to know is how the port projects are doing today, the board is where that answer lives. And when the practical side of that unofficial track matters — the settings, drivers and fixes behind the low frame rates it reports — [the site's performance guide](/performance/) is where that is covered."
@@ -58,10 +64,6 @@
       "title": "Announcement date: no announcement, so no date",
       "body": "There is no GTA 6 PC announcement date. Asking for one assumes a date exists that Rockstar has not revealed; the honest answer is that no PC version has been announced, so there is no announcement to date. Anyone naming an announcement month is reading a pattern, a retailer listing or an anonymous post — not the record, which stays two statements long.",
       "items": [
-        {
-          "title": "The GTA 5 gap is context, not a countdown",
-          "body": "The expectation has a real basis in history. GTA 5 launched on home consoles in 2013 and reached PC only in 2015 — a wait long enough that \"is it coming to PC?\" was, back then, this same standing question. Rockstar has released its biggest titles console-first and brought them to PC afterwards, which is the honest reason a PC version of GTA 6 is widely expected rather than dismissed. What that history cannot do is become a date: it binds Rockstar to nothing, and any \"PC in X months\" figure you see elsewhere is arithmetic stacked on an absence. This site records announcements; it does not extrapolate gaps into forecasts."
-        },
         {
           "title": "What changes the day an announcement lands",
           "body": "The day Rockstar itself names a PC version — a dated statement on its own channels — this page flips in one move, and so does the board. The dated list above gains a third entry, sourced to the announcement and never to a report about one; the answer at the top stops being \"not announced\" and becomes the date, with its source one click away. On the live status board, the official-status line moves to the top carrying the announcement's link and date, and the unofficial projects below it are re-framed against a new baseline: an official PC version changes what an unofficial port is even for."
