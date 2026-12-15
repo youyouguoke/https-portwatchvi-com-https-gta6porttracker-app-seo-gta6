@@ -21,7 +21,7 @@ export function AdSlots() {
   return (
     <div className="ad-slots" data-ad-slots="">
       {showBanner ? (
-        <div
+        <div role="group"
           className="ad-slot ad-slot-728x90"
           id="adsterra-728x90"
           data-ad-format="banner_728x90"
