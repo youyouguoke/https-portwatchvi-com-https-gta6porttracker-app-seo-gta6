@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { siteConfig, isPreviewDeployment } from "@/lib/site-config";
 import type { SiteConfig } from "@/lib/site-config";
 import { reportEvent } from "@/lib/telemetry";
+import { adBanners } from "./AdSlots";
 
 type ClarityWindow = Window & {
   clarity: ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -98,23 +99,42 @@ export function AnalyticsTags() {
       );
     }
 
-    // Adsterra (owner request orq_r6ziz9m9wz), each zone exactly one
-    // instance per page: the 728x90 banner (its container is the one
-    // components/site/AdSlots.tsx renders in the page body, orq_rshi96a10d),
-    // the native banner (its container div is created here, since the served
-    // markup must stay free of the zone script) and the social bar. The
-    // popunder is gone at the owner's request (orq_r1u21l2v12).
+    // Adsterra (owner requests orq_r6ziz9m9wz, orq_rshi96a10d, orq_rx5g9sq1h4,
+    // orq_r44zw3qjdc), each zone exactly one instance per page: the 728x90,
+    // 320x50 and 300x250 banners (their containers are the ones
+    // components/site/AdSlots.tsx renders in the page body), the native
+    // banner (its container div is created here, since the served markup must
+    // stay free of the zone script) and the social bar. The popunder is gone
+    // at the owner's request (orq_r1u21l2v12).
     type AdsterraShape = {
       banner728ScriptUrl?: string;
+      banner320ScriptUrl?: string;
+      banner300ScriptUrl?: string;
       nativeBannerScriptUrl?: string;
       nativeBannerContainerId?: string;
       socialBarScriptUrl?: string;
     };
     const ads = (siteConfig as SiteConfig & { ads?: AdsterraShape }).ads;
+    // A banner zone, exactly as Adsterra's snippet does it: window.atOptions
+    // for the key, then the zone script (data-cfasync="false") inside its
+    // container — only when that container exists on this page.
+    const appendBanner = (containerId: string, zoneKey: string | undefined, scriptUrl: string, width: number, height: number) => {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const w = window as unknown as { atOptions?: Record<string, unknown> };
+      w.atOptions = { key: zoneKey, format: "iframe", width, height, params: {} };
+      const script = document.createElement("script");
+      script.src = scriptUrl;
+      script.async = true;
+      script.setAttribute("data-cfasync", "false");
+      container.appendChild(script);
+    };
     // ad_view (the plan's Events list): one per zone as its script is placed on the page.
-    if (ads?.banner728ScriptUrl && document.getElementById("adsterra-728x90")) {
-      appendTag(ads.banner728ScriptUrl);
-      reportEvent("ad_view", { network: "adsterra", format: "banner_728x90" });
+    for (const banner of adBanners(ads)) {
+      const [width, height] = banner.format === "banner_728x90" ? [728, 90] : banner.format === "banner_320x50" ? [320, 50] : [300, 250];
+      appendBanner(banner.id, banner.zoneKey, banner.scriptUrl, width, height);
+      // moment: the kit's repeat key ignores props, so the format rides in its moment field and the three zones do not swallow each other.
+      reportEvent("ad_view", { network: "adsterra", format: banner.format, moment: banner.format });
     }
     if (ads?.nativeBannerScriptUrl && ads.nativeBannerContainerId) {
       if (!document.getElementById(ads.nativeBannerContainerId)) {
@@ -123,11 +143,11 @@ export function AnalyticsTags() {
         document.body.appendChild(container);
       }
       appendTag(ads.nativeBannerScriptUrl);
-      reportEvent("ad_view", { network: "adsterra", format: "native_banner" });
+      reportEvent("ad_view", { network: "adsterra", format: "native_banner", moment: "native_banner" });
     }
     if (ads?.socialBarScriptUrl) {
       appendTag(ads.socialBarScriptUrl);
-      reportEvent("ad_view", { network: "adsterra", format: "social_bar" });
+      reportEvent("ad_view", { network: "adsterra", format: "social_bar", moment: "social_bar" });
     }
   }, []);
 

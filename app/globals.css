@@ -863,3 +863,18 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
 /* The wrapper itself scrolls on every page and width (a table wider than the
    screen scrolls inside its own box; the page never does). */
 .ss-scroll { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* Adsterra banner zones (components/site/AdSlots.tsx): 728x90 on desktop,
+   320x50 on phones, 300x250 as an in-content box. A container that does not
+   fit the viewport is not shown; each reserves its height (no layout shift). */
+.ad-slots { display: grid; gap: var(--space-4, 16px); justify-items: center; width: 100%; margin-block: var(--space-5, 24px); }
+.ad-slot { display: none; width: 100%; max-width: 728px; overflow: hidden; text-align: center; }
+.ad-slot-728x90 { min-height: 90px; }
+.ad-slot-320x50 { min-height: 50px; max-width: 320px; }
+.ad-slot-300x250 { min-height: 250px; max-width: 300px; }
+.ad-slot iframe { border: 0; display: block; margin: 0 auto; max-width: 100%; }
+.ad-slot-smartlink { display: block; max-width: none; }
+.ad-slot-smartlink a { text-decoration: underline; font-size: 0.85em; }
+@media (max-width: 767px) { .ad-slot-728x90 { display: none; } .ad-slot-320x50 { display: block; } }
+@media (min-width: 768px) { .ad-slot-728x90 { display: block; } .ad-slot-320x50 { display: none; } }
+.ad-slot-300x250 { display: block; }

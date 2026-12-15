@@ -225,7 +225,13 @@ export type SiteConfig = {
   };
   ads?: {
     /** Adsterra 728x90 banner loader (orq_rshi96a10d); placed once in the page body. */
+    banner728Key?: string;
     banner728ScriptUrl?: string;
+    /** Adsterra 320x50 banner (mobile) and 300x250 banner (in article content). */
+    banner320Key?: string;
+    banner320ScriptUrl?: string;
+    banner300Key?: string;
+    banner300ScriptUrl?: string;
     /** Adsterra Smartlink (orq_rpvtp781uk): a plain hyperlink in the page body. */
     smartlinkUrl?: string;
     /** Adsterra native banner: its container div id + the loader script. */
