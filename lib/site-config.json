@@ -2141,7 +2141,13 @@
     "nativeBannerScriptUrl": "https://bauval.org/21/057f8c18c0adaf47a67b8f3dca2e0bf8",
     "nativeBannerContainerId": "container-057f8c18c0adaf47a67b8f3dca2e0bf8",
     "socialBarScriptUrl": "https://bauval.org/14/9e7cbc2aefd00e3387b8aa06c8ed3fa5",
-    "smartlinkUrl": "https://araplhn.org/4/2411370abf622c0e4dba441e1040305d"
+    "smartlinkUrl": "https://araplhn.org/4/2411370abf622c0e4dba441e1040305d",
+    "banner728Key": "da53893523131823b4ca087b009baf61",
+    "banner728ScriptUrl": "https://bauval.org/22/da53893523131823b4ca087b009baf61",
+    "banner320Key": "d9a49966d6cca00d3e1142279a874c86",
+    "banner320ScriptUrl": "https://bauval.org/22/d9a49966d6cca00d3e1142279a874c86",
+    "banner300Key": "5394173456e502487e03f98f31b23922",
+    "banner300ScriptUrl": "https://bauval.org/22/5394173456e502487e03f98f31b23922"
   },
   "analyticsTags": {
     "ga4": "G-3Z59DLZ3YD",

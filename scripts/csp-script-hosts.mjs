@@ -102,6 +102,8 @@ export function cspScriptSrcHosts(siteConfig) {
     siteConfig?.ads?.nativeBannerScriptUrl,
     siteConfig?.ads?.socialBarScriptUrl,
     siteConfig?.ads?.banner728ScriptUrl,
+    siteConfig?.ads?.banner320ScriptUrl,
+    siteConfig?.ads?.banner300ScriptUrl,
   ];
   for (const zoneScriptUrl of zoneScriptUrls) {
     if (typeof zoneScriptUrl === "string" && zoneScriptUrl) {
