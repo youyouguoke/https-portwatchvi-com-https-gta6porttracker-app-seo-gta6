@@ -128,7 +128,31 @@
       "last_verified_at": "2026-11-27",
       "source_url": "https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html",
       "created_at": "2026-11-27",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "detail": {
+        "known": [
+          "**Open-source origin.** ZETTROX's build was published as open-source code, under the name ztrx on GitHub. PortWatch's [report of 25 November 2026](https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html) says the code was public, so anyone could compare it with its upstream, victory-fork, line by line.",
+          "**What it was built from.** Like Uilian's VItoriaBr, the build is based on VIctory and hyphennn's victory-fork, with ZETTROX's own work for NVIDIA cards, tested on an RTX 3050.",
+          "**Furthest point reached.** Third-party archives credit the build with rung 5 (controls) on the site's ladder: it played from Lucia's prologue into Jason's first mission, \"Gone Fishing\", and its README reported more than an hour and a half in one session without a crash. On that basis PortWatch moved its stability rating from 0.5 to 0.8 (\"Rarely crashes\").",
+          "**Reported performance.** The same report describes the build running at 1 to 3 frames per second, with anything in shadow drawn black and bright scenes overexposed. That is the report's figure, not a measurement this site made, which is why the Reported FPS field above reads N/A.",
+          "**Repository no longer available.** On 27 November 2026 this site recorded that the ztrx repository was no longer available. The cause is not known: this site holds no takedown notice naming ZETTROX, and its disappearance should not be read as one.",
+          "**Status known only from archives.** With the code gone, every claim about the build rests on PortWatch's report, the README it quotes and the recording it links. PortWatch itself labels the report \"not yet confirmed by a public source\", so the row carries evidence level E5 and was last verified on 27 November 2026."
+        ],
+        "players": [
+          "**There is no public build to download.** The repository is gone, this site hosts nothing, and it links no mirror. A file offered elsewhere under the ZETTROX name cannot be checked against the original, so treat it as unknown software: unverified, and a common way for malware to travel.",
+          "**There is no verified benchmark.** The benchmark table on this page is empty on purpose: a figure enters it only with its scene, hardware, resolution and evidence level attached. The 1 to 3 fps above is a third party's description, not a record you can plan a purchase around.",
+          "**There is nothing to test.** Without code there is no session to run, so this page can neither confirm nor add to the progress reported from archives.",
+          "Evidence level E5 means an unconfirmed message with no checkable evidence behind it, in the site's [methodology](/methodology/). It is the lowest of the five grades, and it is why ZETTROX sits below projects whose stage has been observed directly, whatever its archives say."
+        ],
+        "watching": [
+          "Does the repository return, or does the author publish the code somewhere else? A dated statement from the author would raise the evidence level.",
+          "Can the reported rung 5 and the ninety-minute crash-free session be confirmed by a source this site can check itself, such as an observed third-party session?",
+          "Can the \"first kill\" recording that PortWatch links be traced to a dated, public post?",
+          "Was the repository removed by its host, by a rights holder, or by the author? This becomes a timeline event only when a dated notice answers it.",
+          "Does a benchmark with scene, hardware and resolution appear? Until one does, the Reported FPS field stays N/A.",
+          "Does any newer dated source mention the build? Until one does, the last verified date stays 27 November 2026."
+        ]
+      }
     },
     {
       "id": "project-leonida",
