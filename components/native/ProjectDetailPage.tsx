@@ -244,6 +244,12 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                 How sources are graded: <a href="/methodology/">the methodology</a>. Spot an error?{" "}
                 <a href="/contact/">Report a correction</a> — it is reviewed the same day.
               </p>
+              {BOARD_LINK_SLUGS.has(project.slug) ? (
+                <p style={{ color: "var(--text-quiet)", fontSize: 14, marginBottom: 0 }}>
+                  To see where this project stands against every other one, check today&apos;s{" "}
+                  <a href="/">gta 6 port tracker</a> board.
+                </p>
+              ) : null}
             </div>
             <div style={{ ...cardStyle, marginTop: 14 }}>
               <h3 style={{ marginTop: 0, fontSize: 17 }}>Cite this snapshot</h3>
@@ -282,6 +288,8 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
   );
 }
 
+
+const BOARD_LINK_SLUGS = new Set(["cgbj", "avatarmanz-victory-7900xtx", "victory-fork", "xcl"]);
 
 const listStyle: React.CSSProperties = {
   margin: "10px 0 0",
