@@ -408,11 +408,11 @@ figcaption { font-size: 13.5px; color: var(--text-quiet); margin-top: 8px; line-
 /* ---- legal pages ---- */
 
 .legal { padding-block: 40px 0; }
-.legal-head { max-width: 74ch; margin-inline: auto; }
+.legal-head { max-width: min(660px, 74ch); margin-inline: auto; }
 .legal-head h1 { font-size: clamp(28px, 3.6vw, 38px); margin: 0; }
 .legal-updated { color: var(--text-quiet); font-size: 14px; margin-top: 8px; }
 .legal-lede { color: var(--text-quiet); margin-top: 16px; }
-.legal-body { max-width: 74ch; margin-inline: auto; margin-top: 24px; }
+.legal-body { max-width: min(660px, 74ch); margin-inline: auto; margin-top: 24px; }
 .legal-body h2 { font-size: 21px; margin-top: 40px; }
 .legal-body p { margin-top: 10px; }
 .legal-back { max-width: 74ch; margin-inline: auto; margin-top: 40px; }
@@ -576,7 +576,7 @@ html[data-theme="light"] .level-stamp.level-official { color: #2b5cad; }
   background: var(--surface);
 }
 .level-legend .legend-title { margin: 0 0 4px; font-weight: 700; font-size: 15px; }
-.level-legend .legend-intro { margin: 0 0 10px; color: var(--text-quiet); font-size: 14px; }
+.level-legend .legend-intro { margin: 0 0 10px; color: var(--text-quiet); font-size: 14px; max-width: 560px; }
 .level-legend .legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .level-legend .legend-list li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; color: var(--text-quiet); }
 @media (max-width: 640px) {
@@ -820,12 +820,13 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
    the trigger) is part of the <=1199 header block near the top of the sheet. */
 
 .page-root p, .page-root li, .page-root td, .page-root dd { overflow-wrap: anywhere; }
+.directory-block > p { max-width: min(72ch, 620px); }
 
 /* One measure for reading text across the pages that use .page-root (home,
    compare, GPU directory, GPU and project pages): the lede and every paragraph
    in a section stop at a measure of about 80 characters, and headings keep
    the container's full width. */
-.page-root .lede, .page-root p:not(.unofficial-note):not(.section-intro):not([class*="legal"]):not(.footer-note) { max-width: min(72ch, 620px); }
+.page-root .lede, .page-root p:not(.unofficial-note):not(.section-intro):not([class*="legal"]):not(.footer-note):not(.legend-intro):not(.legend-intro) { max-width: min(72ch, 620px); }
 
 /* Balanced wrapping: titles and leads break between phrases (no orphan last
    line), body text avoids a lone word on its last line. Leads (the lede, the
@@ -834,7 +835,7 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
 .page-root :is(h1, h2, h3), .page-root .unofficial-note, .page-root .section-intro, .page-root .lede { text-wrap: balance; }
 .page-root :is(p, li) { text-wrap: pretty; }
 .page-root .lede, .page-root .unofficial-note { max-width: 880px; }
-.page-root .section-intro { max-width: min(880px, 80ch); }
+.page-root .section-intro { max-width: min(660px, 80ch); }
 
 /* The stage ladder (a diagram drawn in code, from the board's own rows):
    one rung per stage in board order, each naming the projects confirmed
