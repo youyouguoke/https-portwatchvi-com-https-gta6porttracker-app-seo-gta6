@@ -89,7 +89,22 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
             <p style={{ marginTop: 14 }}>
               <strong>Furthest confirmed point:</strong> {project.furthest_confirmed}
             </p>
+            <p style={{ marginTop: 14 }}>
+              Compare every public project&apos;s stage and evidence level on the <a href="/">GTA 6 PC port tracker</a>{" "}
+              board.
+            </p>
           </DetailSection>
+
+          {project.detail ? (
+            <DetailSection id="known" title="What is known">
+              <p>Only points that appear in the site&apos;s own record or in its cited source are listed here. Each one says how firm it is.</p>
+              <ul style={listStyle}>
+                {project.detail.known.map((item) => (
+                  <li key={item}>{renderCopy(item)}</li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
 
           <DetailSection id="timeline" title="Development timeline">
             {events.length > 0 ? (
@@ -199,6 +214,24 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
             )}
           </DetailSection>
 
+          {project.detail ? (
+            <>
+              <DetailSection id="players" title="What this means for players">
+                {project.detail.players.map((item) => (
+                  <p key={item}>{renderCopy(item)}</p>
+                ))}
+              </DetailSection>
+              <DetailSection id="watching" title="Open questions / what we are watching">
+                <p>Nothing below is answered yet. Each line turns into a dated timeline entry only when a source answers it.</p>
+                <ul style={listStyle}>
+                  {project.detail.watching.map((item) => (
+                    <li key={item}>{renderCopy(item)}</li>
+                  ))}
+                </ul>
+              </DetailSection>
+            </>
+          ) : null}
+
           <DetailSection id="sources" title="Source references">
             <div style={cardStyle}>
               <p style={{ marginTop: 0 }}>
@@ -249,6 +282,14 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
   );
 }
 
+
+const listStyle: React.CSSProperties = {
+  margin: "10px 0 0",
+  paddingInlineStart: 22,
+  display: "grid",
+  gap: 8,
+  lineHeight: 1.6,
+};
 
 function renderCopy(value: string) {
   const text = String(value ?? "");

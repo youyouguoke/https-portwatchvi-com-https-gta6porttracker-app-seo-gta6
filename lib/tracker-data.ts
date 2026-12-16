@@ -23,6 +23,8 @@ export type TrackerProject = {
   fps_text: string | null;
   last_verified_at: string;
   source_url: string;
+  /** Optional long-form notes (markdown links allowed). Only facts from the row's own sources. */
+  detail?: { known: string[]; players: string[]; watching: string[] };
 };
 
 export type Benchmark = {
