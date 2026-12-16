@@ -873,6 +873,8 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
 .ad-slot-320x50 { min-height: 50px; max-width: 320px; }
 .ad-slot-300x250 { min-height: 250px; max-width: 300px; }
 .ad-slot iframe { border: 0; display: block; margin: 0 auto; max-width: 100%; }
+/* Reading measure: the kit caps only .ss-flow > p; paragraphs wrapped by the ad slot need the same cap. */
+.ss-flow :where(p, ul, ol, dl, blockquote):not(.ss-flow > *) { max-inline-size: var(--ss-measure, 80ch); }
 .ad-slot-smartlink { display: block; max-width: none; }
 .ad-slot-smartlink a { text-decoration: underline; font-size: 0.85em; }
 @media (max-width: 767px) { .ad-slot-728x90 { display: none; } .ad-slot-320x50 { display: block; } }
