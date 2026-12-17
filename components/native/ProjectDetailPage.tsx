@@ -95,8 +95,14 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
             </p>
           </DetailSection>
 
+          {project.detail?.statusPlain ? (
+            <DetailSection id="status" title={project.detail.statusTitle ?? "Current status in plain words"}>
+              <p style={{ marginTop: 0 }}>{renderCopy(project.detail.statusPlain)}</p>
+            </DetailSection>
+          ) : null}
+
           {project.detail ? (
-            <DetailSection id="known" title="What is known">
+            <DetailSection id="known" title={project.detail.knownTitle ?? "What is known"}>
               <p>Only points that appear in the site&apos;s own record or in its cited source are listed here. Each one says how firm it is.</p>
               <ul style={listStyle}>
                 {project.detail.known.map((item) => (
@@ -216,12 +222,12 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
 
           {project.detail ? (
             <>
-              <DetailSection id="players" title="What this means for players">
+              <DetailSection id="players" title={project.detail.playersTitle ?? "What this means for players"}>
                 {project.detail.players.map((item) => (
                   <p key={item}>{renderCopy(item)}</p>
                 ))}
               </DetailSection>
-              <DetailSection id="watching" title="Open questions / what we are watching">
+              <DetailSection id="watching" title={project.detail.watchingTitle ?? "Open questions / what we are watching"}>
                 <p>Nothing below is answered yet. Each line turns into a dated timeline entry only when a source answers it.</p>
                 <ul style={listStyle}>
                   {project.detail.watching.map((item) => (
@@ -230,6 +236,29 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                 </ul>
               </DetailSection>
             </>
+          ) : null}
+
+          {project.detail?.verified ? (
+            <DetailSection id="verification" title="How this page verifies the project">
+              <p>
+                The same rules apply to every project on this site. The full definitions, including what each evidence
+                level from E1 to E5 means, are in <a href="/methodology/">how this site verifies GTA 6 PC port claims</a>.
+              </p>
+              <ul style={listStyle}>
+                {project.detail.verified.map((item) => (
+                  <li key={item}>{renderCopy(item)}</li>
+                ))}
+              </ul>
+            </DetailSection>
+          ) : null}
+
+          {project.detail ? (
+            <DetailSection id="board-links" title="Where this project sits">
+              <p style={{ margin: 0 }}>
+                See it beside every other tracked build on the <a href="/projects/">GTA 6 PC port projects</a> board, or
+                open today&apos;s <a href="/">gta 6 port tracker</a> for the live rows in every language.
+              </p>
+            </DetailSection>
           ) : null}
 
           <DetailSection id="sources" title="Source references">

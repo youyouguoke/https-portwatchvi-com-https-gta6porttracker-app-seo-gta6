@@ -24,7 +24,17 @@ export type TrackerProject = {
   last_verified_at: string;
   source_url: string;
   /** Optional long-form notes (markdown links allowed). Only facts from the row's own sources. */
-  detail?: { known: string[]; players: string[]; watching: string[] };
+  detail?: {
+    known: string[];
+    players: string[];
+    watching: string[];
+    verified?: string[];
+    statusPlain?: string;
+    knownTitle?: string;
+    statusTitle?: string;
+    playersTitle?: string;
+    watchingTitle?: string;
+  };
 };
 
 export type Benchmark = {

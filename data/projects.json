@@ -80,7 +80,37 @@
       "last_verified_at": "2026-11-27",
       "source_url": "https://portwatch-vi.xyz/news/2026-11-25-belobug-way-ahead.html",
       "created_at": "2026-11-27",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-11-27",
+      "detail": {
+        "knownTitle": "What it is, and what the fork changes",
+        "statusTitle": "Current status in plain words",
+        "playersTitle": "What the reported FPS numbers mean for players",
+        "watchingTitle": "Open questions / what to watch next",
+        "known": [
+          "The Belobug AMD fork is a community build of GTA 6 for PC that runs on AMD hardware.",
+          "The PortWatch report of 25 November 2026 describes author footage showing missions playing on an all-AMD machine, at single-digit frame rates, with no repository public at that time.",
+          "The build's code is public now: the board row reads **Private build, public AMD repo**, and the row's source is the README of the repository VIctory-Belobug-AMD.",
+          "Beyond what that report and README state, this site records no other change the fork makes. A further claim would need its own dated source."
+        ],
+        "statusPlain": "The fork is active. Missions run in an open world that looks close to retail, which this site calls the **gameplay** stage, the furthest confirmed point on record. No community build has reached playable or stable. The frame rates are the author's own report, so the page labels them **Reported** rather than confirmed, at evidence level E4, Community report.",
+        "players": [
+          "The rows in the benchmark table above are **reported** figures from the author's footage on an all-AMD machine: 13–22 fps indoors and 6–10 fps on busy streets. They are not this site's measurement.",
+          "This site's answer to whether any community build plays the game is: into the open world, at single-digit to mid-20s fps depending on the project. Not playable.",
+          "A frame rate is shown only beside its GPU, resolution, settings and scene, and it is never averaged across projects, because unequal test conditions would turn the board into a ranking. Read each row on its own conditions."
+        ],
+        "watching": [
+          "Whether the fork still holds the gameplay stage on the next re-check.",
+          "Whether a source stronger than a community report confirms the frame rates on named hardware.",
+          "Whether the public AMD repository keeps publishing builds after the 24 November 2026 DMCA takedown that disabled the Leonida project and 3,007 repositories on GitHub.",
+          "Whether the build moves from gameplay to playable on the site's fixed ladder: research, boot, menu, gameplay, playable, stable."
+        ],
+        "verified": [
+          "**E4, Community report**: the figures come from the author's own footage and README, and an author's own figure is quoted as the author's, never adopted as this site's measurement.",
+          "The page was last verified on **27 November 2026**. Once a figure is derived it is kept until a dated source replaces it.",
+          "This site's sources are checked daily, so the 27 November 2026 date is the last time this row was re-checked, not the day the build first ran.",
+          "A row takes a stage only when a source at E1 to E4 shows it, which is why the fork sits at gameplay and not at playable."
+        ]
+      }
     },
     {
       "id": "project-belobug-build",
