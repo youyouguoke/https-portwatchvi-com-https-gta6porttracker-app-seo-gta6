@@ -62,6 +62,7 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  fresh?: { checked: string; answer: string; evidence: string };
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
