@@ -214,17 +214,17 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
             )}
           </DetailSection>
 
-          {project.detail ? (
+          {project.detail?.players?.length || project.detail?.watching?.length ? (
             <>
               <DetailSection id="players" title="What this means for players">
-                {project.detail.players.map((item) => (
+                {project.detail.players?.map((item) => (
                   <p key={item}>{renderCopy(item)}</p>
                 ))}
               </DetailSection>
               <DetailSection id="watching" title="Open questions / what we are watching">
                 <p>Nothing below is answered yet. Each line turns into a dated timeline entry only when a source answers it.</p>
                 <ul style={listStyle}>
-                  {project.detail.watching.map((item) => (
+                  {project.detail.watching?.map((item) => (
                     <li key={item}>{renderCopy(item)}</li>
                   ))}
                 </ul>
