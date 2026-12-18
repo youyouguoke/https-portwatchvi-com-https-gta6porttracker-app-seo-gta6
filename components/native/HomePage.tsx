@@ -50,9 +50,6 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
           <section className="answer" id="answer" aria-labelledby="home-h1">
             <div className="answer-main">
               <h1 id="home-h1">{content.h1}</h1>
-              {content.unofficial ? (
-                <p className="unofficial-note">{content.unofficial}</p>
-              ) : null}
               <div className="verdict-row">
                 <p className="verdict">
                   <span className="answer-question">{answer.title}</span> {t.verdict}
@@ -69,13 +66,6 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                   <a href={dmcaRow.sourceUrl} target="_blank" rel="noopener noreferrer">{t.dmcaLinkLabel}</a>
                 ) : null}
               </div>
-              {answer.fresh ? (
-                <div className="fresh-answer">
-                  <p className="fresh-checked">{answer.fresh.checked}</p>
-                  <p className="fresh-verdict">{answer.fresh.answer}</p>
-                  <p className="fresh-evidence">{mdInline(answer.fresh.evidence)}</p>
-                </div>
-              ) : null}
             </div>
           </section>
 
@@ -141,6 +131,14 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
           <section className="answer-detail" aria-label={answer.title}>
             <div className="answer-grid">
               <div>
+                {answer.fresh ? (
+                  <div className="fresh-answer">
+                    <p className="fresh-checked">{answer.fresh.checked}</p>
+                    <p className="fresh-verdict">{answer.fresh.answer}</p>
+                    <p className="fresh-evidence">{mdInline(answer.fresh.evidence)}</p>
+                  </div>
+                ) : null}
+                {content.unofficial ? <p className="unofficial-note">{content.unofficial}</p> : null}
                 <p className="lede clampable" id="answer-lede">{content.heroText}</p>
                 <LedeMore less={t.less} more={t.more} />
                 <p className="answer-body">{mdInline(answer.body)}</p>
