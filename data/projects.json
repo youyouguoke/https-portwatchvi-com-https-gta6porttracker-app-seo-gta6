@@ -64,7 +64,17 @@
       "last_verified_at": "2026-11-26",
       "source_url": "https://github.com/fxceless/victory-fork",
       "created_at": "2026-11-26",
-      "updated_at": "2026-11-26"
+      "updated_at": "2026-11-26",
+      "detail": {
+        "known": [
+          "**Where it stands.** The board records the project at the gameplay stage, past the first boat mission, at evidence level E3 (Author-reported). That is the author's own account of their build, not footage a third party shot, and it is the strongest public claim this fork has made so far.",
+          "**What it is built from.** The project sits in the fork lineage this site tracks: it continues the work VIctory and hyphennn started, the same lineage the AvatarManz and Belobug builds also derive from.",
+          "**Where the code is.** The repository is public at [github.com/fxceless/victory-fork](https://github.com/fxceless/victory-fork), so the README this row cites can be read in full, not summarised by anyone else.",
+          "**Reported performance.** The project README of 26 November 2026 reports 7.5–8.5 fps on an i7-14700KF paired with an RTX 4070. That is the author's reported figure on their hardware, not a measurement this site made.",
+          "**How it got here.** The site's timeline records a stage change on 25 November 2026 to \"Past the first boat mission\". History is append-only: that dated entry stays in the record even if the project moves again, and its source is the project's own repository.",
+          "**How fresh this page is.** This snapshot was verified 2026-11-26. Anything that happened after that date is not yet on this page until a dated source puts it there."
+        ]
+      }
     },
     {
       "id": "project-belobug-amd",
