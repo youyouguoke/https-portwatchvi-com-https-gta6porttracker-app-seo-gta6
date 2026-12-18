@@ -69,13 +69,6 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                   <a href={dmcaRow.sourceUrl} target="_blank" rel="noopener noreferrer">{t.dmcaLinkLabel}</a>
                 ) : null}
               </div>
-              {answer.fresh ? (
-                <div className="fresh-answer">
-                  <p className="fresh-checked">{answer.fresh.checked}</p>
-                  <p className="fresh-verdict">{answer.fresh.answer}</p>
-                  <p className="fresh-evidence">{mdInline(answer.fresh.evidence)}</p>
-                </div>
-              ) : null}
             </div>
           </section>
 
@@ -141,6 +134,13 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
           <section className="answer-detail" aria-label={answer.title}>
             <div className="answer-grid">
               <div>
+                {answer.fresh ? (
+                  <div className="fresh-answer">
+                    <p className="fresh-checked">{answer.fresh.checked}</p>
+                    <p className="fresh-verdict">{answer.fresh.answer}</p>
+                    <p className="fresh-evidence">{mdInline(answer.fresh.evidence)}</p>
+                  </div>
+                ) : null}
                 <p className="lede clampable" id="answer-lede">{content.heroText}</p>
                 <LedeMore less={t.less} more={t.more} />
                 <p className="answer-body">{mdInline(answer.body)}</p>
