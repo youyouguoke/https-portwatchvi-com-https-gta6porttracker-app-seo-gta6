@@ -189,6 +189,11 @@ html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 .answer-aside { min-width: 0; }
 
 .answer-body { font-size: 15.5px; margin-top: 16px; color: var(--text); }
+.fresh-answer { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); font-size: 15px; }
+.fresh-answer p { margin: 0 0 6px; }
+.fresh-answer .fresh-checked { font-weight: 600; color: var(--text-quiet); font-size: 13.5px; }
+.fresh-answer .fresh-verdict { font-weight: 700; font-size: 17px; }
+.fresh-answer .fresh-evidence { color: var(--text-quiet); font-size: 14px; margin-bottom: 0; }
 .mini-card { background: var(--surface-raised); border-radius: var(--radius); padding: 14px 16px; margin-top: 16px; }
 .mini-card h3 { font-size: 15px; margin: 0; }
 .mini-card p { font-size: 14.5px; color: var(--text-quiet); margin: 6px 0 0; }
