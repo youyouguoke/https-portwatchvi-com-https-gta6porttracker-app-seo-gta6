@@ -261,7 +261,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
                 <a href="/contact/">Report a correction</a> — it is reviewed the same day.
               </p>
               {BOARD_LINK_SLUGS.has(project.slug) ? (
-                <p style={{ color: "var(--text-quiet)", fontSize: 14, marginBottom: 0 }}>
+                <p style={{ color: "var(--text-quiet)", fontSize: 14, marginTop: 14, marginBottom: 0 }}>
                   To see where this project stands against every other one, check today&apos;s{" "}
                   <a href="/">gta 6 port tracker</a> board.
                 </p>
