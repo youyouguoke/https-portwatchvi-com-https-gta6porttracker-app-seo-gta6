@@ -2,7 +2,7 @@
   "title": "XCL — GTA 6 PC Port Status & History | GTA 6 Port Radar",
   "description": "XCL: World renders, Xbox Series mode Evidence E4 (Community report), last verified 2026-11-27.",
   "h1": "XCL",
-  "heroText": "Gameplay · Evidence E4 — Community report · Last verified 27 November 2026.",
+  "heroText": "Gameplay · Evidence E4 — Community report · Last verified 27 November 2026.\n\nBefore you try XCL, check its [stage, evidence level and fps on the tracker board](/), then use [the comparison tool](/compare/) and [can I run it](/can-i-run-it/) to decide whether it is worth your time.",
   "ctas": [
     {
       "label": "Back to the board",
@@ -10,7 +10,79 @@
       "primary": false
     }
   ],
-  "sections": [],
+  "sections": [
+    {
+      "title": "What XCL is: an open-source compatibility layer",
+      "body": "XCL is an open-source Xbox Series X|S to Windows compatibility layer, published under GPL-2.0-only at [github.com/xcl-dev/xcl](https://github.com/xcl-dev/xcl). It targets Direct3D 12 (Shader Model 6.6 plus mesh shaders) and converts all 26,698 RDNA2 shaders to HLSL/DXIL through its kernelx, XGameRuntime and d3d12_xs layers.\n\nIt is not a GTA 6-specific port. The project reports two GDK games running fully playable, including Minecraft Preview and Unicorn Overlord. GTA 6 is one game it is being pointed at — the board records it at the gameplay stage, with the world rendering in Xbox Series mode."
+    },
+    {
+      "title": "How to read the ~5 fps benchmark (RTX 5090, world scene, Xbox Series mode)",
+      "body": "The one published record for GTA 6 on XCL is dated 27 November 2026: an RTX 5090 on the NVIDIA branch, in Xbox Series mode, reaching the open world at about 5 fps. It is graded Evidence E4 (Community report), which means the figure comes from the community, not from an independent test (E2) or the project's own author documentation (E3).\n\nRead it as a rendering milestone, not a performance result: the world scene renders at all, and incompletely — the project's own notes say minimap mesh pipeline-state objects still block the world. Menus and settings run faster, starting in about 4 seconds at 30 fps with roughly 15 GB of memory committed. No resolution is attached to the record, so treat every number as un-normalised."
+    },
+    {
+      "title": "What has to change before it is playable",
+      "body": "Standing between today's ~5 fps world render and playable are, per the project's own public notes: the minimap mesh PSOs that currently block the open world, the incomplete rendering once the world loads, and the frame rate itself — ~5 fps is roughly an order of magnitude short of interactive play.\n\nThis page does not predict dates. When any of those points changes, a dated entry appears in the [development timeline](#timeline) above with its evidence level and source attached."
+    },
+    {
+      "title": "Tested on the NVIDIA branch only: what AMD users can read today",
+      "body": "Every GTA 6 number attached to XCL so far comes from the NVIDIA branch of the project. There is no published GTA 6 record for an AMD branch of XCL on this board, so AMD users have no measured XCL figure to read today — anything beyond that would be a claim this site does not carry.\n\nIf you run AMD hardware, the AMD-side GTA 6 figures on the board belong to other projects: [Belobug AMD fork](/projects/belobug-amd-fork/) reports 6–10 fps in busy streets and 13–22 fps indoors, and [AvatarManz (VIctory 7900XTX)](/projects/avatarmanz-victory-7900xtx/) reports 9–10 fps with ray tracing on (16–25 fps off) on an RX 7900 XTX. Compare them side by side with [the comparison tool](/compare/)."
+    },
+    {
+      "title": "XCL against every other public project",
+      "body": "XCL sits at the same stage as four other active projects — gameplay — but with fewer confirmed frames behind it than any of them today. All figures below are as recorded on the [tracker board](/), each with its own evidence level:",
+      "items": [
+        {
+          "title": "CGBJ — gameplay, Evidence E2 (Independent test)",
+          "body": "Recorded at [CGBJ](/projects/cgbj/): ~25 fps in one observed third-party session; story mode progress rated 80% by its own owner. Private code, last verified 26 November 2026."
+        },
+        {
+          "title": "AvatarManz (VIctory 7900XTX) — gameplay, Evidence E4 (Community report)",
+          "body": "Recorded at [AvatarManz (VIctory 7900XTX)](/projects/avatarmanz-victory-7900xtx/): 9–10 fps with ray tracing on, 16–25 fps off, on an RX 7900 XTX. In control of the world; last verified 27 November 2026."
+        },
+        {
+          "title": "victory-fork — gameplay, Evidence E3 (Author-reported)",
+          "body": "Recorded at [victory-fork](/projects/victory-fork/): 7.5–8.5 fps on an i7-14700KF + RTX 4070 per its 26 November README; past the first boat mission."
+        },
+        {
+          "title": "Belobug AMD fork — gameplay, Evidence E4 (Community report)",
+          "body": "Recorded at [Belobug AMD fork](/projects/belobug-amd-fork/): 6–10 fps in busy streets, 13–22 fps indoors; last verified 27 November 2026."
+        },
+        {
+          "title": "Belobug build — gameplay, Evidence E4 (Community report)",
+          "body": "Recorded at [Belobug build](/projects/belobug-build/): ~3 fps in PortWatch footage, 5–7 fps per the project README of 25 November; missions in an open world that looks close to retail."
+        },
+        {
+          "title": "ZETTROX — no stage, Evidence E5 (Unconfirmed)",
+          "body": "Reached rung 5 (controls) per third-party archives; repository no longer available. No fps figure exists for it on the board."
+        },
+        {
+          "title": "Leonida (original) — taken down, Evidence E1 (Primary evidence)",
+          "body": "Removed from GitHub after a Take-Two DMCA notice dated 24 November 2026; nothing is left to download."
+        },
+        {
+          "title": "XCL — gameplay, Evidence E4 (Community report)",
+          "body": "~5 fps in the world on an RTX 5090, NVIDIA branch, Xbox Series mode; last verified 27 November 2026. The slowest measured GTA 6 fps figure on the board today, and the only one from a compatibility layer rather than a port."
+        }
+      ]
+    },
+    {
+      "title": "FAQ: is it playable yet, what hardware, is XCL still active",
+      "items": [
+        {
+          "title": "Is XCL playable for GTA 6 yet?",
+          "body": "No. The board records it at the gameplay stage: the world renders in Xbox Series mode at about 5 fps on an RTX 5090 (NVIDIA branch), incompletely. Playable is a distinct rung above gameplay, and XCL has not reached it for GTA 6."
+        },
+        {
+          "title": "What hardware is the only published figure tied to?",
+          "body": "An NVIDIA GeForce RTX 5090, on the project's NVIDIA branch, in Xbox Series mode, in the open-world scene, verified 27 November 2026 at Evidence E4 (Community report)."
+        },
+        {
+          "title": "Is XCL still active?",
+          "body": "Yes. The board lists XCL as active, last verified 27 November 2026, with its repository public at [github.com/xcl-dev/xcl](https://github.com/xcl-dev/xcl). A vanished repository or takedown would be recorded as a dated status change on this page, not silently dropped."
+        }
+      ]
+    }
+  ],
   "generatedFrom": "generated:tracker-detail",
   "tracker": {
     "kind": "project",
