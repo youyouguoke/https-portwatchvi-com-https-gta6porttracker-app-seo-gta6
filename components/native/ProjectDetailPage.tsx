@@ -232,6 +232,22 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
             </>
           ) : null}
 
+          {content.sections.length > 0
+            ? content.sections.map((section, index) => (
+                <DetailSection key={section.title} id={`section-${index + 1}`} title={section.title}>
+                  {section.body.split(/\n\n+/).map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)}>{renderCopy(paragraph)}</p>
+                  ))}
+                  {section.items?.map((item) => (
+                    <div className="faq-item" key={item.title} style={{ marginTop: 18 }}>
+                      <h3 style={{ fontSize: 17, marginBottom: 6 }}>{item.title}</h3>
+                      <p style={{ margin: 0 }}>{renderCopy(item.body)}</p>
+                    </div>
+                  ))}
+                </DetailSection>
+              ))
+            : null}
+
           <DetailSection id="sources" title="Source references">
             <div style={cardStyle}>
               <p style={{ marginTop: 0 }}>
