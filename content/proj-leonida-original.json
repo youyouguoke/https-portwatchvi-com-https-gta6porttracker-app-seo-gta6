@@ -1,6 +1,6 @@
 {
   "title": "Leonida (original) — GTA 6 PC Port Status & History | GTA 6 Port Radar",
-  "description": "Leonida (original): Removed from GitHub after a Take-Two DMCA notice dated 24 November 2026; nothing is left to download Evidence E1 (Primary evidence), last verified 2026-11-26.",
+  "description": "Leonida (original): taken down after a Take-Two DMCA notice dated 24 November 2026. The takedown record: what the notice covered, what is left, and the forks still active. Evidence E1 (Primary evidence), last verified 2026-11-26.",
   "h1": "Leonida (original)",
   "heroText": "No publicly confirmed stage · Evidence E1 — Primary evidence · Last verified 26 November 2026.",
   "ctas": [
@@ -10,7 +10,50 @@
       "primary": false
     }
   ],
-  "sections": [],
+  "sections": [
+    {
+      "title": "Why a taken-down project stays on the board",
+      "body": "Leonida, an early GTA 6 PC port effort, is no longer online — but its row stays on the tracker board. A takedown is a dated, sourced fact: on this site it is recorded at evidence level E1, primary evidence, which means the site's own record or its cited source states it directly.\n\nThe row is the record. Removing a project the moment it disappears would erase exactly the history a visitor is trying to check: when the leonida gta 6 repository went down, on whose notice, and what remains of it. So the board keeps the row and marks the status taken down, and this page keeps the dated detail behind that mark."
+    },
+    {
+      "title": "24 November 2026: what the DMCA notice covered",
+      "body": "The gta 6 port taken down event on this page traces to a Take-Two DMCA notice dated 24 November 2026. GitHub processed that notice against 3,007 repositories, and Leonida was among them.\n\nThe notice itself is public. You can read it in GitHub's DMCA archive: [github/dmca — 2026-11-24 Take-Two notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md). That document is the primary evidence for the date and the scope recorded here; nothing on this page goes beyond what it and the site's own record state."
+    },
+    {
+      "title": "What is left after the takedown",
+      "body": "Nothing to download. The repository was disabled as part of processing the notice, so there is no public build of the leonida gta 6 port available from it, and this site links to no mirror.\n\nWhat remains is the record: the dated timeline entry on this page, the evidence level, and the citation you can quote. That is deliberate — a taken-down project leaves a paper trail, not a download."
+    },
+    {
+      "title": "What a takedown proves — and what it does not",
+      "body": "A DMCA takedown proves one thing: the project was disabled on that date, by that notice, on that platform. That is all this page claims.\n\nIt does not prove that work on the project stopped — development may have moved somewhere the notice does not reach, and until a dated source shows it, this site records nothing about it. It also does not judge any other project: every other row on the board stands or falls on its own evidence, not on Leonida's."
+    },
+    {
+      "title": "Where the scene moved next: the forks still active",
+      "body": "If you came here after reading about the gta 6 port DMCA and want to see what is still moving, the board's still-active rows are where the scene continued: the Belobug build, victory-fork, XCL and AvatarManz's victory 7900xtx build. Each of those rows carries its own evidence level and its own dated sources.\n\nA project named \"Leonida Continued\" appears on the [projects list](/projects/) as unverified. It is listed so the name is on record; it has no verified stage and no confirmed link back to the original repository, so treat it accordingly."
+    },
+    {
+      "title": "FAQ: the Leonida record",
+      "body": "Short answers to the questions visitors ask most about the Leonida takedown.",
+      "items": [
+        {
+          "title": "What happened to Leonida?",
+          "body": "GitHub processed a Take-Two DMCA notice dated 24 November 2026 against 3,007 repositories, and Leonida's repository was among those disabled. The gta 6 port taken down entry on this page cites that notice as primary evidence."
+        },
+        {
+          "title": "Is anything downloadable?",
+          "body": "No. The repository was disabled, there is no public build, and this site does not link to any mirror of the leonida gta 6 port."
+        },
+        {
+          "title": "Why does this page stay up if the project is gone?",
+          "body": "The row is the record. A dated, sourced takedown is exactly the kind of fact this tracker exists to keep, so the page and its board row stay as the record of what happened and when."
+        },
+        {
+          "title": "What should I watch instead?",
+          "body": "The still-active rows on the homepage board: the Belobug build, victory-fork, XCL and AvatarManz's victory 7900xtx build. Judge each on its own evidence level, and treat \"Leonida Continued\" on the projects list as unverified."
+        }
+      ]
+    }
+  ],
   "generatedFrom": "generated:tracker-detail",
   "tracker": {
     "kind": "project",
