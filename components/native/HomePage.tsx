@@ -151,6 +151,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                     ),
                   )}
                   <a className="quiet-link" href="/can-i-run-it/">can i run a gta 6 port</a>
+                  <a className="quiet-link" href="/performance/">{t.performanceGuideLink}</a>
                 </div>
               </div>
               <div className="answer-aside">
