@@ -44,6 +44,11 @@ export default function PrivacyPage({ route, content, config }: NativeRouteProps
               ))}
             </div>
             <p className="legal-back">
+              <a className="quiet-link" href="/terms/">
+                Terms of use
+              </a>
+            </p>
+            <p className="legal-back">
               <a className="quiet-link" href="/">
                 {t.backToBoard}
               </a>
