@@ -170,7 +170,7 @@ html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 .answer-question { color: var(--text-quiet); font-weight: 600; margin: 0; }
 .verdict { font-family: Sora, system-ui, sans-serif; font-weight: 700; font-size: clamp(52px, 8vw, 88px); line-height: 1.05; letter-spacing: -0.02em; margin: 0; color: var(--accent); }
 .unofficial-note {
-  margin: 10px 0 0;
+  margin: 10px 0 12px;
   display: inline-block;
   max-width: 72ch;
   padding: 7px 12px;
@@ -189,6 +189,7 @@ html[data-theme="light"] .fresh-toggle:hover { color: var(--accent-deep); }
 .answer-aside { min-width: 0; }
 
 .answer-body { font-size: 15.5px; margin-top: 16px; color: var(--text); }
+.answer-body p + p { margin-top: 12px; }
 .fresh-answer { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); font-size: 15px; }
 .fresh-answer p { margin: 0 0 6px; }
 .fresh-answer .fresh-checked { font-weight: 600; color: var(--text-quiet); font-size: 13.5px; }
@@ -502,7 +503,7 @@ p a, li a, td a, .answer-body a, .card a, .mini-card a { text-decoration: underl
 /* The answer detail (lede + one-line Q/A + what the community has built)
    sits under the tool, where it explains what the board just showed; the
    first screen above the tool keeps headline → verdict → stamps → actions. */
-.answer-detail { margin-top: 20px; }
+.answer-detail { margin-top: var(--space-section); }
 .answer-detail .unofficial-note + .lede { margin-top: 16px; }
 .answer-detail .lede { margin-top: 0; }
 

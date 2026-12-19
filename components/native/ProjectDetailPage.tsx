@@ -256,7 +256,7 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
               <a href={project.source_url} target="_blank" rel="noopener noreferrer">
                 {project.source_url}
               </a>
-              <p style={{ color: "var(--text-quiet)", fontSize: 14, marginBottom: 0 }}>
+              <p style={{ color: "var(--text-quiet)", fontSize: 14, marginTop: 14, marginBottom: 0 }}>
                 How sources are graded: <a href="/methodology/">the methodology</a>. Spot an error?{" "}
                 <a href="/contact/">Report a correction</a> — it is reviewed the same day.
               </p>
