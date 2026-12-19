@@ -141,7 +141,11 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                 {content.unofficial ? <p className="unofficial-note">{content.unofficial}</p> : null}
                 <p className="lede clampable" id="answer-lede">{content.heroText}</p>
                 <LedeMore less={t.less} more={t.more} />
-                <p className="answer-body">{mdInline(answer.body)}</p>
+                <div className="answer-body">
+                  {answer.body.split(/\n\n+/).map((paragraph, index) => (
+                    <p key={index}>{mdInline(paragraph)}</p>
+                  ))}
+                </div>
                 <div className="answer-ctas">
                   {content.ctas.map((cta) =>
                     cta.primary ? (

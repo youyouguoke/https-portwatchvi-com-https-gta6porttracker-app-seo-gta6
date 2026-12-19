@@ -21,7 +21,7 @@
     },
     {
       "title": "What has to change before it is playable",
-      "body": "Standing between today's ~5 fps world render and playable are, per the project's own public notes: the minimap mesh PSOs that currently block the open world, the incomplete rendering once the world loads, and the frame rate itself — ~5 fps is roughly an order of magnitude short of interactive play.\n\nThis page does not predict dates. When any of those points changes, a dated entry appears in the [development timeline](#timeline) above with its evidence level and source attached."
+      "body": "Standing between the benchmark above and playable are, per the project's own public notes: the minimap mesh PSOs that currently block the open world, the incomplete rendering once the world loads, and the frame rate itself — roughly an order of magnitude short of interactive play.\n\nThis page does not predict dates. When any of those points changes, a dated entry appears in the [development timeline](#timeline) above with its evidence level and source attached."
     },
     {
       "title": "Tested on the NVIDIA branch only: what AMD users can read today",
@@ -61,7 +61,7 @@
         },
         {
           "title": "XCL — gameplay, Evidence E4 (Community report)",
-          "body": "~5 fps in the world on an RTX 5090, NVIDIA branch, Xbox Series mode; last verified 27 November 2026. The slowest measured GTA 6 fps figure on the board today, and the only one from a compatibility layer rather than a port."
+          "body": "The benchmark figure from the section above, as recorded on the [tracker board](/): the slowest measured GTA 6 fps figure on the board today, and the only one from a compatibility layer rather than a port."
         }
       ]
     },
@@ -70,15 +70,15 @@
       "items": [
         {
           "title": "Is XCL playable for GTA 6 yet?",
-          "body": "No. The board records it at the gameplay stage: the world renders in Xbox Series mode at about 5 fps on an RTX 5090 (NVIDIA branch), incompletely. Playable is a distinct rung above gameplay, and XCL has not reached it for GTA 6."
+          "body": "No. The board records it at the gameplay stage, with the world rendering incompletely — the benchmark section above has the dated figure. Playable is a distinct rung above gameplay, and XCL has not reached it for GTA 6."
         },
         {
           "title": "What hardware is the only published figure tied to?",
-          "body": "An NVIDIA GeForce RTX 5090, on the project's NVIDIA branch, in Xbox Series mode, in the open-world scene, verified 27 November 2026 at Evidence E4 (Community report)."
+          "body": "An NVIDIA GeForce RTX 5090 — the only hardware the published record names. The date, branch and evidence level sit with the benchmark above."
         },
         {
           "title": "Is XCL still active?",
-          "body": "Yes. The board lists XCL as active, last verified 27 November 2026, with its repository public at [github.com/xcl-dev/xcl](https://github.com/xcl-dev/xcl). A vanished repository or takedown would be recorded as a dated status change on this page, not silently dropped."
+          "body": "Yes. The board lists XCL as active, with its repository public at [github.com/xcl-dev/xcl](https://github.com/xcl-dev/xcl). A vanished repository or takedown would be recorded as a dated status change on this page, not silently dropped."
         }
       ]
     }
