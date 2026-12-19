@@ -157,8 +157,8 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+function sanitizeProsePart(part: string): string {
+  const normalized = stripEvidenceMarkers(part).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
@@ -166,6 +166,17 @@ function sanitizeProse(value: string): string {
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
     .trim();
+}
+
+function sanitizeProse(value: string): string {
+  // Paragraph breaks (\n\n) are content: components split on them to render
+  // <p> elements (HomePage answer body), so each paragraph is sanitized on
+  // its own and the breaks are kept.
+  return String(value ?? "")
+    .split(/\n{2,}/)
+    .map(sanitizeProsePart)
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

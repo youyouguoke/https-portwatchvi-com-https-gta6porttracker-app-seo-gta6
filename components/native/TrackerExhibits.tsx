@@ -152,7 +152,6 @@ export function StageLadder({ locale }: { locale?: SiteLocale | string }) {
               {members.map((p) => (
                 <li key={p.id}>
                   <a href={`/projects/${p.slug}/`}>{p.name}</a>
-                  {p.furthest_confirmed ? ` — ${p.furthest_confirmed}` : ""}
                 </li>
               ))}
             </ul>
