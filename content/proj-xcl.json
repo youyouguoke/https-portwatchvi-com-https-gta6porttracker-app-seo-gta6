@@ -45,7 +45,7 @@
         },
         {
           "title": "Belobug AMD fork — gameplay, Evidence E4 (Community report)",
-          "body": "Recorded at [Belobug AMD fork](/projects/belobug-amd-fork/): 6–10 fps in busy streets, 13–22 fps indoors; last verified 27 November 2026."
+          "body": "Recorded at [Belobug AMD fork](/projects/belobug-amd-fork/): 6–10 fps in busy streets, 13–22 fps indoors; its roughly 2× spread between streets and indoors is the widest scene-to-scene gap of any project on the board."
         },
         {
           "title": "Belobug build — gameplay, Evidence E4 (Community report)",
