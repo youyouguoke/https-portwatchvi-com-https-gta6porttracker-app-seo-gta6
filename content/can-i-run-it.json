@@ -18,7 +18,7 @@
     {
       "id": "can-you-run-a-gta-6-port-now",
       "title": "Can you run a GTA 6 port right now?",
-      "body": "For the search that brought you here — can I run GTA 6 port, can my PC run GTA 6 port, can my PC run a GTA 6 port — the short answer is the same for every machine: not to play it. The question has two halves. Whether your PC can start an unofficial port at all depends on a graphics card and a Windows setup the projects have been tested on, and the board below shows exactly which cards those are. Whether it can run the game at a speed worth playing does not depend on your PC at all, because no public build gets there on any card, including the RTX 5090.\n\nSo to the question can my PC run GTA 6, the honest answer is that no public build runs it well on anything yet.",
+      "body": "For the search that brought you here — can I run GTA 6 port, can my PC run GTA 6 port, can my PC run a GTA 6 port — the short answer is the same for every machine: not to play it. The question has two halves. Whether your PC can start an unofficial port at all depends on a graphics card and a Windows setup the projects have been tested on, and the board below shows exactly which cards those are. Whether it can run the game at a speed worth playing does not depend on your PC at all, because no public build gets there on any card, including the RTX 5090.\n\nSo to the question can my PC run GTA 6, the honest answer is that no public build runs it well on anything yet. Which cards have actually been tested, and at what frame rate, is kept current on the [gta 6 port tracker](/) homepage board, re-checked daily.",
       "items": [
         {
           "title": "What 'run' means on a board row",

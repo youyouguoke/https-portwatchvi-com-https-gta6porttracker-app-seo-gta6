@@ -62,7 +62,7 @@
     {
       "id": "corrections",
       "title": "How a correction is made",
-      "body": "When a row is wrong, the fix is a dated change event with the previous value, the new value and its source, added to the [changelog](/changelog/) and shown on the project's page. To report an error, use the [contact page](/contact/) with the link to the source."
+      "body": "When a row is wrong, the fix is a dated change event with the previous value, the new value and its source, added to the [changelog](/changelog/) and shown on the project's page. To report an error, use the [contact page](/contact/) with the link to the source. Once a correction lands, the updated row shows it on the [gta 6 port tracker](/) homepage board, alongside each status's daily check."
     }
   ],
   "faq": [
