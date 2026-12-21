@@ -825,6 +825,11 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
 /* The drawer arrangement of this dropdown (full-width row, inline list under
    the trigger) is part of the <=1199 header block near the top of the sheet. */
 
+/* Kit Section draws its own lines sized for a full-width context; nested inside a
+   .container.page-root (Compare page) its 1fr gutter tracks re-indent the section's
+   container (~37px at 1440, measured against the edge every other block shares).
+   Pin the section's container to that shared page edge instead. */
+.page-root .ss-section.ss-lines > .ss-container { grid-column: full; }
 .page-root p, .page-root li, .page-root td, .page-root dd { overflow-wrap: anywhere; }
 .directory-block > p { max-width: min(72ch, 620px); }
 

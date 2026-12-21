@@ -74,23 +74,23 @@
       "items": [
         {
           "title": "AMD Radeon RX 7900 XTX — high-end floor (E4, reported)",
-          "body": "The AvatarManz build of VIctory ran the prologue world on a Radeon RX 7900 XTX at 9–10 fps with ray tracing on and 16–25 fps with it off. Community-reported (E4), verified 27 November 2026. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/)."
+          "body": "The AvatarManz build of VIctory ran the prologue world on a Radeon RX 7900 XTX at 9–10 fps with ray tracing on and 16–25 fps with it off. The pair comes from a community report graded E4 and was re-checked on 27 November 2026. [The AvatarManz project page holds the result](/projects/avatarmanz-victory-7900xtx/)."
         },
         {
           "title": "NVIDIA GeForce RTX 4070 — author-reported floor (E3)",
-          "body": "victory-fork's 26 November 2026 README reports 7.5–8.5 fps past the first boat mission on an i7-14700KF paired with an RTX 4070. That is the author's own claim (E3), checked 26 November 2026 — stronger sourcing than a rumour, weaker than an observed test. [Verify on the project board](/projects/victory-fork/)."
+          "body": "victory-fork's 26 November 2026 README reports 7.5–8.5 fps past the first boat mission on an i7-14700KF paired with an RTX 4070. That is the author's own claim (E3), checked 26 November 2026 — stronger sourcing than a rumour, weaker than an observed test. [The victory-fork board entry carries the README claim](/projects/victory-fork/)."
         },
         {
           "title": "All-AMD machine, model not stated (E4, reported)",
-          "body": "The Belobug AMD fork was reported at 13–22 fps indoors and 6–10 fps on busy streets; the machine's GPU model was never recorded, so it cannot anchor a tier. Community report (E4), verified 27 November 2026. [Verify on the project board](/projects/belobug-amd-fork/)."
+          "body": "The Belobug AMD fork was reported at 13–22 fps indoors and 6–10 fps on busy streets; the machine's GPU model was never recorded, so it cannot anchor a tier. The figure is community-sourced, graded E4 and was verified on 27 November 2026. [Read the full report on the Belobug fork's project page](/projects/belobug-amd-fork/)."
         },
         {
           "title": "NVIDIA GeForce RTX 5090 — fastest card tested, ~5 fps (E4, reported)",
-          "body": "Two RTX 5090 tests of the XCL compatibility layer reached the world at about 5 fps. A community report (E4), verified 27 November 2026. If the fastest current flagship card manages single digits, the measured record gives no basis for a lower gta 6 requirements pc floor. [Verify on the project board](/projects/xcl/)."
+          "body": "Two RTX 5090 tests of the XCL compatibility layer reached the world at about 5 fps. The report is graded E4 — community-sourced and checked on 27 November 2026. If the fastest current flagship card manages single digits, the measured record gives no basis for a lower gta 6 requirements pc floor. [The XCL project page keeps the test log](/projects/xcl/)."
         },
         {
           "title": "RTX 3050 — the low-end claim nobody can verify (E5, unconfirmed)",
-          "body": "Archived reports credit the ZETTROX build with 1–3 fps on an RTX 3050, but its repository is gone and the grade is E5 — an unconfirmed report with no checkable evidence. This site lists it so you know the claim exists, not as a floor you can plan around. [Verify on the project board](/projects/zettrox/)."
+          "body": "Archived reports credit the ZETTROX build with 1–3 fps on an RTX 3050, but its repository is gone and the grade is E5 — an unconfirmed report with no checkable evidence. This site lists it so you know the claim exists, not as a floor you can plan around. [The Zettrox project page records the claim as it stands](/projects/zettrox/)."
         }
       ]
     },
@@ -101,15 +101,15 @@
       "items": [
         {
           "title": "Observed third-party session — the only E2 figure (CGBJ)",
-          "body": "A private CGBJ build playing the prologue with sound was seen in one observed session at roughly 25 fps. This is the strongest-graded performance record on the board (E2, independent and re-checkable), verified 26 November 2026 — and even here, no GPU model was recorded. [Verify on the project board](/projects/cgbj/)."
+          "body": "A private CGBJ build playing the prologue with sound was seen in one observed session at roughly 25 fps. This is the strongest-graded performance record on the board (E2, independent and re-checkable), verified 26 November 2026 — and even here, no GPU model was recorded. [Replay the session from the CGBJ project page](/projects/cgbj/)."
         },
         {
           "title": "Ray tracing on vs off, same machine",
-          "body": "The one A/B the record holds is the AvatarManz RX 7900 XTX pair: 9–10 fps with ray tracing on against 16–25 fps off, in the same scene (E4, 27 November 2026). It is the clearest sign that settings, not just silicon, swing these port results. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/)."
+          "body": "The one A/B the record holds is the AvatarManz RX 7900 XTX pair: 9–10 fps with ray tracing on against 16–25 fps off, in the same scene (E4, 27 November 2026). It is the clearest sign that settings, not just silicon, swing these port results. [The same AvatarManz project page holds the A/B](/projects/avatarmanz-victory-7900xtx/)."
         },
         {
           "title": "Scene difficulty moves the number more than the card does",
-          "body": "The Belobug AMD fork's own record spans 13–22 fps indoors to 6–10 fps on busy streets on one unnamed machine (E4, 27 November 2026). Single-digit-to-low-twenties across demanding scenes is the whole measured range the board holds today, on hardware from a flagship RX 7900 XTX down to an unconfirmed RTX 3050 claim. [Verify on the project board](/projects/belobug-amd-fork/)."
+          "body": "The Belobug AMD fork's own record spans 13–22 fps indoors to 6–10 fps on busy streets on one unnamed machine (E4, 27 November 2026). Single-digit-to-low-twenties across demanding scenes is the whole measured range the board holds today, on hardware from a flagship RX 7900 XTX down to an unconfirmed RTX 3050 claim. [The fork's project page lists the range in full](/projects/belobug-amd-fork/)."
         }
       ]
     },
@@ -120,15 +120,15 @@
       "items": [
         {
           "title": "AMD Radeon RX 7900 XTX (RDNA 3 flagship) — 16–25 fps without ray tracing",
-          "body": "The best measured result on a named GPU (E4). If your card sits at or above this class, this is the tier your result would be compared against. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/) or see the [RX 7900 XTX record](/gpu-database/rx-7900-xtx/)."
+          "body": "The best measured result on a named GPU (E4). If your card sits at or above this class, this is the tier your result would be compared against. [Compare this result on the AvatarManz project page](/projects/avatarmanz-victory-7900xtx/), or read the [RX 7900 XTX record](/gpu-database/rx-7900-xtx/)."
         },
         {
           "title": "NVIDIA GeForce RTX 4070 — 7.5–8.5 fps (author-reported)",
-          "body": "An E3 figure from the project's own README, paired with an i7-14700KF, in a demanding scene. [Verify on the project board](/projects/victory-fork/) or see the [RTX 4070 record](/gpu-database/rtx-4070/)."
+          "body": "An E3 figure from the project's own README, paired with an i7-14700KF, in a demanding scene. [The victory-fork project page holds the original README](/projects/victory-fork/); the [RTX 4070 record](/gpu-database/rtx-4070/) gives the card's side."
         },
         {
           "title": "NVIDIA GeForce RTX 5090 — about 5 fps in the world",
-          "body": "The fastest card in the record, at an E4-graded single-digit result in XCL's Xbox Series mode. That the top of the current GPU market sits at ~5 fps is the strongest measured evidence that no realistic gta 6 minimum requirements pc figure can be promised for port builds yet. [Verify on the project board](/projects/xcl/) or see the [RTX 5090 record](/gpu-database/rtx-5090/)."
+          "body": "The fastest card in the record, at an E4-graded single-digit result in XCL's Xbox Series mode. That the top of the current GPU market sits at ~5 fps is the strongest measured evidence that no realistic gta 6 minimum requirements pc figure can be promised for port builds yet. [Check the report on the XCL project page](/projects/xcl/) alongside the [RTX 5090 record](/gpu-database/rtx-5090/)."
         }
       ]
     },
