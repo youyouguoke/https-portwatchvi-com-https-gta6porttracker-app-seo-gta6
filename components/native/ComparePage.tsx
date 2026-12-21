@@ -53,6 +53,16 @@ export default function ComparePage({ route, content, config, locale }: NativeRo
                     <p>{renderCopy(item.body)}</p>
                   </div>
                 ))}
+                {section.id === "faq" ? (
+                  <nav aria-label="Where to go next">
+                    <ul className="ss-points">
+                      <li><div><a href="/methodology/">How the board is checked</a></div></li>
+                      <li><div><a href="/changelog/">What changed, dated</a></div></li>
+                      <li><div><a href="/pc-release-date/">Rockstar&apos;s official word</a></div></li>
+                      <li><div><a href="/gpu-database/">GPU test pages</a></div></li>
+                    </ul>
+                  </nav>
+                ) : null}
                 {section.id === "side-by-side" ? <CompareBoard /> : null}
                 {section.id === "repository-status" ? <CompareStatus /> : null}
               </section>
@@ -120,16 +130,6 @@ const SECTION_ASIDES: Record<string, React.ReactNode> = {
       <li><div><span className="ss-point-title">Follow the source link</span><p>It points at the original the row itself cites.</p></div></li>
       <li><div><span className="ss-point-title">Compare against the check date</span><p>Anything newer than our latest check is not yet on this page.</p></div></li>
     </ol>
-  ),
-  faq: (
-    <nav aria-label="Where to go next">
-      <ul className="ss-points">
-        <li><div><a href="/methodology/">How the board is checked</a></div></li>
-        <li><div><a href="/changelog/">What changed, dated</a></div></li>
-        <li><div><a href="/pc-release-date/">Rockstar&apos;s official word</a></div></li>
-        <li><div><a href="/gpu-database/">GPU test pages</a></div></li>
-      </ul>
-    </nav>
   ),
 };
 
