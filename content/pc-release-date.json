@@ -1,11 +1,18 @@
 {
-  "title": "GTA 6 PC Release Date: Official Status | GTA 6 Port Radar",
-  "description": "No GTA 6 PC release date has been announced. GTA 6 released 19 November 2026 on PS5 and Xbox Series X|S — the dated official record, last checked 15 December 2026.",
+  "title": "Is GTA 6 Coming to PC? No Date Announced — Full Record",
+  "description": "No GTA 6 PC release date exists. The dated record: 19 Nov 2026 console launch, 24 Nov 2026 DMCA notice — nothing names a PC version. Checked 15 Dec 2026.",
   "h1": "When Is GTA 6 Coming to PC? The Official Status",
   "heroText": "No — no PC release date has been announced. As of this page's last check on 15 December 2026, Rockstar Games and Take-Two have published exactly two statements that bear on a GTA 6 PC release: the 19 November 2026 release announcement, and the 24 November 2026 DMCA notice. Neither names a PC date, a GTA 6 PC open beta or a cancellation. That announcement's platform list is still the fullest official word on where GTA 6 is playable.",
   "ctas": [
-    { "label": "Open the live board", "href": "/", "primary": true },
-    { "label": "Check if your PC will run it", "href": "/can-i-run-it/" }
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Check if your PC will run it",
+      "href": "/can-i-run-it/"
+    }
   ],
   "sections": [
     {
