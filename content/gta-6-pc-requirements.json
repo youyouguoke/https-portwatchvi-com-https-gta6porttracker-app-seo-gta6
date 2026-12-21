@@ -68,6 +68,90 @@
       ]
     },
     {
+      "id": "port-hardware-floor",
+      "title": "The port builds' measured hardware floor, checked this week, with sources",
+      "body": "No official or leaked GTA 6 PC requirements exist, so the only hardware figures this page can give you are the ones the board has already graded: the machines community port builds were actually run on, each with its evidence level, its source and the date this site last checked it. These are test environments for unofficial builds — not Rockstar's minimum requirements for PC, and not a recommendation. Every tier row below links back to the project row it comes from, so you can verify it at the original source yourself. Last checked 27 November 2026.",
+      "items": [
+        {
+          "title": "AMD Radeon RX 7900 XTX — high-end floor (E4, reported)",
+          "body": "The AvatarManz build of VIctory ran the prologue world on a Radeon RX 7900 XTX at 9–10 fps with ray tracing on and 16–25 fps with it off. Community-reported (E4), verified 27 November 2026. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/)."
+        },
+        {
+          "title": "NVIDIA GeForce RTX 4070 — author-reported floor (E3)",
+          "body": "victory-fork's 26 November 2026 README reports 7.5–8.5 fps past the first boat mission on an i7-14700KF paired with an RTX 4070. That is the author's own claim (E3), checked 26 November 2026 — stronger sourcing than a rumour, weaker than an observed test. [Verify on the project board](/projects/victory-fork/)."
+        },
+        {
+          "title": "All-AMD machine, model not stated (E4, reported)",
+          "body": "The Belobug AMD fork was reported at 13–22 fps indoors and 6–10 fps on busy streets; the machine's GPU model was never recorded, so it cannot anchor a tier. Community report (E4), verified 27 November 2026. [Verify on the project board](/projects/belobug-amd-fork/)."
+        },
+        {
+          "title": "NVIDIA GeForce RTX 5090 — fastest card tested, ~5 fps (E4, reported)",
+          "body": "Two RTX 5090 tests of the XCL compatibility layer reached the world at about 5 fps. A community report (E4), verified 27 November 2026. If the fastest current flagship card manages single digits, the measured record gives no basis for a lower gta 6 requirements pc floor. [Verify on the project board](/projects/xcl/)."
+        },
+        {
+          "title": "RTX 3050 — the low-end claim nobody can verify (E5, unconfirmed)",
+          "body": "Archived reports credit the ZETTROX build with 1–3 fps on an RTX 3050, but its repository is gone and the grade is E5 — an unconfirmed report with no checkable evidence. This site lists it so you know the claim exists, not as a floor you can plan around. [Verify on the project board](/projects/zettrox/)."
+        }
+      ]
+    },
+    {
+      "id": "measured-fps-ranges",
+      "title": "Measured frame-rate ranges and the machines behind them",
+      "body": "Every FPS figure on this page comes from the board's benchmark records, one per project and test condition, each with its own scene, hardware and evidence level. Read them as ranges in specific scenes, not as a spec sheet: figures from different projects, machines and scenes are not comparable with each other, as the [methodology](/methodology/) explains.",
+      "items": [
+        {
+          "title": "Observed third-party session — the only E2 figure (CGBJ)",
+          "body": "A private CGBJ build playing the prologue with sound was seen in one observed session at roughly 25 fps. This is the strongest-graded performance record on the board (E2, independent and re-checkable), verified 26 November 2026 — and even here, no GPU model was recorded. [Verify on the project board](/projects/cgbj/)."
+        },
+        {
+          "title": "Ray tracing on vs off, same machine",
+          "body": "The one A/B the record holds is the AvatarManz RX 7900 XTX pair: 9–10 fps with ray tracing on against 16–25 fps off, in the same scene (E4, 27 November 2026). It is the clearest sign that settings, not just silicon, swing these port results. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/)."
+        },
+        {
+          "title": "Scene difficulty moves the number more than the card does",
+          "body": "The Belobug AMD fork's own record spans 13–22 fps indoors to 6–10 fps on busy streets on one unnamed machine (E4, 27 November 2026). Single-digit-to-low-twenties across demanding scenes is the whole measured range the board holds today, on hardware from a flagship RX 7900 XTX down to an unconfirmed RTX 3050 claim. [Verify on the project board](/projects/belobug-amd-fork/)."
+        }
+      ]
+    },
+    {
+      "id": "gpu-tier-comparison",
+      "title": "Where your GPU falls: measured GPU comparison",
+      "body": "Because no official GTA 6 PC system requirements exist, the honest way to place your own machine is against the measured records, not against a spec list. The [GPU database](/gpu-database/) holds every GPU-attributed record on the board with its conditions and evidence level, and the [Can I Run It guide](/can-i-run-it/) walks you through checking your own hardware against what the records actually document. Three cards carry GPU-attributed figures today, all checked 26–27 November 2026:",
+      "items": [
+        {
+          "title": "AMD Radeon RX 7900 XTX (RDNA 3 flagship) — 16–25 fps without ray tracing",
+          "body": "The best measured result on a named GPU (E4). If your card sits at or above this class, this is the tier your result would be compared against. [Verify on the project board](/projects/avatarmanz-victory-7900xtx/) or see the [RX 7900 XTX record](/gpu-database/rx-7900-xtx/)."
+        },
+        {
+          "title": "NVIDIA GeForce RTX 4070 — 7.5–8.5 fps (author-reported)",
+          "body": "An E3 figure from the project's own README, paired with an i7-14700KF, in a demanding scene. [Verify on the project board](/projects/victory-fork/) or see the [RTX 4070 record](/gpu-database/rtx-4070/)."
+        },
+        {
+          "title": "NVIDIA GeForce RTX 5090 — about 5 fps in the world",
+          "body": "The fastest card in the record, at an E4-graded single-digit result in XCL's Xbox Series mode. That the top of the current GPU market sits at ~5 fps is the strongest measured evidence that no realistic gta 6 minimum requirements pc figure can be promised for port builds yet. [Verify on the project board](/projects/xcl/) or see the [RTX 5090 record](/gpu-database/rtx-5090/)."
+        }
+      ]
+    },
+    {
+      "id": "faq-port-minimum",
+      "title": "FAQ: what PC do you roughly need for the port's minimum settings?",
+      "body": "The question behind \"gta 6 minimum requirements pc\" deserves a straight answer built only from graded records. Here it is, with each claim tied to the row it comes from.",
+      "items": [
+        {
+          "title": "Is there a minimum PC specification for GTA 6?",
+          "body": "Not an official one, and not a sourced leaked one either. Rockstar has published nothing (E1 absence of record, checked 15 January 2027), and the site tracks no leaked figure that resolves to a linkable, dated source. Anyone quoting a gta 6 pc requirements list as fact is mislabeling its source."
+        },
+        {
+          "title": "What have port builds actually run on?",
+          "body": "Named machines in the measured record: an RX 7900 XTX, an RTX 4070 (author-reported), an RTX 5090 and one all-AMD machine of unstated model — every one in single-digit to mid-twenties fps depending on scene and settings, each graded E2 to E4 and dated 26–27 November 2026. An RTX 3050 claim exists only at E5. Each row links back to its project board entry for verification."
+        },
+        {
+          "title": "So what should I do with my own machine?",
+          "body": "Use the [Can I Run It guide](/can-i-run-it/) to check your hardware, compare your GPU against the measured records in the [GPU database](/gpu-database/), and treat every tier above as a port-build test report, never as official gta 6 system requirements. When Rockstar publishes real minimum and recommended specifications — the gta 6 recommended system requirements included — this page updates the same day and records the change in the [changelog](/changelog/)."
+        }
+      ]
+    },
+    {
       "id": "check-your-hardware",
       "title": "Check your own hardware",
       "body": "The useful question today is not 'what will GTA 6 need?' but 'where does my machine stand?' The [can I run it guide](/can-i-run-it/) walks you through checking your hardware against what the tracked records actually document, and the [GPU database](/gpu-database/) lets you compare measured results by hardware and test scenario, with the conditions of each measurement shown alongside."
