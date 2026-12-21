@@ -98,11 +98,20 @@ export default function ProjectDetailPage({ route, content, config, locale }: Na
           {project.detail ? (
             <DetailSection id="known" title="What is known">
               <p>Only points that appear in the site&apos;s own record or in its cited source are listed here. Each one says how firm it is.</p>
-              <ul style={listStyle}>
-                {project.detail.known.map((item) => (
-                  <li key={item}>{renderCopy(item)}</li>
-                ))}
-              </ul>
+              <ol className="ss-points">
+                {project.detail.known.map((item) => {
+                  const match = /^\*\*([^*]+)\*\*\s*(.*)$/.exec(item);
+                  if (!match) return <li key={item}>{renderCopy(item)}</li>;
+                  return (
+                    <li key={item}>
+                      <div>
+                        <span className="ss-point-title">{match[1]}</span>
+                        <p>{renderCopy(match[2])}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </DetailSection>
           ) : null}
 
