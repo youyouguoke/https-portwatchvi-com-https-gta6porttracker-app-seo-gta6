@@ -22,21 +22,21 @@
       "title": "Is GTA 6 playable on PC yet?",
       "body": "No. Nothing runs the game at playable speed.\n\nThe furthest efforts get into the game's open world at frame rates from single digits to the mid-20s depending on the project and settings, and the most capable build is private and unverified. Every number on this board is dated, so if you are reading this weeks later, check the dates before you trust the standings.\n\nThis GTA 6 PC port tracker links every row to the page its values come from, so you can check the standings yourself. And if your question is your own machine rather than the scene, [can i run gta 6](/can-i-run-it/) reads the same public evidence against real hardware.",
       "fresh": {
-        "checked": "Last checked: December 18, 2026",
+        "checked": "Last checked: December 22, 2026",
         "answer": "No — GTA 6 is not playable on PC yet.",
-        "evidence": "Raw record, straight from the board: [Belobug build — README at commit 4f62c2a5 in the public AMD repo](https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md) — furthest confirmed point quoted in its board row below, ~3 fps (PortWatch footage), 5–7 fps per project README, 25 Nov; evidence level: Reported. Even the furthest build on the board is single-digit fps — not playable."
+        "evidence": "Raw record, straight from the board: [Belobug build — README at commit 4f62c2a5 in the public AMD repo](https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md) — furthest confirmed point quoted in its board row below, ~3 fps (PortWatch footage), 5–7 fps per project README, 25 Nov; evidence level: Reported. The public AMD repository was removed by GitHub on 27 November 2026 for a Terms of Service violation ([takedown report](https://portwatch-vi.xyz/news/2026-11-27-belobug-dmca.html)), so the README quote stands as the build's last confirmed state. Even the furthest build on the board is single-digit fps — not playable."
       },
       "items": [
         {
           "title": "What the community has actually built",
-          "body": "About ten projects are racing to run the game's console build on PC. The furthest public builds reach the open world at well under playable speed — single digits in busy scenes, up to the mid-20s with ray tracing off; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session."
+          "body": "About ten projects are racing to run the game's console build on PC. The furthest public builds reach the open world at well under playable speed — single digits in busy scenes, up to the mid-20s with ray tracing off; the strongest reported result is a private build playing the prologue with sound at about 25 fps, seen so far only through one observed third-party session. In December Take-Two widened its takedown: follow-up DMCA notices filed on 1 December took the VIctory repository networks down — about 7,900 repositories — and on 11 December a notice reached Cloudflare over LarpCity's self-hosted repository. The rows below keep each build's last confirmed state; none of it changes the answer: still no playable PC version."
         }
       ],
       "table": {
         "caption": "Today's one-line answer",
         "columns": [
           "Question",
-          "Answer as of 27 November 2026"
+          "Answer as of 22 December 2026"
         ],
         "rows": [
           {
@@ -64,7 +64,7 @@
               "ev_051"
             ],
             "observedAt": "2026-11-27",
-            "sourceUrl": "https://github.com/fxceless/victory-fork"
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
           },
           {
             "cells": [
@@ -79,15 +79,41 @@
             ],
             "observedAt": "2026-11-27",
             "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
+          },
+          {
+            "cells": [
+              "What happened on 1 December?",
+              "Take-Two filed 11 more DMCA notices. GitHub disabled VIctory (Marvisak/VIctory), VIctory-NVIDIA, the fxceless victory-fork and their fork networks — about 7,900 repositories."
+            ],
+            "status": "expired",
+            "recordKey": "answer-dmca-dec",
+            "evidenceRefs": [
+              "ev_061"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
+          },
+          {
+            "cells": [
+              "What happened on 11 December?",
+              "Take-Two sent Cloudflare a DMCA notice naming LarpCity's self-hosted GTA 6 port repository, reported by the project's owner. The notice itself has not been seen, so this stays Reported."
+            ],
+            "status": "expired",
+            "recordKey": "answer-cloudflare-dec",
+            "evidenceRefs": [
+              "ev_062"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://en.gamegpu.com/news/igry/izdatel-gta-vi-dobralsya-do-glavnogo-fanatskogo-porta-igry-na-pk-cherez-cloudflare"
           }
         ],
-        "lastCheckedAt": "2026-11-27"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "status-board",
       "title": "Every GTA 6 PC port project, today",
-      "body": "This GTA 6 PC port tracker table is the board. Each row names the furthest confirmed point a build has reached, the frame rate and hardware it was reported on, and the date it was last seen. Frame rates are not comparable across rows: each comes from a different machine and scene, which is exactly why we keep the hardware next to the number. Found a row that is wrong, stale, or missing a project? [Report a correction](/contact/) and it gets checked the same day. Verified numbers carry their source: the [Take-Two DMCA notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) is public in GitHub's own log.",
+      "body": "This GTA 6 PC port tracker table is the board. Each row names the furthest confirmed point a build has reached, the frame rate and hardware it was reported on, and the date it was last seen. Frame rates are not comparable across rows: each comes from a different machine and scene, which is exactly why we keep the hardware next to the number. Found a row that is wrong, stale, or missing a project? [Report a correction](/contact/) and it gets checked the same day. Verified numbers carry their sources: the [24 November Take-Two DMCA notice](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md) and the [1 December follow-up notices](https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md) are public in GitHub's own log.",
       "items": [
         {
           "title": "What the rows cover",
@@ -95,7 +121,7 @@
         }
       ],
       "table": {
-        "caption": "GTA 6 PC port projects: status checked 27 November 2026",
+        "caption": "GTA 6 PC port projects: status checked 22 December 2026",
         "columns": [
           "Project",
           "Code",
@@ -107,19 +133,19 @@
           {
             "cells": [
               "Belobug build",
-              "Private build, public AMD repo",
+              "Private build; public AMD repo removed by GitHub on 27 Nov 2026 (Terms of Service violation)",
               "Missions in an open world that looks close to retail",
               "~3 fps (PortWatch footage), 5–7 fps per project README, 25 Nov",
               "Reported"
             ],
-            "status": "working",
+            "status": "expired",
             "recordKey": "belobug-build",
             "evidenceLevel": "author",
             "evidenceRefs": [
               "ev_050"
             ],
             "observedAt": "2026-11-26",
-            "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md"
+            "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-27-belobug-dmca.html"
           },
           {
             "cells": [
@@ -158,36 +184,37 @@
           {
             "cells": [
               "victory-fork",
-              "Public repository",
+              "Was public; disabled by GitHub on 1 Dec 2026 after a DMCA takedown",
               "Past the first boat mission",
               "7.5–8.5 fps, i7-14700KF and RTX 4070, 26 Nov README",
               "Reported"
             ],
-            "status": "working",
+            "status": "expired",
             "recordKey": "victory-fork",
             "evidenceLevel": "repo",
             "evidenceRefs": [
-              "ev_050"
+              "ev_050",
+              "ev_061"
             ],
             "observedAt": "2026-11-26",
-            "sourceUrl": "https://github.com/fxceless/victory-fork"
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md"
           },
           {
             "cells": [
               "Belobug AMD fork",
-              "Public repository",
+              "Was public; removed by GitHub on 27 Nov 2026 (Terms of Service violation)",
               "In control of the world",
               "13–22 fps indoors, 6–10 fps in busy streets, RX 7900 XTX",
               "Reported"
             ],
-            "status": "working",
+            "status": "expired",
             "recordKey": "belobug-amd",
             "evidenceLevel": "repo",
             "evidenceRefs": [
               "ev_051"
             ],
             "observedAt": "2026-11-27",
-            "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md"
+            "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-27-belobug-dmca.html"
           },
           {
             "cells": [
@@ -244,7 +271,7 @@
             "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
           }
         ],
-        "lastCheckedAt": "2026-11-27"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -255,6 +282,14 @@
         {
           "title": "25–26 November: first in-game results",
           "body": "A private build loads shaders in the opening prison scene at roughly 5 fps. victory-fork plays past the first boat mission. An observed session, reported by PortWatch, put CGBJ's private build at a speed no public build approaches, with sound."
+        },
+        {
+          "title": "1 December: Take-Two widens the takedown",
+          "body": "Take-Two filed 11 more DMCA notices. GitHub disabled VIctory (Marvisak/VIctory), VIctory-NVIDIA, the fxceless victory-fork and their fork networks — about 7,900 repositories. The victory-fork row keeps its last confirmed state, marked as no longer checkable. XCL and CGBJ are not affected by these notices."
+        },
+        {
+          "title": "11 December: the notice reaches Cloudflare",
+          "body": "Take-Two sent Cloudflare a DMCA notice naming LarpCity's self-hosted GTA 6 port repository, reported by the project's owner. The notice has not been seen directly, so the claim stays Reported, not Verified."
         }
       ]
     },
@@ -311,7 +346,7 @@
       "body": "Named stages beat progress bars. Grouped by the furthest point each effort has confirmed, the field looks like this.\n\nSo the GTA 6 PC port tracker groups projects by the furthest point each has confirmed instead of showing percentages.",
       "items": [
         {
-          "body": "This group is defined by scripted missions running past the prologue, which victory-fork is the public leader of. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim.",
+          "body": "This group is defined by scripted missions running past the prologue; the retired victory-fork led it publicly until GitHub disabled its repository on 1 December 2026. A retired project, ZETTROX, reached the stage before its repository disappeared; its rung is kept on the board as history, not as a live claim.",
           "title": "At the menus and cutscenes"
         },
         {
@@ -376,7 +411,7 @@
         "@type": "WebSite",
         "name": "GTA 6 Port Radar",
         "url": "https://site.example/",
-        "dateModified": "2026-11-27"
+        "dateModified": "2026-12-22"
       },
       {
         "@type": "SoftwareApplication",
