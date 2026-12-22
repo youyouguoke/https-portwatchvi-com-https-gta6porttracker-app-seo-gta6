@@ -179,6 +179,189 @@
       ]
     },
     {
+      "code": "ja",
+      "label": "日本語",
+      "ogLocale": "ja_JP",
+      "footerNote": "独立系トラッキングサイト。Rockstar Games および Take-Two Interactive とは無関係です。進捗を追跡するのみで、ダウンロードの提供は行いません。",
+      "footerGroups": [
+        {
+          "title": "トラッキング",
+          "links": [
+            {
+              "label": "今日のボード",
+              "href": "/"
+            },
+            {
+              "label": "プロジェクト",
+              "href": "/projects/"
+            },
+            {
+              "label": "自分のPCで動く？",
+              "href": "/can-i-run-it/"
+            },
+            {
+              "label": "PC版発売日",
+              "href": "/pc-release-date/"
+            }
+          ]
+        },
+        {
+          "title": "信頼",
+          "links": [
+            {
+              "label": "検証方法",
+              "href": "/methodology/"
+            },
+            {
+              "label": "更新履歴",
+              "href": "/changelog/"
+            },
+            {
+              "label": "このサイトについて",
+              "href": "/about/"
+            },
+            {
+              "label": "GTA 6 PC移植版は安全？",
+              "href": "/is-it-safe/"
+            }
+          ]
+        },
+        {
+          "title": "法律",
+          "links": [
+            {
+              "label": "お問い合わせ",
+              "href": "/contact/"
+            },
+            {
+              "label": "hello@gta6portradar.app",
+              "href": "mailto:hello@gta6portradar.app"
+            },
+            {
+              "label": "プライバシーポリシー",
+              "href": "/privacy/"
+            },
+            {
+              "label": "利用規約",
+              "href": "/terms/"
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "path": "/",
+          "contentKey": "ja-home",
+          "navLabel": "ホーム",
+          "title": "GTA 6 PC移植版の現状：何が本物で、何が煙幕か",
+          "description": "GTA 6 PC移植版を独立追跡：各プロジェクト、証拠、検証済みFPS、確認日。ダウンロードの提供はありません。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "0e989998f816c86d"
+        },
+        {
+          "path": "/projects/",
+          "contentKey": "ja-projects",
+          "navLabel": "プロジェクト",
+          "title": "GTA 6 PC移植プロジェクト：状態と証拠",
+          "description": "公開されているすべてのGTA 6 PC移植プロジェクト——現在の状態、証拠レベル、直近の検証内容、削除歴。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "a471bb9415bcba3f"
+        },
+        {
+          "path": "/methodology/",
+          "contentKey": "ja-methodology",
+          "navLabel": "検証方法",
+          "title": "検証方法：GTA 6移植の進捗をどう確認するか",
+          "description": "GTA 6 Port Radarが証拠を評価し、FPSを検証し、ソースを再確認し、誤りを修正する方法。証拠の限界は見出しより重要です。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "e102796d8c4122ea"
+        },
+        {
+          "path": "/is-it-safe/",
+          "contentKey": "ja-is-it-safe",
+          "navLabel": "安全？",
+          "title": "GTA 6 PC移植版は安全？証拠が示す事実",
+          "description": "GTA 6 PC移植版のダウンロードにリスクはある？ファイル、詐欺、法的リスクに関する証拠と確認日付き。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "0071fe2b31c15872"
+        },
+        {
+          "path": "/can-i-run-it/",
+          "contentKey": "ja-can-i-run-it",
+          "navLabel": "動作確認",
+          "title": "自分のPCでGTA 6移植版は動く？ベンチマークの解説",
+          "description": "自分のPCでGTA 6移植版は動く？GPU別の検証済みベンチマーク、その意味、まだ分からないこと。でっち上げの推奨スペックはありません。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "8e1ec514e2ff680e"
+        },
+        {
+          "path": "/pc-release-date/",
+          "contentKey": "ja-pc-release-date",
+          "navLabel": "PC発売日",
+          "title": "GTA 6はいつPCに登場？2026-11-27時点の公式状況",
+          "description": "GTA 6のPC版はいつ？RockstarとTake-Twoの公式見解、11月10日のリーク、そして依然として確定日がない理由。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "241071ea481b8252"
+        },
+        {
+          "path": "/changelog/",
+          "contentKey": "ja-changelog",
+          "navLabel": "更新履歴",
+          "title": "更新履歴：ボードのすべての変更",
+          "description": "GTA 6 PC移植ボードの全変更を新しい順に：新たな結論、削除された行、訂正、ソース。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "2fdb7e90046ad1d8"
+        },
+        {
+          "path": "/about/",
+          "contentKey": "ja-about",
+          "navLabel": "このサイトについて",
+          "title": "GTA 6 Port Radarについて：運営者と仕組み",
+          "description": "GTA 6 Port Radarの運営者、ボードの仕組み、そして本サイトがRockstarやTake-Twoから独立している理由。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "14d6ebfd85cd92c4"
+        },
+        {
+          "path": "/contact/",
+          "contentKey": "ja-contact",
+          "navLabel": "お問い合わせ",
+          "title": "お問い合わせ：訂正、リンク切れ、メディア取材",
+          "description": "古い行、切れたソース、欠けているプロジェクトを見つけたらご連絡ください。訂正を優先して対応します。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "a2797da111cb0b5b"
+        },
+        {
+          "path": "/privacy/",
+          "contentKey": "ja-privacy",
+          "navLabel": "プライバシーポリシー",
+          "title": "プライバシーポリシー",
+          "description": "GTA 6 Port Radarが保存するデータ：自発的に送信されたお問い合わせメッセージのみ、最長90日、トラッカーもCookieもなし。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "13ce0996e8e9671e"
+        },
+        {
+          "path": "/terms/",
+          "contentKey": "ja-terms",
+          "navLabel": "利用規約",
+          "title": "利用規約",
+          "description": "GTA 6 Port Radarの利用規則：独立系トラッキングサイト、ダウンロードは提供せず、RockstarとTake-Twoとは無関係。",
+          "lastModified": "2026-12-01",
+          "index": true,
+          "sourceHash": "57f57361a289da7a"
+        }
+      ]
+    },
+    {
       "code": "de",
       "label": "Deutsch",
       "ogLocale": "de_DE",

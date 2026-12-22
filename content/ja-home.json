@@ -1,0 +1,362 @@
+{
+  "title": "GTA 6 PC Port Tracker — Port Radar",
+  "description": "GTA 6はPCで遊べる？GTA 6 Port Radarは非公式のGTA 6 PC移植プロジェクトをすべて追跡し、フレームレート、証拠レベル、情報源を毎日確認します。",
+  "h1": "GTA 6 PC移植トラッカー",
+  "unofficial": "非公式ファン制作の追跡サイト——Rockstar Games および Take-Two とは提携・承認関係にありません。",
+  "heroText": "GTA 6にPC版はありません。Rockstar Gamesは2026年11月19日、PS5とXbox Series X|S向けにのみ発売し、PC版の計画は今日まで未発表です。以下のボードは、各プロジェクトが確認された最遠の進捗、フレームレート、動作ハードウェアを一覧にしたものです。各行には証拠レベルと日付が付き、どの主張も自分の目で確かめられます。",
+  "ctas": [
+    {
+      "label": "今日のボードを見る",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "訂正を報告",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "GTA 6は今、PCで遊べる？",
+      "body": "いいえ。現時点で、遊べる速度でこのゲームを動かせているものは何もありません。最も進んでいるプロジェクトはオープンワールドに入れるものの、フレームレートはプロジェクトや設定により3〜25fpsと幅があり、最強のビルドは非公開で検証不能です。ボード上の数字にはすべて日付が付いているため、数週間後に読んでいる場合はまず日付を確認してから順位を信じてください。",
+      "items": [
+        {
+          "title": "コミュニティが実際に作り上げたもの",
+          "body": "約10のプロジェクトが、ゲームのコンソール版ビルドをPCで動かす競争を続けています。現在、公開ビルドで最も進んでいるものは遊べる速度には程遠い状態でオープンワールドに入れます——混雑したシーンでは一桁fps、レイトレーシングを無効にすれば25前後。最強と報じられている結果は非公開ビルドで、音付きでプロローグを約25fpsで実行できるとされますが、現在のところサードパーティが一度観察したセッションでしか確認されていません。"
+        }
+      ],
+      "table": {
+        "caption": "今日のひとこと回答",
+        "columns": [
+          "質問",
+          "2026年11月27日時点の回答"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "公式のGTA 6 PC移植版はある？",
+              "ない。2026年11月19日以降はコンソール限定。"
+            ],
+            "status": "working",
+            "recordKey": "answer-official",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://www.rockstargames.com/newswire/article/39akk424a9oo53"
+          },
+          {
+            "cells": [
+              "動作するコミュニティビルドはある？",
+              "オープンワールドに入れる。プロジェクトにより3〜25fps。遊べる速度ではない。"
+            ],
+            "status": "working",
+            "recordKey": "answer-community",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://github.com/fxceless/victory-fork"
+          },
+          {
+            "cells": [
+              "11月24日に何があった？",
+              "Take-TwoがDMCA削除通知を提出し、LeonidaプロジェクトとGitHub上の3,007のリポジトリが無効化された。"
+            ],
+            "status": "expired",
+            "recordKey": "answer-dmca",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_060"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "status-board",
+      "title": "今日のGTA 6 PC移植プロジェクトすべて",
+      "body": "この表がボードそのものです。各行は、あるビルドが確認された最遠の進捗、報告されたフレームレートとハードウェア、最後に観察された日付を示します。行間のフレームレートは直接比較できません。マシンもシーンも異なるからです——だからこそハードウェアと数字を並べて示しています。行に誤りや古さを見つけた、あるいは欠けているプロジェクトがあったら？[訂正を報告](/contact/)してください。当日確認します。検証済みの数字にはすべてソースが付きます。[Take-TwoのDMCA通知](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md)はGitHub自身のログに公開保存されています。",
+      "items": [
+        {
+          "title": "この行がカバーする範囲",
+          "body": "ここに載るのは、訪問者が実際に確認できるプロジェクトです。PortWatchのスナップショットは非公開ビルド、ウォッチリスト項目、停止した試みを含めて16プロジェクトを数えています（[gta6port.app](https://gta6port.app/)、2026年11月27日読取）。上の行は公開ステータスを持ち、読む価値のあるプロジェクトです。"
+        }
+      ],
+      "table": {
+        "caption": "GTA 6 PC移植プロジェクト：2026年11月27日確認済みの状態",
+        "columns": [
+          "プロジェクト",
+          "コードネーム",
+          "確認済み最遠進捗",
+          "フレームレートとハードウェア",
+          "証拠レベル"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Belobug build",
+              "非公開ビルド、公開AMDリポジトリ",
+              "本物に近い外観のオープンワールドでミッションを実行",
+              "約3fps（PortWatch録画）、プロジェクトREADMEは5〜7fps、11月25日",
+              "報告あり"
+            ],
+            "status": "working",
+            "recordKey": "belobug-build",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md",
+            "evidenceLevel": "author"
+          },
+          {
+            "cells": [
+              "CGBJ",
+              "非公開コード",
+              "作者自身の評価でストーリー進捗80%",
+              "約25fps、PortWatchが観察セッションで検証",
+              "検証済み"
+            ],
+            "status": "working",
+            "recordKey": "cgbj",
+            "evidenceRefs": [
+              "ev_056"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-24-cgbj-in-game",
+            "evidenceLevel": "author"
+          },
+          {
+            "cells": [
+              "AvatarManz (VIctory 7900XTX)",
+              "公開リポジトリ",
+              "操作可能なワールド",
+              "レイトレーシング有効9〜10fps、無効16〜25fps、RX 7900 XTX",
+              "報告あり"
+            ],
+            "status": "working",
+            "recordKey": "avatarmanz",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://github.com/avatarmanz/VIctory-7900XTX",
+            "evidenceLevel": "repo"
+          },
+          {
+            "cells": [
+              "victory-fork",
+              "公開リポジトリ",
+              "最初のボートミッションをクリア",
+              "7.5〜8.5fps、i7-14700KF + RTX 4070、11月26日README",
+              "報告あり"
+            ],
+            "status": "working",
+            "recordKey": "victory-fork",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://github.com/fxceless/victory-fork",
+            "evidenceLevel": "repo"
+          },
+          {
+            "cells": [
+              "Belobug AMD fork",
+              "公開リポジトリ",
+              "屋内13〜22fps",
+              "混雑した街路6〜10fps",
+              "報告あり"
+            ],
+            "status": "working",
+            "recordKey": "belobug-amd",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://git.simplysafe.cc/Belobug/VIctory-Belobug-AMD/src/commit/4f62c2a5e27e7beebf3e8d68f77898e43dc7b77c/README.md",
+            "evidenceLevel": "repo"
+          },
+          {
+            "cells": [
+              "XCL",
+              "オープンソース互換レイヤー",
+              "ワールド描画に成功、Xbox Seriesモード",
+              "ワールド内約5fps、RTX 5090 NVIDIAブランチ",
+              "報告あり"
+            ],
+            "status": "working",
+            "recordKey": "xcl",
+            "evidenceRefs": [
+              "ev_051",
+              "ev_052"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://github.com/xcl-dev/xcl",
+            "evidenceLevel": "repo"
+          },
+          {
+            "cells": [
+              "ZETTROX",
+              "かつてオープンソース",
+              "レベル5（操作）に到達",
+              "リポジトリは現状利用不能。状態はサードパーティのアーカイブにのみ基づく",
+              "未確認"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "zettrox",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_052"
+            ],
+            "observedAt": "2026-11-27",
+            "sourceUrl": "https://portwatch-vi.xyz/news/2026-11-25-zettrox-no-crashes.html",
+            "evidenceLevel": "rumor"
+          },
+          {
+            "cells": [
+              "Leonida (original)",
+              "かつてオープンソース",
+              "DMCA削除により無効化",
+              "GitHubはLeonidaを含む3,007リポジトリへの通知を処理",
+              "検証済み"
+            ],
+            "status": "expired",
+            "recordKey": "leonida",
+            "evidenceRefs": [
+              "ev_050",
+              "ev_060"
+            ],
+            "observedAt": "2026-11-26",
+            "sourceUrl": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md",
+            "evidenceLevel": "official"
+          }
+        ],
+        "lastCheckedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "この競争はどう始まったか",
+      "body": "ボードはゲームと同じくらい新しい。今日の構図を作った、出典のある出来事は以下のとおりです。どれも公開ソースにたどれます。",
+      "steps": [
+        {
+          "title": "11月25〜26日：最初のゲーム内結果",
+          "body": "ある非公開ビルドが冒頭の刑務所シーンでシェーダーをロードし、フレームレートは約5fps。victory-forkは最初のボートミッションをクリアしました。PortWatchが報告した観察セッションでは、CGBJの非公開ビルドが公開ビルドのどれも届かない速度に達し、音も出ていました。"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "移植作業には実際何が含まれるか",
+      "body": "GTA 6のPC移植は一発の突破ではありません。構成要素ごとに進捗はバラバラで、ビルドは世界を早い段階で描画できていても、実際に遊べるには程遠いことがあります。以下がその構成要素です。",
+      "items": [
+        {
+          "title": "システムコール",
+          "body": "ゲームはXboxのシステムサービス——ファイル、セーブ、入力、オーディオ——を期待します。PC移植では、ゲームがまだコンソール上で動いていると信じ込むのに十分な部分を再実装します。欠けた呼び出しは特定の場所でクラッシュを起こし、各マイルストーンの名前もそこから来ています。"
+        },
+        {
+          "title": "グラフィックスAPI",
+          "body": "Xboxは独自版のDirect3D 12を使います。移植プロジェクトはそれをPCのDirect3D 12またはVulkanにマッピングします。マッピングの誤りはまず画面の乱れや黒画面として現れ、その後になって初めてフレームレート低下として現れます。"
+        },
+        {
+          "title": "非公開ビルドの進み方が違う理由",
+          "body": "最強と報じられるビルドは非公開で、その数字は公開リポジトリのように検証できません。証拠レベルを付けて掲載しつつ、独立したセッションではまだ一度も確認されていないことを明記します。このボードでは、検証できない主張が「検証済み」に格上げされることは決してありません。"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "title": "このボードの仕組みと運営者",
+      "body": "GTA 6 Port Radarは所有者が独立して運営するサイトです。存在理由はひとつだけ：その日、GTA 6 PC移植プロジェクトが実際どの位置にいるかを伝え、各行を読者自身が検証できるようにすること。ボードは毎日、プロジェクトのREADME、公開配信、コミュニティ報告に対して人手で確認され、各行には確認日が残るため、古い主張がどれだけ古いか一目で分かります。当サイトがあなたのデータを扱う方法は[プライバシーポリシー](/privacy/)の概要を、ボードの利用方法は[利用規約](/terms/)をご覧ください。",
+      "items": [
+        {
+          "title": "エミュレーターでもクラックでもない",
+          "body": "ボード上のプロジェクトは、Xbox版のコードを再コンパイルまたはトランスレートしてWindowsで動くようにします。再コンパイルはゲームのマシン語をPCプロセッサ向けに書き換え、互換レイヤーはゲームが期待するシステムコールを再実装し、シェーダートランスレーションは26,503個のGPUプログラムをAMD RDNA2コードからPC GPUが受け付けられる形式に変換します。これらはエンジニアリングの取り組みであって海賊版ツールではなく、当サイトはいかなるゲームファイルへのリンクも行いません。"
+        }
+      ],
+      "steps": [
+        {
+          "title": "行は古くなり、引退する",
+          "body": "リポジトリが消えてもボードから消えるわけではありません。最後に確認された状態が残され、何が分からなくなったかが明記されるため、数字がいつ新鮮でなくなったかが分かります。"
+        }
+      ]
+    },
+    {
+      "id": "standings",
+      "title": "各プロジェクトは実際どこまで来たか",
+      "body": "名前の付いた段階は進捗バーに勝ります。各取り組みの確認済み最遠進捗でグループ化すると、全体像は次のとおりです。",
+      "items": [
+        {
+          "body": "このグループの定義は、スクリプト化されたミッションがプロローグを通過したことで、公開ではvictory-forkが先行しています。引退したプロジェクトZETTROXもリポジトリ消失前にこの段階に達していました。その進捗は現在有効な主張としてではなく、歴史としてボードに残っています。",
+          "title": "メニューとカットシーンの段階"
+        },
+        {
+          "body": "CGBJの非公開ビルドは観察セッションで約25fpsと報告されており、ボードで報告された最も深い主張です。コードが閉じているため訪問者はそのセッションを再現できず、この行のラベルは証拠が支える最高レベルにとどまり、それ以上にはなりません。",
+          "title": "非公開で検証不能"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "自分のPCでこれらのビルドのどれかは動く？",
+      "answer": "実質的に意味はありません。現時点の公開最良結果はRTX 4070やRX 7900 XTXなどのハイエンドGPUでの二桁fps——レイトレーシング無効で最大約25fps——で、すべてのビルドはゲームのコンソール版コードに基づくため、法的リスクは自分で判断する必要があります。今日、試す価値のある設定は何もありません。検証済みの行が一般ハードウェアで30fpsを超えたら、またこのボードを見に来てください。"
+    },
+    {
+      "question": "このトラッカーは他のボードと何が違う？",
+      "answer": "具体的に3つの違い：各ステータスに証拠レベルが明示され、推測が不要。ソースが消えた行は跡形もなく消えるのではなく、歴史としてボードに残る。各行には根拠となる公開ソースへの直リンクが付き、どんな主張もワンクリックで検証できる。他のボードはプロジェクト数を誇りますが、当サイトはあなたが検証できるものだけを示します。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "GTA 6 Port Radar",
+        "url": "https://site.example/",
+        "dateModified": "2026-11-27"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "GTA 6 Port Radar",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "自分のPCでこれらのビルドのどれかは動く？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "実質的に意味はありません。現時点の公開最良結果はRTX 4070やRX 7900 XTXなどのハイエンドGPUでの二桁fps——レイトレーシング無効で最大約25fps——で、すべてのビルドはゲームのコンソール版コードに基づくため、法的リスクは自分で判断する必要があります。今日、試す価値のある設定は何もありません。検証済みの行が一般ハードウェアで30fpsを超えたら、またこのボードを見に来てください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "このトラッカーは他のボードと何が違う？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "具体的に3つの違い：各ステータスに証拠レベルが明示され、推測が不要。ソースが消えた行は跡形もなく消えるのではなく、歴史としてボードに残る。各行には根拠となる公開ソースへの直リンクが付き、どんな主張もワンクリックで検証できる。他のボードはプロジェクト数を誇りますが、当サイトはあなたが検証できるものだけを示します。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

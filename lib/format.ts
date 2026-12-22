@@ -18,6 +18,7 @@ function dayFormat(locale: string): Intl.DateTimeFormat {
 export function localeTag(path: string): string {
   if (/^\/zh(?:\/|$)/.test(path)) return "zh-CN";
   if (/^\/de(?:\/|$)/.test(path)) return "de-DE";
+  if (/^\/ja(?:\/|$)/.test(path)) return "ja-JP";
   return "en-GB";
 }
 
