@@ -42,7 +42,7 @@ export default function ComparePage({ route, content, config, locale }: NativeRo
                 ))}
               </Section>
             ) : (
-              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`}>
+              <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`} className="section">
                 <h2 id={`${section.id}-h`}>{section.title}</h2>
                 {section.body.split(/\n\n+/).map((para, i) => (
                   <p key={i}>{renderCopy(para)}</p>

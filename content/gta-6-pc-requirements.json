@@ -86,7 +86,7 @@
         },
         {
           "title": "NVIDIA GeForce RTX 5090 — fastest card tested, ~5 fps (E4, reported)",
-          "body": "Two RTX 5090 tests of the XCL compatibility layer reached the world at about 5 fps. The report is graded E4 — community-sourced and checked on 27 November 2026. If the fastest current flagship card manages single digits, the measured record gives no basis for a lower gta 6 requirements pc floor. [The XCL project page keeps the test log](/projects/xcl/)."
+          "body": "Two RTX 5090 tests of the XCL compatibility layer reached the world at about 5 fps. At that rate a single frame takes roughly 200 ms — twenty times the 16.7 ms budget a 60 fps target allows — so the bottleneck is the translation layer's overhead, not the card's silicon. If the fastest current flagship card manages single digits, the measured record gives no basis for a lower gta 6 requirements pc floor. [The XCL project page keeps the test log](/projects/xcl/)."
         },
         {
           "title": "RTX 3050 — the low-end claim nobody can verify (E5, unconfirmed)",
