@@ -24,7 +24,7 @@
     {
       "id": "evidence",
       "title": "Evidence levels: how far each row can be trusted",
-      "body": "Every row carries one of five evidence levels, and the level applies to the furthest point claimed, not to the project in general.\n\n**E1, primary evidence** is the author's own build, repository or statement, checked directly. **E2, independent test** is a frame rate or a result measured by someone other than the author. **E3, author-reported** is a claim the author published that no independent test has reproduced. **E4, community report** is a screenshot, a video or a post by a third party without a reproducible setup. **E5, unconfirmed** is a claim with no linkable source yet.\n\nA row's level can go down as well as up: when a source disappears or a claim is walked back, the row keeps its history and its level drops."
+      "body": "Every row carries one of five evidence levels, and the level applies to the furthest point claimed, not to the project in general.\n\n**E1, primary evidence** is the author's own build, repository or statement, checked directly.\n\n**E2, independent test** is a frame rate or a result measured by someone other than the author.\n\n**E3, author-reported** is a claim the author published that no independent test has reproduced.\n\n**E4, community report** is a screenshot, a video or a post by a third party without a reproducible setup.\n\n**E5, unconfirmed** is a claim with no linkable source yet.\n\nA row's level can go down as well as up: when a source disappears or a claim is walked back, the row keeps its history and its level drops."
     },
     {
       "id": "frame-rate",
