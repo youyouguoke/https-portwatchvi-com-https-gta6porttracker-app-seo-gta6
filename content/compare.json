@@ -29,7 +29,7 @@
     {
       "id": "frame-rate",
       "title": "Frame rates only count next to the test scene and the machine",
-      "body": "No two projects share a test scene, a machine, a resolution and a settings preset, so the FPS cells on this page are not comparable across columns and are never sorted as a leaderboard.\n\nRead each figure with its own conditions: the scene (prologue, open world, a specific mission), the machine (CPU and graphics card), the resolution and the settings (ray tracing on or off), and whether the number was measured or reported. The [GPU database](/gpu-database/) lists every frame rate this site measured by graphics card, with its scene and resolution, and [can I run it](/can-i-run-it/) explains what those tests mean for your own machine."
+      "body": "No two projects share a test scene, a machine, a resolution and a settings preset, so the FPS cells on this page are not comparable across columns and are never sorted as a leaderboard.\n\nRead each figure with its own conditions: the scene (prologue, open world, a specific mission), the machine (CPU and graphics card), the resolution and the settings (ray tracing on or off), and whether the number was measured or reported. The [GPU database](/gpu-database/) lists every frame rate this site measured by graphics card, with its scene and resolution, and [can I run it](/can-i-run-it/) explains what those tests mean for your own machine. For the settings and fixes that move those numbers, see [how to improve frame rates and fix stutter](/performance/)."
     },
     {
       "id": "repository-status",
