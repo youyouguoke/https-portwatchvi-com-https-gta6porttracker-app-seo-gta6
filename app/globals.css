@@ -830,6 +830,11 @@ footer p, figure figcaption, .steps p { max-width: min(72ch, 620px); }
    container (~37px at 1440, measured against the edge every other block shares).
    Pin the section's container to that shared page edge instead. */
 .page-root .ss-section.ss-lines > .ss-container { grid-column: full; }
+/* One section rhythm across the site: the site's sections space themselves with a
+   .section margin (var(--space-section)) and carry no internal padding. Kit
+   sections placed inside the site's own .page-root follow that same rhythm, so
+   every page measures the same room above its section content. */
+.page-root .ss-section { margin-top: var(--space-section); padding-block: 0; }
 .page-root p, .page-root li, .page-root td, .page-root dd { overflow-wrap: anywhere; }
 .directory-block > p { max-width: min(72ch, 620px); }
 
