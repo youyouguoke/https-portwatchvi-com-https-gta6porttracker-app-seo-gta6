@@ -56,7 +56,7 @@
     {
       "id": "by-graphics-card",
       "title": "By graphics card: RTX 4070, RX 7900 XTX and RTX 5090",
-      "body": "These are the cards the tracked projects have published frame rates for. Use the card filter to see the rows measured on yours, or switch on Compare to set two rows side by side — the table carries the board's frame-rate, hardware and evidence-level columns exactly as the live board does.\n\nThe card tables below answer the question can my PC run GTA 6 the only way that means anything: a dated frame rate on named hardware.",
+      "body": "These are the cards the tracked projects have published frame rates for. Use the card filter to see the rows measured on yours, or switch on Compare to set two rows side by side — the table carries the board's frame-rate, hardware and evidence-level columns exactly as the live board does.\n\nThe card tables below answer the question can my PC run GTA 6 the only way that means anything: a dated frame rate on named hardware. If your card is among those tested and a build still runs poorly on it, see [how to improve frame rates and fix stutter](/performance/).",
       "items": [
         {
           "title": "NVIDIA GeForce RTX 4070",

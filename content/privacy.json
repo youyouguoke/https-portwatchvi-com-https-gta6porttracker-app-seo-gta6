@@ -29,6 +29,11 @@
       "id": "non-affiliation",
       "title": "Non-Affiliation",
       "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "read-also",
+      "title": "Read also",
+      "body": "For the rules that govern use of this site, [read our terms of use](/terms/)."
     }
   ],
   "schema": {
