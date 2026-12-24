@@ -86,6 +86,11 @@ export default function ChangelogPage({ route, content, config }: NativeRoutePro
               </a>
             </p>
             <p className="legal-back">
+              <a className="quiet-link" href="/gta-6-pc-steam/">
+                Is GTA 6 on Steam yet? Steam page status
+              </a>
+            </p>
+            <p className="legal-back">
               <a className="quiet-link" href="/about/">
                 {t.aboutLink}
               </a>

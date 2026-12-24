@@ -95,6 +95,11 @@ export default function CanIRunItPage({ route, content, config }: NativeRoutePro
                 {t.performanceGuideLink}
               </a>
             </p>
+            <p className="legal-back">
+              <a className="quiet-link" href="/gta-6-pc-steam/">
+                Is GTA 6 on Steam yet? Steam page status
+              </a>
+            </p>
           </article>
         </div>
       </main>

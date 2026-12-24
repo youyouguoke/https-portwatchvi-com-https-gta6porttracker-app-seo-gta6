@@ -16,6 +16,7 @@ import IsRunningAPortLegalPage from "./IsRunningAPortLegalPage.tsx";
 import PatchNotesPage from "./PatchNotesPage.tsx";
 import GameAwardsPage from "./GameAwardsPage.tsx";
 import PcReleaseDatePage from "./PcReleaseDatePage.tsx";
+import GtaSteamPage from "./GtaSteamPage.tsx";
 import CanIRunItPage from "./CanIRunItPage.tsx";
 import PerformancePage from "./PerformancePage.tsx";
 import ChangelogPage from "./ChangelogPage.tsx";
@@ -51,6 +52,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/is-running-a-gta-6-port-illegal/": IsRunningAPortLegalPage,
   "/gta-6-patch-notes/": PatchNotesPage,
   "/gta-vi-game-awards/": GameAwardsPage,
+  "/gta-6-pc-steam/": GtaSteamPage,
   "/pc-release-date/": PcReleaseDatePage,
   "/can-i-run-it/": CanIRunItPage,
   "/performance/": PerformancePage,
