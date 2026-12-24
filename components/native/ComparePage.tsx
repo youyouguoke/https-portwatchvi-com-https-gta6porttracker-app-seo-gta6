@@ -78,6 +78,14 @@ export default function ComparePage({ route, content, config, locale }: NativeRo
 
 const evidenceLevels = (Object.keys(EVIDENCE_LABELS) as Array<keyof typeof EVIDENCE_LABELS>).map((level) => ({ level, label: EVIDENCE_LABELS[level] }));
 
+const EVIDENCE_LEVEL_NOTES: Record<string, string> = {
+  E1: "The author's own build, repository or statement, checked directly.",
+  E2: "A frame rate or result measured by someone other than the author.",
+  E3: "A claim the author published that no independent test has reproduced.",
+  E4: "A screenshot, video or post by a third party without a reproducible setup.",
+  E5: "A claim with no linkable source yet.",
+};
+
 const sampleBench = benchmarksWithContext.find((bench) => bench.gpu_id) ?? null;
 const sampleBenchGpu = sampleBench?.gpu_id ? gpuById.get(sampleBench.gpu_id) : undefined;
 
@@ -93,7 +101,7 @@ const SECTION_ASIDES: Record<string, React.ReactNode> = {
   evidence: (
     <dl className="ss-points">
       {evidenceLevels.map(({ level, label }) => (
-        <li key={level}><div><span className="ss-point-title">{level} · {label}</span></div></li>
+        <li key={level}><div><span className="ss-point-title">{level} · {label}</span><p>{EVIDENCE_LEVEL_NOTES[level]}</p></div></li>
       ))}
     </dl>
   ),
