@@ -1309,6 +1309,17 @@
       "navLabel": "PC Requirements",
       "lastModified": "2026-12-13",
       "canonical": "/gta-6-pc-requirements/"
+    },
+    {
+      "path": "/gta-6-pc-steam/",
+      "contentKey": "gta-6-pc-steam",
+      "role": "guide",
+      "title": "Is GTA 6 on Steam Yet? PC Steam Page Status | Port Radar",
+      "description": "Is GTA 6 on Steam yet? Check the current Steam page status for GTA 6 on PC, what a real listing requires, and how Port Radar verifies it the day it appears.",
+      "index": true,
+      "navLabel": "Steam status",
+      "lastModified": "2026-12-24",
+      "canonical": "/gta-6-pc-steam/"
     }
   ],
   "nav": [
@@ -1339,6 +1350,10 @@
     {
       "label": "PC release date",
       "href": "/pc-release-date/"
+    },
+    {
+      "label": "Steam status",
+      "href": "/gta-6-pc-steam/"
     },
     {
       "label": "Changelog",
@@ -2252,6 +2267,10 @@
         {
           "label": "When is GTA 6 coming to PC?",
           "href": "/pc-release-date/"
+        },
+        {
+          "label": "Is GTA 6 on Steam yet?",
+          "href": "/gta-6-pc-steam/"
         },
         {
           "label": "GTA 6 PC port performance guide",

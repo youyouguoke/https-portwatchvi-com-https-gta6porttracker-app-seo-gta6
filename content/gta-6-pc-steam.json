@@ -1,0 +1,79 @@
+{
+  "title": "Is GTA 6 on Steam Yet? PC Steam Page Status | Port Radar",
+  "description": "Is GTA 6 on Steam yet? Check the current Steam page status for GTA 6 on PC, what a real listing requires, and how Port Radar verifies it the day it appears.",
+  "h1": "Is GTA 6 on Steam yet?",
+  "heroText": "Short answer: no. As of our latest daily check, GTA 6 has no Steam page and no PC store listing of any kind — the only verified platform information is Rockstar's console release. Nothing official points to a PC version, so there is nothing to wishlist, nothing to pre-order and nothing to wait for on Steam. The dated verdict lives on the [PC release date page](/pc-release-date/), and every check that keeps it current is logged in the [changelog](/changelog/). This page explains what will change the answer, how to tell a real listing from a fake one, and what is worth doing in the meantime.",
+  "ctas": [
+    {
+      "label": "See the current PC status",
+      "href": "/pc-release-date/",
+      "primary": true
+    },
+    {
+      "label": "Open the port board",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "current-status",
+      "title": "The current answer, dated",
+      "body": "Every conclusion on GTA 6 Port Radar carries a check date and an evidence grade, and this one is no exception. As of the latest check recorded on the site, no Steam store page for GTA 6 exists, and no listing on any other PC storefront — Rockstar's own store included — has been verified. What does exist is official console-release information from Rockstar itself.\n\nWe deliberately state only what we can source. 'No listing' here means: we checked the places a listing would appear, we found none, and we dated the check. It does not mean a listing cannot appear tomorrow — store pages can go live with little warning — which is exactly why the check repeats daily and every result lands in the [changelog](/changelog/). If the day comes when the answer flips, the flip is logged the same day with a link to the listing itself, not summarized after the fact.\n\nA practical warning follows from this: any page or video presenting a 'GTA 6 Steam page' today is showing you a placeholder, a fan mock-up or a scam. There is nothing to screenshot yet. The next sections cover what the genuine article will look like, so you can recognize it on sight."
+    },
+    {
+      "id": "where-it-will-appear",
+      "title": "Where official PC information will surface first",
+      "body": "When Rockstar commits to PC, the news will not leak out sideways — it will appear in a small number of specific places, in a fairly predictable order. Knowing those places turns a rumor you have to chase into a fact you can wait for.\n\nThe first place to change is a store listing. A Steam page for GTA 6 would carry Rockstar Games as publisher, Rockstar Studios (or the named studio) as developer, store assets produced to Steam's own specifications, and a release date field — even if that field initially says 'coming soon'. The moment that page resolves under Valve's own store URL, the platform question is answered by the strongest evidence there is: Valve's storefront itself.\n\nAlongside or just before that, Rockstar's own channels would move: the official site's platform information, the Rockstar Games Launcher, and Rockstar's own announcements. These matter even when a store page has not appeared yet, because a first-party statement is dated, linkable and unambiguous — the same kind of evidence the site grades at the top of its scale. Together, the two cover the question: Rockstar saying it, and a store selling it. Until one of those moves, everything else is inference.",
+      "items": [
+        {
+          "title": "What a store page would tell us",
+          "body": "A real listing answers the practical questions at once: which PC platforms, what the stated release window is, and eventually the system requirements published in the listing itself. That is why it is checked daily rather than awaited vaguely."
+        },
+        {
+          "title": "What Rockstar's own channels would tell us",
+          "body": "A first-party announcement answers the question before any store page exists, and unlike store pages, it cannot be faked into existence by a third party. It is the earliest signal, and the one we would log first."
+        }
+      ]
+    },
+    {
+      "id": "spot-a-real-listing",
+      "title": "How to tell a genuine listing from a fake",
+      "body": "Because no real listing exists yet, anything claiming to be one today is worth scrutinizing — and a genuine one is easy to distinguish once you know which fields to read. Steam listings are structured: the same fields exist on every page, filled in by the publisher through Valve's own systems. A fake has to imitate the structure, and imitations slip on exactly these points.\n\nCheck who the listed publisher and developer are. The real page will name Rockstar on both sides, matching Rockstar's other listings. Check the assets: screenshots, capsule art and trailers on a real page are produced to Steam's format specifications, hosted by Valve, and consistent with Rockstar's official media — not stretched console captures with watermarks. Check the release date field: a genuine listing states a date or an explicit window, and it links back to a publisher with a store presence you can open and verify. And check the URL: a real page lives under the store's own domain, reachable from the storefront's own search — not from a link someone sent you.\n\nWorked example: suppose a screenshot circulates showing 'GTA 6 — Available Now' on a store page. The checks take a minute. If the publisher field is blank or misspelled, the screenshots look like upscaled console footage, and the page is only reachable through a shortened link, the verdict is fake — and the fact that no verified listing exists in our daily record settles it independently. Flip it around: the day our daily check finds a page under the store's own domain with Rockstar in the publisher field and the required fields filled, it stops being a claim and becomes the answer."
+    },
+    {
+      "id": "how-we-confirm",
+      "title": "How Port Radar confirms it",
+      "body": "The store-listing question is verified with the same method the site applies to port tracking: human checks on a fixed daily cadence, an evidence grade on every conclusion, and a clickable link to the original source on every claim. Nothing on this page is an automated scrape reported as a verified fact — the site's principle is that automated refresh is never dressed up as human verification.\n\nWhen a listing appears, it is not enough for it to exist; it has to be graded. A page on the store's own domain with Rockstar as the named publisher grades at the top of the evidence scale — official, self-verifying, re-checkable by anyone. A leak, a datamine or a screenshot with no linkable origin grades lower and is reported as a claim, exactly as author self-reports are treated on the port board. The grading, the source link and the date the listing was first observed all go into the entry, so you can trace the conclusion yourself rather than take ours.\n\nThe full mechanics — what each evidence level means and why claims stay claims — are written out publicly on the methodology page linked from the board. The short version for this question: the day the answer changes, the change is logged with the listing itself attached, and it stays traceable afterwards in the site's history and its [changelog](/changelog/)."
+    },
+    {
+      "id": "official-vs-ports",
+      "title": "A Steam listing is not the same as the port projects",
+      "body": "It is worth being precise about the difference, because both topics live on this site and they get conflated constantly. The Steam question, answered here, is about an official Rockstar PC release — a product Rockstar builds, signs and sells. The [port board on the home page](/) tracks something entirely different: unofficial community projects attempting to run the console game on PC, none of them affiliated with Rockstar or Take-Two.\n\nA Steam listing would change the port scene, but it would not be the port scene. It would mean an official build exists to buy, with an accountable publisher behind it — which is also the day every unofficial port loses whatever reason it had to exist. Until then, the two tracks stay separate on purpose: the official record on the [PC release date page](/pc-release-date/), the community projects on the board, and neither allowed to borrow credibility from the other. If a page somewhere presents an unofficial build as 'GTA 6 coming to PC', it is mixing these two things — and mixing them is how fakes get their patina of legitimacy."
+    },
+    {
+      "id": "what-to-do-now",
+      "title": "What to do now if you want GTA 6 on PC",
+      "body": "There are exactly three useful moves, and none of them involves a download or a pre-order — because there is nothing official to download and nothing official to buy.\n\nFirst, keep the official picture current instead of chasing rumors: the [PC release date page](/pc-release-date/) holds the full dated record of official statements, and the daily checks behind it land in the changelog, so a change reaches you as a dated entry with a source rather than as a forwarded screenshot.\n\nSecond, review the current port board for what the community projects actually claim — graded, dated and sourced — if you want to understand the scene rather than participate in it. Knowing what is real there is also the best defense against the fake listings described above.\n\nThird, and most practically if an official PC version is what you are waiting for: check whether your hardware would meet a reasonable expectation of the requirements. Store pages publish system requirements when they go live, but your machine's readiness can be assessed today — [Can I run GTA 6?](/can-i-run-it/) walks through exactly that, from the hardware you have to what the reported demands would mean for it. Do that step now and the day a real listing appears, the only thing left to read on it is the date.",
+      "items": [
+        {
+          "title": "Watch the official PC status",
+          "body": "One dated record, updated with every official statement and every daily check, instead of a rumor you re-verify yourself."
+        },
+        {
+          "title": "Read the port board, with its evidence grades",
+          "body": "The community projects are tracked openly on the home page — what is claimed, what is checkable, and at what evidence level."
+        },
+        {
+          "title": "Check your hardware now",
+          "body": "Requirements arrive with the listing; your PC's situation is knowable today, and knowing it early makes the eventual announcement a decision rather than a scramble."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I wishlist GTA 6 on Steam right now?",
+      "answer": "No — a wishlist needs a store page, and no GTA 6 Steam page has been verified in our daily checks. Any page inviting you to wishlist or pre-order the PC version today is not the official listing described above. The honest position until a real page appears is that there is nothing to wishlist, which is why this page points you to the dated status record instead."
+    }
+  ]
+}
