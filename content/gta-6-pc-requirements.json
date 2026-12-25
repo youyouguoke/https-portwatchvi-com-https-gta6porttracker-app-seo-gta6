@@ -43,7 +43,7 @@
         },
         {
           "title": "What each tier targets",
-          "body": "Because no tier has a sourced specification, no resolution, settings or frame-rate target can be attributed to one. Where a port project documents what its own test run achieved, that record is shown on the project row and in the [GPU database](/gpu-database/) — as that build's measured result, not as a target anyone promised."
+          "body": "Because no tier has a sourced specification, no resolution, settings or frame-rate target can be attributed to one. Where a port project documents what its own test run achieved, that record is shown on the project row and in the [GPU database](/gpu-database/) — as that build's measured result, not as a target anyone promised. The [GTA 6 port performance](/performance/) guide reads those measured frame rates side by side."
         }
       ]
     },

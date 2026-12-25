@@ -3,7 +3,7 @@
   "description": "Is GTA 6 playable on PC yet? GTA 6 Port Radar tracks every unofficial GTA 6 PC port project, with frame rates, evidence levels and sources checked daily.",
   "h1": "GTA 6 PC port tracker",
   "unofficial": "Unofficial fan-made tracker — not affiliated with, sponsored or endorsed by Rockstar Games or Take-Two.",
-  "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself. The GTA 6 PC port tracker below is re-checked by hand, daily.",
+  "heroText": "GTA 6 has no PC version. Rockstar Games released it on 19 November 2026 for PS5 and Xbox Series X|S only, and no PC release has been announced. The board below names each effort's furthest confirmed point, its frame rate and the hardware it ran on. Every row carries an evidence level and a date, so you can check the claim yourself. The GTA 6 PC port tracker below is re-checked by hand, daily. For what these frame rates mean and which settings move them, see the [GTA 6 port performance](/performance/) guide.",
   "ctas": [
     {
       "label": "Check today's board",
