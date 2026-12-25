@@ -156,6 +156,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                   )}
                   <a className="quiet-link" href="/can-i-run-it/">can i run a gta 6 port</a>
                   <a className="quiet-link" href="/performance/">{t.performanceGuideLink}</a>
+                  <a className="quiet-link" href="/gta-6-pc-steam/">is gta 6 on steam yet</a>
                 </div>
               </div>
               <div className="answer-aside">
