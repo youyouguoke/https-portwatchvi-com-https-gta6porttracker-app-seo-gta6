@@ -85,6 +85,11 @@ export default function PerformancePage({ route, content, config }: NativeRouteP
               </a>
             </p>
             <p className="legal-back">
+              <a className="quiet-link" href="/gta-6-pc-steam/">
+                gta 6 on steam
+              </a>
+            </p>
+            <p className="legal-back">
               <a className="quiet-link" href="/methodology/">
                 {t.methodologyLink}
               </a>
