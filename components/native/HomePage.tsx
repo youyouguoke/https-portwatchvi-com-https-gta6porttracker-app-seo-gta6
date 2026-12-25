@@ -139,7 +139,7 @@ export default function HomePage({ route, content, config, locale }: NativeRoute
                   </div>
                 ) : null}
                 {content.unofficial ? <p className="unofficial-note">{content.unofficial}</p> : null}
-                <p className="lede clampable" id="answer-lede">{content.heroText}</p>
+                <p className="lede clampable" id="answer-lede">{mdInline(content.heroText)}</p>
                 <LedeMore less={t.less} more={t.more} />
                 <div className="answer-body">
                   {answer.body.split(/\n\n+/).map((paragraph, index) => (
