@@ -58,7 +58,8 @@ export default function GpuDatabasePage({ route, content, config, locale }: Nati
           </DetailSection>
           <p>
             For frame-rate ranges by graphics card and settings, see our{" "}
-            <a className="quiet-link" href="/performance/">gta 6 pc port performance</a> guide.
+            <a className="quiet-link" href="/performance/">gta 6 pc port performance</a> guide, or answer{" "}
+            <a className="quiet-link" href="/can-i-run-it/">can i run gta 6 port</a> on your own card.
           </p>
 
           <DetailSection id="all-records" title="All GPU-attributed records">
