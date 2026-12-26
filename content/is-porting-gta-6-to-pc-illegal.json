@@ -1,0 +1,107 @@
+{
+  "title": "Is Porting GTA 6 to PC Illegal? Maker & Distributor Risk",
+  "description": "What port authors and distributors legally risk with an unofficial GTA 6 PC port — DMCA notices, fork-network disabling and infrastructure takedowns, documented.",
+  "h1": "Is Porting GTA 6 to PC Illegal? What Makers and Distributors Risk",
+  "heroText": "Porting GTA 6 to PC without authorization, and distributing such a port, carries real legal risk for the people who make and share it. Take-Two has issued dated DMCA notices against these projects, and hosts have disabled repositories in response — that is on the public record, with dates and sources. This page covers the maker and distributor side of that record only: what the legal instruments are, what has actually happened, and what the documented cases do and do not show. It is not legal advice, and the player-side question — what risk running a port carries — lives on its own page, linked below.",
+  "ctas": [
+    {
+      "label": "Open the live board",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the tracked projects",
+      "href": "/projects/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "The short answer",
+      "body": "Is porting GTA 6 to PC illegal? Unofficial porting and distribution sit squarely in the path of copyright enforcement. GTA 6 is Rockstar's copyrighted work, no PC version has been authorized, and Rockstar's parent company Take-Two has demonstrated an active enforcement posture with dated DMCA notices against port projects. For the people who build, host and distribute these ports, the documented pattern is takedowns: notices to hosts and platforms, repositories disabled, forks swept up alongside the originals.\n\nTwo boundaries keep this page honest. First, it reports public facts — notices, dates, sources — and offers no legal advice about any specific project or person. Second, it does not cover the player's side of the question at all. If you came here wondering whether running a port puts you at risk, that is a different question with its own answer: [Is running a GTA 6 PC port illegal?](/is-running-a-gta-6-port-illegal/)"
+    },
+    {
+      "id": "legal-bases",
+      "title": "The two legal bases rights holders cite",
+      "body": "The enforcement against unofficial ports rests on two instruments, and they are worth telling apart because they bite in different places.",
+      "items": [
+        {
+          "title": "Copyright infringement — the dmca takedown",
+          "body": "A DMCA notice is a formal demand, sent by a rights holder to a host or platform, asking for material it says infringes its copyright to be removed or disabled. The instrument is about distribution: whoever hosts or serves the material publicly is the party the notice acts on. That is why makers and distributors — not players — are the people these notices are built to reach. The Take-Two notice of 24 November 2026 against unofficial GTA 6 port projects is the dated, public anchor of this enforcement posture."
+        },
+        {
+          "title": "Anti-circumvention",
+          "body": "Alongside copyright infringement, rights holders can invoke anti-circumvention provisions: legal protections against breaking the technical measures that control access to a copyrighted work. In the port context, the theory is that porting requires getting around the console's protections to run the game on PC hardware. The practical effect for port authors is that the exposure does not stop at copying — the act of defeating the technical barriers itself carries legal weight under this theory."
+        }
+      ]
+    },
+    {
+      "id": "documented-cases",
+      "title": "What has actually happened: the documented cases",
+      "body": "Claims about enforcement are only as good as their dates and sources, so this section sticks to what is publicly documented. Each case below carries its date and links to its source on the board, and you can trace every one through the [project histories](/projects/) and the [changelog](/changelog/), which records each takedown event as it was verified.",
+      "items": [
+        {
+          "title": "The December Victory network takedowns",
+          "body": "In December, following the initial Take-Two DMCA notice, further DMCA notices — about 11 in total — targeted the Victory port project's wider network on GitHub. In response, GitHub disabled the VIctory repository along with the VIctory-NVIDIA and fxceless victory-fork forks. The lesson of the pattern is about breadth: a takedown does not stop at the original repository. Mirrors and forks, however independent their maintainers, were disabled as part of the same enforcement action."
+        },
+        {
+          "title": "The LarpCity Cloudflare notice",
+          "body": "In a separate case, the LarpCity project's owner reported receiving a takedown notice acted on at the infrastructure level: Cloudflare, which sits in front of much of the web, was the recipient. This matters because it shows enforcement reaching beyond the code host. Even if a repository survives, the site serving the files can lose its infrastructure — a second, independent chokepoint a rights holder can act on."
+        }
+      ]
+    },
+    {
+      "id": "enforcement-tools",
+      "title": "The enforcement tools, as documented",
+      "body": "Taken together, the documented cases show rights holders using three tools against unofficial port distribution. This section describes only what the public record shows — not what is possible in theory, and not what any particular case will bring.",
+      "items": [
+        {
+          "title": "DMCA notices to hosts and platforms",
+          "body": "The first tool, and the anchor of the record: formal takedown demands sent to the platforms that host port material, as with the Take-Two notice of 24 November 2026 and the roughly 11 further notices in December. The platform's usual response is to disable the named repositories."
+        },
+        {
+          "title": "Fork-network disabling",
+          "body": "The second tool, demonstrated by the December Victory action: disabling not only the original repository but its forks — VIctory-NVIDIA and fxceless victory-fork among them — so the material does not simply reappear under a new URL inside the same platform."
+        },
+        {
+          "title": "Notices to infrastructure providers",
+          "body": "The third tool, demonstrated by the LarpCity report: acting at the infrastructure layer, with a notice to Cloudflare, so that hosting the material becomes harder even outside the code platforms. This is the tool that reaches projects with no repository left to take down."
+        }
+      ]
+    },
+    {
+      "id": "misconceptions",
+      "title": "Common misconceptions, checked against the record",
+      "body": "A few beliefs about who is exposed circulate constantly in comments and forums. Each correction below is tied to what the documented cases actually show — not to invented or hypothetical legal claims.",
+      "items": [
+        {
+          "title": "\"Only distribution is risky — making a port for yourself is fine\"",
+          "body": "The record does not support treating building as safe by definition. The anti-circumvention theory described above attaches to the act of defeating the console's technical protections — an act performed by the port author, before any distribution happens. Distribution is where the DMCA takedown notices act, but it is not the only exposure the two legal bases describe."
+        },
+        {
+          "title": "\"Private builds are exempt from enforcement\"",
+          "body": "What the record actually shows is that enforcement acts on what is public: repositories, forks and hosted sites. A build nobody can see is not visible to a DMCA notice — but the December GitHub action disabled forks that their maintainers may well have considered separate or peripheral, and the LarpCity notice reached infrastructure itself. Privacy reduces what is reachable; the documented cases give no basis for calling it an exemption."
+        },
+        {
+          "title": "\"A takedown means the project is finished\"",
+          "body": "The documented pattern — forks disabled alongside the original — is about the enforcement reach, not about any project's fate. What happens after a takedown is a project-by-project question, tracked on the [project histories](/projects/) and dated in the [changelog](/changelog/) rather than assumed here."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What this page is not",
+      "body": "Plainly: this page is not legal advice. It reports public facts — dated notices, disabled repositories, an infrastructure notice reported by a project owner — and draws no conclusion about what any specific action against any specific person will be or lead to. Only a qualified lawyer, briefed on real facts, can advise on legal exposure; nothing here substitutes for that.\n\nIt also contains no files and no download links. GTA 6 Port Radar never hosts or links game files, executables, disk images or magnet links, and a page about legal risk that handed over the very material the notices target would contradict itself in one click. What the site offers instead is the evidence trail: every claim on the board carries a source, a date and an evidence grade, and you can follow each one yourself.\n\nIf your question is on the player's side of the line — whether running a port carries risk for you — [Is running a GTA 6 PC port illegal?](/is-running-a-gta-6-port-illegal/) answers it on its own terms. And if you are weighing whether your machine could run any build at all, the sibling page [Can I run it?](/can-i-run-it/) reads your hardware against the documented test conditions."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Has Rockstar itself said anything about unofficial PC ports?",
+      "answer": "The dated public enforcement on the record comes from Take-Two, Rockstar's parent company — the 24 November 2026 DMCA notice and the December notices that followed. This page documents that record and does not report any separate Rockstar statement beyond it."
+    },
+    {
+      "question": "Can a port author do anything to reduce their risk?",
+      "answer": "That is a legal question about specific conduct, and this page reports public facts rather than advising. What the documented record shows is what enforcement has reached — repositories, forks, and infrastructure providers like Cloudflare — which is a factual description of past reach, not a guide to what is safe."
+    }
+  ]
+}
