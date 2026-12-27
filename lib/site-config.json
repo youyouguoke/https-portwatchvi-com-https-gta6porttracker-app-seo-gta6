@@ -1320,6 +1320,17 @@
       "navLabel": "Steam status",
       "lastModified": "2026-12-24",
       "canonical": "/gta-6-pc-steam/"
+    },
+    {
+      "path": "/is-porting-gta-6-to-pc-illegal/",
+      "contentKey": "is-porting-gta-6-to-pc-illegal",
+      "role": "guide",
+      "title": "Is Porting GTA 6 to PC Illegal? Maker & Distributor Risk",
+      "description": "What port authors and distributors legally risk with an unofficial GTA 6 PC port — DMCA, anti-circumvention and takedowns — and how that differs from player-side risk.",
+      "index": true,
+      "navLabel": "Porting Legality",
+      "lastModified": "2026-12-26",
+      "canonical": "/is-porting-gta-6-to-pc-illegal/"
     }
   ],
   "nav": [
@@ -1335,10 +1346,7 @@
       "label": "Is it safe?",
       "href": "/is-it-safe/"
     },
-    {
-      "label": "Is It Legal?",
-      "href": "/is-running-a-gta-6-port-illegal/"
-    },
+    { "label": "Is It Legal?", "href": "/is-running-a-gta-6-port-illegal/" }, { "label": "Porting Legality", "href": "/is-porting-gta-6-to-pc-illegal/" },
     {
       "label": "Can I Run It",
       "href": "/can-i-run-it/"
@@ -2309,10 +2317,7 @@
           "label": "About",
           "href": "/about/"
         },
-        {
-          "label": "Is the GTA 6 PC port safe?",
-          "href": "/is-it-safe/"
-        }
+        { "label": "Is the GTA 6 PC port safe?", "href": "/is-it-safe/" }, { "label": "Is porting GTA 6 to PC illegal?", "href": "/is-porting-gta-6-to-pc-illegal/" }
       ]
     },
     {
