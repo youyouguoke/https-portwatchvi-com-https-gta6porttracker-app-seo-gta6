@@ -27,7 +27,7 @@
       "items": [
         {
           "title": "Copyright infringement — the dmca takedown",
-          "body": "A DMCA notice is a formal demand, sent by a rights holder to a host or platform, asking for material it says infringes its copyright to be removed or disabled. The instrument is about distribution: whoever hosts or serves the material publicly is the party the notice acts on. That is why makers and distributors — not players — are the people these notices are built to reach. The Take-Two notice of 24 November 2026 against unofficial GTA 6 port projects is the dated, public anchor of this enforcement posture."
+          "body": "A DMCA notice is a formal demand, sent by a rights holder to a host or platform, asking for material it says infringes its copyright to be removed or disabled. The instrument is about distribution: whoever hosts or serves the material publicly is the party the notice acts on. That is why makers and distributors — not players — are the people these notices are built to reach. The Take-Two notice of 24 November 2026 against unofficial GTA 6 port projects is the dated, public anchor of this enforcement posture ([the notice in GitHub's DMCA log](https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md))."
         },
         {
           "title": "Anti-circumvention",
@@ -42,11 +42,11 @@
       "items": [
         {
           "title": "The December Victory network takedowns",
-          "body": "In December, following the initial Take-Two DMCA notice, further DMCA notices — about 11 in total — targeted the Victory port project's wider network on GitHub. In response, GitHub disabled the VIctory repository along with the VIctory-NVIDIA and fxceless victory-fork forks. The lesson of the pattern is about breadth: a takedown does not stop at the original repository. Mirrors and forks, however independent their maintainers, were disabled as part of the same enforcement action."
+          "body": "In December, following the initial Take-Two DMCA notice, further DMCA notices — about 11 in total — targeted the Victory port project's wider network on GitHub ([the 1 December notices in GitHub's DMCA log](https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md)). In response, GitHub disabled the VIctory repository along with the VIctory-NVIDIA and fxceless victory-fork forks. The lesson of the pattern is about breadth: a takedown does not stop at the original repository. Mirrors and forks, however independent their maintainers, were disabled as part of the same enforcement action."
         },
         {
           "title": "The LarpCity Cloudflare notice",
-          "body": "In a separate case, the LarpCity project's owner reported receiving a takedown notice acted on at the infrastructure level: Cloudflare, which sits in front of much of the web, was the recipient. This matters because it shows enforcement reaching beyond the code host. Even if a repository survives, the site serving the files can lose its infrastructure — a second, independent chokepoint a rights holder can act on."
+          "body": "In a separate case, the LarpCity project's owner reported receiving a takedown notice acted on at the infrastructure level: Cloudflare, which sits in front of much of the web, was the recipient ([GameGPU's report on the Cloudflare notice](https://en.gamegpu.com/news/igry/izdatel-gta-vi-dobralsya-do-glavnogo-fanatskogo-porta-igry-na-pk-cherez-cloudflare)). This matters because it shows enforcement reaching beyond the code host. Even if a repository survives, the site serving the files can lose its infrastructure — a second, independent chokepoint a rights holder can act on."
         }
       ]
     },
