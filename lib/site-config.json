@@ -1042,7 +1042,7 @@
       "description": "The full list of GTA 6 PC port projects with progress, evidence level and last verified date for each tracked project, plus untracked, delisted and recently changed ones.",
       "index": true,
       "navLabel": "Projects",
-      "lastModified": "2026-11-28",
+      "lastModified": "2026-12-29",
       "canonical": "/projects/"
     },
     {
@@ -1346,7 +1346,14 @@
       "label": "Is it safe?",
       "href": "/is-it-safe/"
     },
-    { "label": "Is It Legal?", "href": "/is-running-a-gta-6-port-illegal/" }, { "label": "Porting Legality", "href": "/is-porting-gta-6-to-pc-illegal/" },
+    {
+      "label": "Is It Legal?",
+      "href": "/is-running-a-gta-6-port-illegal/"
+    },
+    {
+      "label": "Porting Legality",
+      "href": "/is-porting-gta-6-to-pc-illegal/"
+    },
     {
       "label": "Can I Run It",
       "href": "/can-i-run-it/"
@@ -2317,7 +2324,14 @@
           "label": "About",
           "href": "/about/"
         },
-        { "label": "Is the GTA 6 PC port safe?", "href": "/is-it-safe/" }, { "label": "Is porting GTA 6 to PC illegal?", "href": "/is-porting-gta-6-to-pc-illegal/" }
+        {
+          "label": "Is the GTA 6 PC port safe?",
+          "href": "/is-it-safe/"
+        },
+        {
+          "label": "Is porting GTA 6 to PC illegal?",
+          "href": "/is-porting-gta-6-to-pc-illegal/"
+        }
       ]
     },
     {

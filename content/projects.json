@@ -81,20 +81,12 @@
   ],
   "faq": [
     {
-      "question": "Is this the full list of GTA 6 PC port projects?",
-      "answer": "It is every one of the GTA 6 PC port projects this site can back with a public, linkable source. The section above names the projects other lists carry that are not tracked here yet."
+      "question": "What is a GTA 6 port checker?",
+      "answer": "On this site the checker is the live status board: one row per tracked project, with how far it gets, the evidence grade behind that, and the date it was last re-checked. Open the GTA 6 PC port tracker to use it."
     },
     {
-      "question": "Which GTA 6 PC port project is furthest along?",
-      "answer": "The board order answers that: furthest confirmed progress first, then evidence level, then date checked. See the [tracker](/#status-board)."
-    },
-    {
-      "question": "Why does a deleted project still appear?",
-      "answer": "Because its removal is a dated, sourced fact. The row is marked taken down and stays as the record."
-    },
-    {
-      "question": "How current is this list?",
-      "answer": "Each row carries its own last verified date, and the board is checked daily by hand."
+      "question": "Does this list include every name other trackers mention?",
+      "answer": "No. Names this site has not re-checked stay off the board and are marked unverified. A name is added only after a source is checked, and a taken-down project stays on the board as a dated record rather than disappearing."
     }
   ],
   "schema": {
