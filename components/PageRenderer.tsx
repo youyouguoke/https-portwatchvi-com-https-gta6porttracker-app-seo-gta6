@@ -216,6 +216,14 @@ function completeJsonLd(
     node.author = brandAuthor;
   }
   if (types.includes("WebPage") && !node.dateModified && ctx.date) node.dateModified = ctx.date;
+  // The page's own schema date is the date the copy states. latestCheckedAt
+  // scans every date in the body and would replace it with a later one, so a
+  // date the page wrote itself is kept as written.
+  if (types.includes("CollectionPage") && typeof node.dateModified === "string") {
+    /* keep the authored dateModified */
+  } else if (types.includes("CollectionPage") && !node.dateModified && ctx.date) {
+    node.dateModified = ctx.date;
+  }
   for (const [key, child] of Object.entries(node)) {
     if (key === "itemListElement") continue;
     node[key] = completeJsonLd(child, ctx);

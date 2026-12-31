@@ -16,6 +16,11 @@
   ],
   "sections": [
     {
+      "id": "checked-example",
+      "title": "One checked example: CGBJ, 26 November 2026",
+      "body": "A port checker is only useful if one row can be read as a conclusion. Take CGBJ, last re-checked on this board on 26 November 2026. The furthest confirmed point is a story its own owner rates at 80%. The frame-rate record attached to that check is about 25 fps, from a PortWatch session someone outside the project observed. That grade is an independent observation, not the author's own claim, and not a public installer.\n\nRead the same row on the [homepage tracker board](/#status-board), then the source notes on the [CGBJ project page](/projects/cgbj/). Only after that, open [Can I run it](/can-i-run-it/) — the 25 fps figure is one observed session on a private build, not a promise for your PC."
+    },
+    {
       "id": "board-rows",
       "title": "Every project at a glance: progress, evidence level, last verified date",
       "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels), as on the [Leonida repository](https://github.com/ubiquitarianism/leonida)). **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page.\n\nThe GTA 6 PC port projects in the table are ordered by furthest confirmed progress."
@@ -93,6 +98,6 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "GTA 6 PC Port Projects",
-    "dateModified": "2026-11-28"
+    "dateModified": "2026-12-31"
   }
 }

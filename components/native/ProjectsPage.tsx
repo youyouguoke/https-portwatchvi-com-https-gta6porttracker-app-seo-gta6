@@ -51,7 +51,7 @@ export default function ProjectsPage({ route, content, config }: NativeRouteProp
                 <section id={section.id} key={section.id}>
                   <h2>{section.title}</h2>
                   <p>{mdInline(section.body)}</p>
-                  {section.id === "board-overview" ? <BoardRowsTable /> : null}
+                  {section.id === "board-rows" ? <BoardRowsTable /> : null}
                   {section.id === "by-usability" ? <UsabilityLists /> : null}
                   {section.id === "recent-changes" ? <RecentChangesList /> : null}
                   {section.items?.map((item) => (
