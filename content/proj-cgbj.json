@@ -10,7 +10,12 @@
       "primary": false
     }
   ],
-  "sections": [],
+  "sections": [
+    {
+      "title": "How sources are graded on this page",
+      "body": "Each claim here keeps the evidence level of the best public proof behind it. The full grading rules sit in [how we track gta 6 pc port progress](/methodology), the same page the board's evidence levels come from."
+    }
+  ],
   "generatedFrom": "generated:tracker-detail",
   "tracker": {
     "kind": "project",

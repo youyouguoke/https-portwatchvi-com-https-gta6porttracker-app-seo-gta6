@@ -18,7 +18,7 @@
     {
       "id": "board-rows",
       "title": "Every project at a glance: progress, evidence level, last verified date",
-      "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels), as on the [Leonida repository](https://github.com/ubiquitarianism/leonida)). **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page.\n\nThe GTA 6 PC port projects in the table are ordered by furthest confirmed progress."
+      "body": "Read across a row. **Progress** is the furthest confirmed point, not a percentage. **Evidence level** is the grade of the best public proof (see the [methodology](/methodology/#evidence-levels), as on the [Leonida repository](https://github.com/ubiquitarianism/leonida)), which also explains [how we track gta 6 pc port progress](/methodology) from repository commits to build records. **Last verified** is the date a person on this site last re-checked the sources. A project name links to its own page.\n\nThe GTA 6 PC port projects in the table are ordered by furthest confirmed progress."
     },
     {
       "id": "missing-projects",
